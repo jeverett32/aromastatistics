@@ -123,6 +123,8 @@ class OdorGINE(nn.Module):
         global_feature_dim: int = len(GLOBAL_DESCRIPTOR_NAMES),
     ):
         super().__init__()
+        self.hidden_dim = hidden_dim
+        self.global_feature_dim = global_feature_dim
         self.atom_encoder = CategoricalEncoder(ATOM_CARDINALITIES, hidden_dim)
         self.bond_encoder = CategoricalEncoder(BOND_CARDINALITIES, hidden_dim)
         self.convolutions = nn.ModuleList()
@@ -143,7 +145,17 @@ class OdorGINE(nn.Module):
             nn.Linear(hidden_dim, output_dim),
         )
 
-    def forward(self, batch: Data) -> torch.Tensor:
+    @property
+    def embedding_dim(self) -> int:
+        """Size of the fixed-length per-molecule scent embedding."""
+        return self.hidden_dim * 3 + self.global_feature_dim
+
+    def encode(self, batch: Data) -> torch.Tensor:
+        """Return the pooled per-graph scent embedding (before the odor head).
+
+        This is the representation reused as a frozen/fine-tuned ingredient
+        encoder by the mixture model. Shape: ``[num_graphs, embedding_dim]``.
+        """
         nodes = self.atom_encoder(batch.x)
         edges = self.bond_encoder(batch.edge_attr)
         for convolution, normalization in zip(
@@ -159,7 +171,10 @@ class OdorGINE(nn.Module):
             ],
             dim=1,
         )
-        return self.head(torch.cat([pooled, batch.graph_features], dim=1))
+        return torch.cat([pooled, batch.graph_features], dim=1)
+
+    def forward(self, batch: Data) -> torch.Tensor:
+        return self.head(self.encode(batch))
 
 
 class GINEModel:

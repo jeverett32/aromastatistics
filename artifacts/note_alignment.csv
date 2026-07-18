@@ -1,0 +1,1672 @@
+note,occurrences,normalized,matched_labels,n_labels,method,score,n_candidate_molecules
+musk,11022,musk,musk,1,synonym,100.0,98
+bergamot,8617,bergamot,bergamot,1,synonym,100.0,32
+sandalwood,8059,sandalwood,sandalwood,1,synonym,100.0,36
+jasmine,7745,jasmine,jasmin,1,synonym,100.0,103
+amber,7730,amber,amber,1,exact,100.0,101
+patchouli,7254,patchouli,woody;earthy,2,synonym,100.0,936
+vanilla,6742,vanilla,vanilla,1,synonym,100.0,111
+rose,6251,rose,rose,1,synonym,100.0,332
+cedar,5628,cedar,cedar,1,synonym,100.0,49
+mandarin orange,4007,mandarin orange,orange;citrus,2,synonym,100.0,424
+vetiver,3911,vetiver,vetiver,1,synonym,100.0,38
+tonka bean,3347,tonka bean,coumarinic;sweet,2,synonym,100.0,1446
+lemon,3036,lemon,lemon,1,synonym,100.0,81
+lavender,2732,lavender,lavender,1,synonym,100.0,44
+orange blossom,2679,orange,orangeflower;floral,2,synonym,100.0,1104
+lily-of-the-valley,2602,lily-of-the-valley,muguet;lily,2,synonym,100.0,102
+pink pepper,2464,pink pepper,spicy,1,synonym,100.0,464
+cardamom,2371,cardamom,spicy,1,synonym,100.0,464
+violet,2317,violet,violet,1,synonym,100.0,66
+iris,2316,iris,orris;violet;powdery,3,synonym,100.0,261
+grapefruit,2246,grapefruit,grapefruit,1,synonym,100.0,74
+ylang-ylang,2159,ylang-ylang,floral,1,synonym,100.0,1100
+leather,2107,leather,leathery,1,synonym,100.0,54
+geranium,2025,geranium,geranium,1,synonym,100.0,61
+oakmoss,1922,oakmoss,earthy;woody,2,synonym,100.0,936
+peach,1910,peach,peach,1,synonym,100.0,95
+freesia,1773,freesia,floral;fresh,2,synonym,100.0,1424
+white musk,1764,white musk,musk,1,synonym,100.0,98
+benzoin,1713,benzoin,balsamic;sweet,2,synonym,100.0,1557
+cinnamon,1643,cinnamon,cinnamon,1,synonym,100.0,66
+orange,1584,orange,orange,1,exact,100.0,98
+neroli,1575,neroli,orangeflower;citrus,2,synonym,100.0,407
+black currant,1575,black currant,black currant,1,synonym,100.0,43
+peony,1544,peony,floral;rose,2,synonym,100.0,1173
+nutmeg,1512,nutmeg,spicy,1,synonym,100.0,464
+agarwood (oud),1509,agarwood,woody,1,synonym,100.0,679
+ginger,1488,ginger,spicy;citrus,2,synonym,100.0,803
+pear,1471,pear,pear,1,synonym,100.0,130
+tuberose,1461,tuberose,floral;creamy,2,synonym,100.0,1262
+incense,1444,incense,balsamic;woody;smoky,3,synonym,100.0,940
+saffron,1427,saffron,spicy;leathery,2,synonym,100.0,505
+labdanum,1427,labdanum,balsamic;amber,2,synonym,100.0,384
+raspberry,1343,raspberry,raspberry,1,synonym,100.0,43
+woody notes,1307,woody,woody,1,exact,100.0,679
+magnolia,1256,magnolia,floral;citrus,2,synonym,100.0,1322
+heliotrope,1173,heliotrope,almond;powdery,2,synonym,100.0,242
+ambergris,1096,ambergris,amber;animal,2,synonym,100.0,212
+pepper,1087,pepper,spicy,1,synonym,100.0,464
+gardenia,1079,gardenia,floral,1,synonym,100.0,1100
+apple,1075,apple,apple,1,synonym,100.0,308
+mint,1069,mint,mint,1,synonym,100.0,226
+coriander,1058,coriander,herbal;spicy;citrus,3,synonym,100.0,1328
+green notes,1055,green,green,1,exact,100.0,1446
+black pepper,1014,black pepper,spicy,1,synonym,100.0,464
+virginia cedar,1013,virginia cedar,cedar,1,fuzzy,100.0,49
+citruses,961,citruses,citrus,1,synonym,100.0,379
+plum,959,plum,plum,1,synonym,100.0,61
+woodsy notes,954,woodsy,woody,1,fuzzy,90.9,679
+guaiac wood,908,guaiac,woody;smoky,2,synonym,100.0,728
+violet leaf,885,violet,violet;green,2,synonym,100.0,1476
+pineapple,874,pineapple,pineapple,1,synonym,100.0,205
+carnation,836,carnation,floral;clove,2,synonym,100.0,1121
+sage,834,sage,herbal,1,synonym,100.0,756
+moss,810,moss,earthy,1,synonym,100.0,328
+lime,809,lime,lemon;citrus,2,synonym,100.0,400
+orchid,809,orchid,floral,1,synonym,100.0,1100
+vanille,776,vanille,vanilla,1,synonym,100.0,111
+jasmine sambac,766,jasmine sambac,jasmin,1,synonym,100.0,103
+lily,756,lily,lily,1,exact,100.0,71
+aldehydes,745,aldehydes,aldehydic,1,synonym,100.0,144
+basil,743,basil,herbal;green,2,synonym,100.0,1889
+caramel,741,caramel,caramellic;sweet,2,synonym,100.0,1552
+tobacco,740,tobacco,tobacco,1,synonym,100.0,102
+cashmere wood,717,cashmere,woody;musk,2,synonym,100.0,747
+tangerine,712,tangerine,orange;citrus,2,synonym,100.0,424
+rosemary,703,rosemary,herbal;camphoreous,2,synonym,100.0,826
+osmanthus,685,osmanthus,floral;apricot;fruity,3,synonym,100.0,2510
+galbanum,662,galbanum,green;leafy,2,synonym,100.0,1461
+honey,660,honey,honey,1,synonym,100.0,157
+orris root,659,orris root,orris;powdery,2,synonym,100.0,213
+petitgrain,651,petitgrain,citrus;green,2,synonym,100.0,1657
+olibanum,634,olibanum,balsamic;woody,2,synonym,100.0,893
+coconut,614,coconut,coconut,1,synonym,100.0,91
+clary sage,600,clary sage,herbal,1,synonym,100.0,756
+cloves,590,cloves,clove,1,fuzzy,90.9,34
+cypress,568,cypress,pine;woody,2,synonym,100.0,707
+cassis,563,cassis,black currant,1,synonym,100.0,43
+amalfi lemon,559,amalfi lemon,lemon,1,fuzzy,100.0,81
+litchi,553,litchi,fruity;rose;tropical,3,synonym,100.0,2157
+ambroxan,549,ambroxan,amber,1,synonym,100.0,101
+mimosa,546,mimosa,floral;powdery;honey,3,synonym,100.0,1235
+cashmeran,538,cashmeran,musk;woody,2,synonym,100.0,747
+bulgarian rose,533,bulgarian rose,rose,1,synonym,100.0,332
+almond,524,almond,almond,1,exact,100.0,87
+artemisia,521,artemisia,herbal;green;camphoreous,3,synonym,100.0,1950
+lotus,501,lotus,floral;ozone,2,synonym,100.0,1118
+apricot,499,apricot,apricot,1,synonym,100.0,78
+floral notes,495,floral,floral,1,exact,100.0,1100
+cyclamen,490,cyclamen,floral;fresh,2,synonym,100.0,1424
+sea notes,487,sea,ozone,1,synonym,100.0,39
+spices,487,spices,spicy,1,synonym,100.0,464
+praline,487,praline,nutty;sweet;caramellic,3,synonym,100.0,1792
+bitter orange,476,bitter orange,orange,1,fuzzy,100.0,98
+orris,472,orris,orris,1,exact,100.0,59
+myrrh,468,myrrh,balsamic;smoky,2,synonym,100.0,365
+coffee,452,coffee,coffee,1,synonym,100.0,110
+red berries,430,red berries,berry;fruity,2,synonym,100.0,1921
+ambrette (musk mallow),427,ambrette,musk,1,synonym,100.0,98
+melon,426,melon,melon,1,synonym,100.0,132
+juniper,415,juniper,pine;terpenic,2,synonym,100.0,113
+honeysuckle,415,honeysuckle,honey,1,fuzzy,90.0,157
+turkish rose,399,turkish rose,rose,1,synonym,100.0,332
+juniper berries,381,juniper berries,pine;terpenic,2,synonym,100.0,113
+water lily,380,water lily,floral;ozone,2,synonym,100.0,1118
+suede,378,suede,leathery,1,synonym,100.0,54
+tea,371,tea,tea,1,synonym,100.0,56
+african orange flower,370,african orange,orange,1,fuzzy,100.0,98
+narcissus,368,narcissus,floral;green,2,synonym,100.0,2152
+damask rose,363,damask rose,rose,1,synonym,100.0,332
+green apple,358,green apple,apple,1,fuzzy,100.0,308
+white flowers,356,white,floral,1,synonym,100.0,1100
+rum,356,rum,rummy,1,fuzzy,90.0,89
+fruity notes,352,fruity,fruity,1,exact,100.0,1902
+styrax,352,styrax,balsamic,1,synonym,100.0,298
+red apple,345,red apple,apple,1,fuzzy,100.0,308
+frangipani,345,frangipani,floral;creamy,2,synonym,100.0,1262
+passionfruit,341,passionfruit,tropical;fruity,2,synonym,100.0,1979
+cypriol oil or nagarmotha,339,cypriol or nagarmotha,woody;earthy,2,synonym,100.0,936
+elemi,339,elemi,citrus;balsamic;fresh,3,synonym,100.0,1051
+amberwood,339,amberwood,amber;woody,2,synonym,100.0,715
+blackberry,335,blackberry,berry,1,fuzzy,90.0,156
+madagascar vanilla,327,madagascar vanilla,vanilla,1,fuzzy,100.0,111
+lilac,318,lilac,floral,1,synonym,100.0,1100
+thyme,315,thyme,herbal,1,synonym,100.0,756
+clove,313,clove,clove,1,synonym,100.0,34
+anise,312,anise,anisic,1,synonym,100.0,87
+oak moss,304,oak moss,earthy;woody,2,synonym,100.0,936
+fig,299,fig,fruity;green;coconut,3,synonym,100.0,2660
+birch,297,birch,smoky;leathery,2,synonym,100.0,117
+rhubarb,294,rhubarb,green;fruity,2,synonym,100.0,2618
+cacao,291,cacao,cocoa,1,synonym,100.0,118
+hyacinth,287,hyacinth,hyacinth,1,exact,100.0,58
+water notes,285,water,ozone,1,synonym,100.0,39
+yuzu,284,yuzu,citrus;lemon,2,synonym,100.0,400
+star anise,284,star anise,anisic,1,synonym,100.0,87
+blood orange,272,blood orange,orange,1,fuzzy,100.0,98
+caraway,270,caraway,spicy;anisic,2,synonym,100.0,531
+haitian vetiver,270,haitian vetiver,vetiver,1,fuzzy,100.0,38
+civet,270,civet,animal,1,synonym,100.0,124
+mango,269,mango,tropical;fruity,2,synonym,100.0,1979
+strawberry,266,strawberry,strawberry,1,synonym,100.0,49
+brazilian rosewood,264,brazilian rosewood,rose,1,fuzzy,90.0,332
+green leaves,263,green,green,1,exact,100.0,1446
+tiare flower,261,tiare,floral;coconut,2,synonym,100.0,1174
+cherry,257,cherry,cherry,1,exact,100.0,82
+calabrian bergamot,256,calabrian bergamot,bergamot,1,fuzzy,100.0,32
+green tea,251,green tea,tea,1,fuzzy,100.0,56
+spicy notes,249,spicy,spicy,1,exact,100.0,464
+opoponax,248,opoponax,balsamic;sweet,2,synonym,100.0,1557
+palisander rosewood,244,palisander rosewood,rose,1,fuzzy,90.0,332
+angelica,238,angelica,herbal;green,2,synonym,100.0,1889
+cumin,236,cumin,spicy,1,synonym,100.0,464
+watermelon,234,watermelon,melon,1,fuzzy,90.0,132
+watery notes,231,watery,ozone,1,synonym,100.0,39
+licorice,231,licorice,anisic;sweet,2,synonym,100.0,1460
+sicilian lemon,228,sicilian lemon,lemon,1,fuzzy,100.0,81
+pomegranate,228,pomegranate,fruity;berry,2,synonym,100.0,1921
+milk,225,milk,milky,1,fuzzy,88.9,87
+sugar,222,sugar,sweet,1,synonym,100.0,1429
+castoreum,219,castoreum,animal;leathery,2,synonym,100.0,161
+tolu balsam,217,tolu balsam,balsamic;sweet,2,synonym,100.0,1557
+pink grapefruit,212,pink grapefruit,grapefruit,1,fuzzy,100.0,74
+egyptian jasmine,211,egyptian jasmine,jasmin,1,synonym,100.0,103
+bourbon vanilla,211,bourbon vanilla,vanilla,1,fuzzy,100.0,111
+white woods,209,white woods,woody,1,synonym,100.0,679
+tarragon,200,tarragon,herbal;anisic,2,synonym,100.0,817
+myrhh,200,myrhh,balsamic;smoky,2,synonym,100.0,365
+sandalowood,199,sandalowood,sandalwood,1,synonym,100.0,36
+may rose,195,may rose,rose,1,fuzzy,100.0,332
+white amber,194,white amber,amber,1,fuzzy,100.0,101
+red currant,193,red currant,berry;fruity,2,synonym,100.0,1921
+peru balsam,193,peru balsam,balsamic;vanilla,2,synonym,100.0,383
+powdery notes,190,powdery,powdery,1,exact,100.0,167
+atlas cedar,189,atlas cedar,cedar,1,fuzzy,100.0,49
+clementine,186,clementine,orange;citrus,2,synonym,100.0,424
+immortelle,183,immortelle,honey;hay,2,synonym,100.0,223
+citron,182,citron,citrus;lemon,2,synonym,100.0,400
+chamomile,182,chamomile,chamomile,1,exact,100.0,31
+mate,182,mate,tea;green,2,synonym,100.0,1481
+papyrus,179,papyrus,woody;dry,2,synonym,100.0,758
+french labdanum,178,french labdanum,balsamic;amber,2,synonym,100.0,384
+oak,178,oak,woody,1,synonym,100.0,679
+coumarin,178,coumarin,coumarinic,1,synonym,100.0,60
+fig leaf,177,fig,green;coconut,2,synonym,100.0,1518
+hazelnut,177,hazelnut,hazelnut,1,exact,100.0,52
+lemon verbena,175,lemon verbena,lemon,1,fuzzy,90.0,81
+bamboo,164,bamboo,green;woody,2,synonym,100.0,1944
+salt,162,salt,ozone,1,synonym,100.0,39
+nectarine,160,nectarine,peach;fruity,2,synonym,100.0,1917
+pomelo,159,pomelo,citrus;grapefruit,2,synonym,100.0,415
+balsam fir,158,balsam fir,pine,1,synonym,100.0,78
+sweet notes,157,sweet,sweet,1,exact,100.0,1429
+vetyver,156,vetyver,vetiver,1,synonym,100.0,38
+green mandarin,155,green mandarin,green,1,fuzzy,90.0,1446
+sea water,155,sea water,ozone,1,synonym,100.0,39
+cherry blossom,155,cherry,cherry,1,exact,100.0,82
+red fruits,153,red fruits,fruity;berry,2,synonym,100.0,1921
+white pepper,153,white pepper,spicy,1,synonym,100.0,464
+ozonic notes,148,ozonic,ozone,1,synonym,100.0,39
+violet leaves,147,violet,violet,1,exact,100.0,66
+black tea,144,black tea,tea,1,fuzzy,100.0,56
+wormwood,140,wormwood,herbal;camphoreous,2,synonym,100.0,826
+cassia,140,cassia,cinnamon,1,synonym,100.0,66
+hibiscus,140,hibiscus,floral;fruity,2,synonym,100.0,2507
+vanila,140,vanila,vanilla,1,synonym,100.0,111
+teak wood,140,teak,woody,1,synonym,100.0,679
+italian lemon,139,italian lemon,lemon,1,fuzzy,100.0,81
+davana,139,davana,fruity;herbal;winey,3,synonym,100.0,2362
+sichuan pepper,139,sichuan pepper,spicy,1,synonym,100.0,464
+dark chocolate,136,dark chocolate,chocolate,1,fuzzy,100.0,69
+marigold,136,marigold,floral;herbal,2,synonym,100.0,1633
+driftwood,136,driftwood,woody;smoky,2,synonym,100.0,728
+peach blossom,134,peach,peach,1,exact,100.0,95
+resins,134,resins,balsamic,1,synonym,100.0,298
+hedione,132,hedione,jasmin;floral,2,synonym,100.0,1125
+sicilian bergamot,131,sicilian bergamot,bergamot,1,fuzzy,100.0,32
+eucalyptus,129,eucalyptus,camphoreous;cooling,2,synonym,100.0,181
+chocolate,129,chocolate,chocolate,1,exact,100.0,69
+indonesian patchouli leaf,129,indonesian patchouli,woody;earthy,2,synonym,100.0,936
+ivy,127,ivy,green;leafy,2,synonym,100.0,1461
+precious woods,126,precious woods,woody,1,synonym,100.0,679
+elemi resin,125,elemi,citrus;balsamic,2,synonym,100.0,665
+bay leaf,125,bay,herbal;spicy,2,synonym,100.0,1069
+amyris,125,amyris,woody;balsamic,2,synonym,100.0,893
+tagetes,124,tagetes,floral;herbal,2,synonym,100.0,1633
+white peach,124,white peach,peach,1,fuzzy,100.0,95
+grass,122,grass,grassy,1,fuzzy,90.9,64
+whipped cream,122,whipped cream,creamy,1,fuzzy,90.9,190
+guava,121,guava,tropical;fruity,2,synonym,100.0,1979
+pine,120,pine,pine,1,synonym,100.0,78
+fruits,120,fruits,fruity,1,synonym,100.0,1902
+pimento,120,pimento,spicy;clove,2,synonym,100.0,469
+white rose,118,white rose,rose,1,fuzzy,100.0,332
+pine tree,116,pine tree,pine,1,fuzzy,90.0,78
+hawthorn,116,hawthorn,hawthorn,1,exact,100.0,34
+blueberry,116,blueberry,berry,1,fuzzy,90.0,156
+granny smith apple,116,granny smith apple,apple,1,fuzzy,100.0,308
+beeswax,114,beeswax,honey;waxy,2,synonym,100.0,618
+white cedar extract,114,white cedar,cedar,1,fuzzy,100.0,49
+fir,113,fir,pine,1,synonym,100.0,78
+hiacynth,113,hiacynth,hyacinth,1,synonym,100.0,58
+vanilla orchid,113,vanilla orchid,vanilla,1,fuzzy,90.0,111
+mahogany,112,mahogany,woody,1,synonym,100.0,679
+solar notes,111,solar,floral;warm,2,synonym,100.0,1172
+herbal notes,111,herbal,herbal,1,exact,100.0,756
+australian sandalwood,111,australian sandalwood,sandalwood,1,fuzzy,100.0,36
+smoke,110,smoke,smoky,1,synonym,100.0,72
+dried fruits,110,dried fruits,fruity;winey,2,synonym,100.0,1936
+sweet orange,110,sweet orange,orange,1,fuzzy,100.0,98
+carrot seeds,110,carrot,orris;earthy,2,synonym,100.0,381
+kumquat,109,kumquat,citrus;orange,2,synonym,100.0,424
+cognac,108,cognac,cognac,1,exact,100.0,112
+sea salt,108,sea salt,ozone,1,synonym,100.0,39
+italian mandarin,106,italian mandarin,orange;citrus,2,synonym,100.0,424
+apple blossom,106,apple,apple,1,exact,100.0,308
+cacao pod,105,cacao pod,cocoa,1,synonym,100.0,118
+bitter almond,102,bitter almond,almond,1,synonym,100.0,87
+marshmallow,102,marshmallow,sweet;creamy;vanilla,3,synonym,100.0,1539
+coconut milk,102,coconut milk,coconut,1,fuzzy,90.0,91
+kiwi,101,kiwi,fruity;green,2,synonym,100.0,2618
+rose petals,100,rose,rose,1,exact,100.0,332
+myrtle,100,myrtle,herbal;green,2,synonym,100.0,1889
+cotton candy,99,cotton candy,sweet;caramellic,2,synonym,100.0,1552
+flowers,99,,floral,1,synonym,100.0,1100
+vanilla absolute,99,vanilla,vanilla,1,exact,100.0,111
+cedarwood,99,cedarwood,cedar,1,fuzzy,90.0,49
+passion flower,97,passion,floral;fruity,2,synonym,100.0,2507
+hay,95,hay,hay,1,synonym,100.0,74
+indian jasmine,93,indian jasmine,jasmin,1,fuzzy,92.3,103
+big strawberry,93,big strawberry,strawberry,1,fuzzy,100.0,49
+gurjan balsam,93,gurjan balsam,balsamic;woody,2,synonym,100.0,893
+tobacco leaf,92,tobacco,tobacco,1,exact,100.0,102
+siam benzoin,92,siam benzoin,balsamic;sweet,2,synonym,100.0,1557
+rose de mai,91,rose de mai,rose,1,fuzzy,90.0,332
+wild berries,90,wild berries,berry;fruity,2,synonym,100.0,1921
+white honey,90,white honey,honey,1,fuzzy,100.0,157
+seaweed,90,seaweed,ozone;green,2,synonym,100.0,1466
+cranberry,89,cranberry,berry,1,fuzzy,90.0,156
+lily of the valley,89,lily of the valley,muguet;lily,2,synonym,100.0,102
+quince,89,quince,fruity;apple,2,synonym,100.0,1931
+pink peony,89,pink peony,floral;rose,2,synonym,100.0,1173
+virginian cedar,89,virginian cedar,cedar,1,fuzzy,100.0,49
+sour cherry,88,sour cherry,cherry,1,fuzzy,100.0,82
+white tea,88,white tea,tea,1,fuzzy,100.0,56
+sweet pea,88,sweet pea,sweet,1,fuzzy,90.0,1429
+white wood,88,white,woody,1,synonym,100.0,679
+iso e super,87,iso e super,woody;cedar,2,synonym,100.0,680
+whiskey,86,whiskey,alcoholic;woody,2,synonym,100.0,781
+almond blossom,86,almond,almond,1,exact,100.0,87
+champaca,85,champaca,floral;tea,2,synonym,100.0,1127
+taif rose,84,taif rose,rose,1,fuzzy,100.0,332
+champagne,83,champagne,alcoholic;fruity,2,synonym,100.0,1975
+resin,82,,balsamic,1,synonym,100.0,298
+brown sugar,82,brown sugar,sweet;caramellic,2,synonym,100.0,1552
+oud,81,oud,woody,1,synonym,100.0,679
+lime (linden) blossom,80,lime,lemon;citrus,2,synonym,100.0,400
+tincture of rose,80,tincture of rose,rose,1,fuzzy,100.0,332
+rice,79,rice,powdery;milky,2,synonym,100.0,251
+cucumber,78,cucumber,cucumber,1,exact,100.0,46
+mastic or lentisque,78,mastic or lentisque,balsamic;herbal,2,synonym,100.0,992
+moroccan rose,77,moroccan rose,rose,1,fuzzy,100.0,332
+akigalawood,76,akigalawood,woody;spicy,2,synonym,100.0,1007
+cannabis,75,cannabis,herbal;green,2,synonym,100.0,1889
+carambola (star fruit),75,carambola,tropical;fruity,2,synonym,100.0,1979
+cotton flower,75,cotton,floral;clean,2,synonym,100.0,1157
+guatemalan cardamom,72,guatemalan cardamom,spicy,1,synonym,100.0,464
+toffee,72,toffee,caramellic;sweet,2,synonym,100.0,1552
+pistachio,72,pistachio,nutty,1,synonym,100.0,366
+sicilian mandarin,70,sicilian mandarin,orange;citrus,2,synonym,100.0,424
+grapes,69,grapes,grape,1,fuzzy,90.9,91
+tomato leaf,67,tomato,tomato,1,exact,100.0,37
+indian oud,67,indian oud,woody,1,synonym,100.0,679
+wisteria,66,wisteria,floral,1,synonym,100.0,1100
+wild strawberry,65,wild strawberry,strawberry,1,fuzzy,100.0,49
+grasse rose,64,grasse rose,rose,1,fuzzy,100.0,332
+papaya,63,papaya,tropical;fruity,2,synonym,100.0,1979
+mineral notes,63,mineral,metallic;ozone,2,synonym,100.0,172
+iris flower,63,iris,orris;violet;powdery,3,synonym,100.0,261
+dates,63,dates,fruity;sweet,2,synonym,100.0,2589
+tahitian vanilla,63,tahitian vanilla,vanilla,1,fuzzy,100.0,111
+fern,62,fern,green;earthy,2,synonym,100.0,1604
+tonka,62,tonka,coumarinic;sweet,2,synonym,100.0,1446
+white lily,61,white lily,lily,1,fuzzy,100.0,71
+rose oil,61,rose,rose,1,exact,100.0,332
+frankincense,60,frankincense,balsamic;woody,2,synonym,100.0,893
+chestnut,60,chestnut,nutty;sweet,2,synonym,100.0,1692
+lemon blossom,59,lemon,lemon,1,exact,100.0,81
+animal notes,59,animal,animal,1,exact,100.0,124
+cambodian oud,59,cambodian oud,woody,1,synonym,100.0,679
+sand,58,sand,sandalwood,1,fuzzy,90.0,36
+peppermint,58,peppermint,mint,1,synonym,100.0,226
+black amber,58,black amber,amber,1,fuzzy,100.0,101
+rose water,58,rose water,rose,1,fuzzy,90.0,332
+absinthe,57,absinthe,herbal;anisic,2,synonym,100.0,817
+ginger flower,57,ginger,spicy;citrus,2,synonym,100.0,803
+sorbet,57,sorbet,fruity;fresh,2,synonym,100.0,2185
+white chocolate,56,white chocolate,chocolate,1,fuzzy,100.0,69
+verbena,55,verbena,citrus;lemon;herbal,3,synonym,100.0,1056
+sugar cane,55,sugar cane,sweet,1,synonym,100.0,1429
+lemongrass,55,lemongrass,lemon,1,fuzzy,90.0,81
+crystal amber,55,crystal amber,amber,1,fuzzy,100.0,101
+laotian oud,54,laotian oud,woody,1,synonym,100.0,679
+bourbon geranium,54,bourbon geranium,geranium,1,fuzzy,100.0,61
+patchouli leaf,54,patchouli,woody;earthy,2,synonym,100.0,936
+civetta,54,civetta,animal,1,synonym,100.0,124
+fennel,53,fennel,anisic;herbal,2,synonym,100.0,817
+black vanilla husk,53,black vanilla husk,vanilla,1,fuzzy,90.0,111
+rhuburb,52,rhuburb,green;fruity,2,synonym,100.0,2618
+gin,51,gin,alcoholic;pine,2,synonym,100.0,183
+tunisian neroli,51,tunisian neroli,orangeflower;citrus,2,synonym,100.0,407
+fir resin,51,fir,pine,1,synonym,100.0,78
+lemon zest,50,lemon zest,lemon,1,fuzzy,90.0,81
+brazilian orange,50,brazilian orange,orange,1,fuzzy,100.0,98
+calone,50,calone,ozone;melon,2,synonym,100.0,164
+coconut nectar,50,coconut nectar,coconut,1,fuzzy,90.0,91
+broom,50,broom,floral;honey,2,synonym,100.0,1161
+metallic notes,49,metallic,metallic,1,exact,100.0,134
+pear blossom,49,pear,pear,1,exact,100.0,130
+red rose,49,red rose,rose,1,fuzzy,100.0,332
+tuscan iris,49,tuscan iris,orris;violet;powdery,3,synonym,100.0,261
+vanilla bean,49,vanilla bean,vanilla,1,fuzzy,90.0,111
+ylang ylang,49,ylang ylang,floral,1,synonym,100.0,1100
+palo santo,49,palo santo,woody;smoky,2,synonym,100.0,728
+java vetiver oil,48,java vetiver,vetiver,1,fuzzy,100.0,38
+indian tuberose,47,indian tuberose,rose,1,fuzzy,90.0,332
+water jasmine,47,water jasmine,jasmin,1,fuzzy,92.3,103
+paprika,47,paprika,spicy,1,synonym,100.0,464
+green accord,46,green,green,1,exact,100.0,1446
+wild rose,46,wild rose,rose,1,fuzzy,100.0,332
+tobacco blossom,46,tobacco,tobacco,1,exact,100.0,102
+texas cedar,46,texas cedar,cedar,1,fuzzy,100.0,49
+rose hip,45,rose hip,rose,1,fuzzy,90.0,332
+banana,45,banana,banana,1,synonym,100.0,128
+clover,45,clover,clove,1,fuzzy,90.9,34
+yellow mandarin,45,yellow mandarin,orange;citrus,2,synonym,100.0,424
+carrot,44,carrot,orris;earthy,2,synonym,100.0,381
+pine needles,44,pine needles,pine,1,fuzzy,90.0,78
+vanilla flower,44,vanilla,vanilla,1,exact,100.0,111
+earthy notes,44,earthy,earthy,1,exact,100.0,328
+hinoki wood,43,hinoki,woody;pine,2,synonym,100.0,707
+exotic fruits,43,exotic fruits,tropical;fruity,2,synonym,100.0,1979
+natural musk,43,natural musk,musk,1,fuzzy,100.0,98
+exotic woods,43,exotic woods,woody,1,synonym,100.0,679
+cedar needles,42,cedar needles,cedar,1,fuzzy,90.0,49
+tropical fruits,42,tropical fruits,tropical,1,fuzzy,90.0,386
+olive tree,42,olive tree,green;woody,2,synonym,100.0,1944
+tunisian orange blossom,40,tunisian orange,orange,1,fuzzy,100.0,98
+black rose,40,black rose,rose,1,fuzzy,100.0,332
+cardamon,40,cardamon,spicy,1,synonym,100.0,464
+liquor,39,liquor,alcoholic;rummy,2,synonym,100.0,185
+night blooming jasmine,39,night blooming jasmine,jasmin,1,fuzzy,92.3,103
+blood mandarin,38,blood mandarin,orange;citrus,2,synonym,100.0,424
+syringa,38,syringa,floral,1,synonym,100.0,1100
+ceylon cinnamon,38,ceylon cinnamon,cinnamon,1,fuzzy,100.0,66
+tea rose,38,tea rose,rose,1,fuzzy,100.0,332
+cashmere musk,38,cashmere musk,musk,1,fuzzy,100.0,98
+sesame,37,sesame,nutty,1,synonym,100.0,366
+wildflowers,37,wildflowers,floral,1,synonym,100.0,1100
+mirabelle,37,mirabelle,fruity;plum,2,synonym,100.0,1906
+oregano,37,oregano,herbal,1,synonym,100.0,756
+marjoram,37,marjoram,herbal,1,synonym,100.0,756
+datura,37,datura,floral,1,synonym,100.0,1100
+bourbon vetiver,37,bourbon vetiver,vetiver,1,fuzzy,100.0,38
+plum blossom,36,plum,plum,1,exact,100.0,61
+tulip,36,tulip,floral;green,2,synonym,100.0,2152
+fig tree,36,fig tree,fruity;green;coconut,3,synonym,100.0,2660
+mandarin leaf,35,mandarin,orange;citrus,2,synonym,100.0,424
+dew drop,35,dew drop,fresh;ozone,2,synonym,100.0,547
+oriental notes,34,oriental,amber;spicy;balsamic,3,synonym,100.0,763
+currant buds,33,currant buds,black currant;green,2,synonym,100.0,1476
+water hyacinth,33,water hyacinth,hyacinth,1,fuzzy,100.0,58
+almond milk,33,almond milk,almond,1,fuzzy,90.0,87
+bamboo leaf,33,bamboo,green;woody,2,synonym,100.0,1944
+coconut water,33,coconut water,coconut,1,fuzzy,90.0,91
+spanish labdanum,33,spanish labdanum,balsamic;amber,2,synonym,100.0,384
+cashmirwood,33,cashmirwood,woody;musk,2,synonym,100.0,747
+black orchid,33,black orchid,floral,1,synonym,100.0,1100
+ebony,33,ebony,woody,1,synonym,100.0,679
+agarwood,32,agarwood,woody,1,synonym,100.0,679
+orange peel,32,orange peel,orange,1,fuzzy,90.0,98
+candy apple,32,candy apple,apple,1,fuzzy,100.0,308
+mexican chocolate,32,mexican chocolate,chocolate,1,fuzzy,100.0,69
+birch leaf,32,birch,smoky;leathery,2,synonym,100.0,117
+walnut,32,walnut,nutty;woody,2,synonym,100.0,1019
+birch tar,32,birch tar,smoky;leathery,2,synonym,100.0,117
+laurels,31,laurels,herbal;camphoreous,2,synonym,100.0,826
+pitahaya,31,pitahaya,hay,1,fuzzy,90.0,74
+chili pepper,31,chili pepper,spicy,1,synonym,100.0,464
+pine tree needles,31,pine tree needles,pine,1,fuzzy,90.0,78
+grapefruit blossom,31,grapefruit,grapefruit,1,exact,100.0,74
+sunflower,31,sunflower,floral;honey,2,synonym,100.0,1161
+red wine,31,red wine,winey,1,fuzzy,88.9,221
+ice,31,ice,cooling;fresh,2,synonym,100.0,589
+black locust,31,black locust,floral;honey,2,synonym,100.0,1161
+black musk,31,black musk,musk,1,fuzzy,100.0,98
+green grass,30,green grass,grassy,1,fuzzy,90.9,64
+litsea cubeba,30,litsea cubeba,citrus;lemon,2,synonym,100.0,400
+raspberry leaf,30,raspberry,raspberry,1,exact,100.0,43
+white iris,30,white iris,orris;violet;powdery,3,synonym,100.0,261
+turmeric,30,turmeric,spicy,1,synonym,100.0,464
+palmarosa,30,palmarosa,rose;geranium,2,synonym,100.0,356
+vodka,30,vodka,alcoholic,1,synonym,100.0,105
+ebony wood,30,ebony,woody,1,synonym,100.0,679
+copaiba balm,29,copaiba balm,balsamic;woody,2,synonym,100.0,893
+ambrette,29,ambrette,musk,1,synonym,100.0,98
+shiso,29,shiso,herbal;green,2,synonym,100.0,1889
+amaryllis,29,amaryllis,floral,1,synonym,100.0,1100
+black currant leaf,28,black currant,black currant,1,exact,100.0,43
+lemon leaf,28,lemon,lemon,1,exact,100.0,81
+tamarind,28,tamarind,fruity;sour,2,synonym,100.0,1935
+cactus,28,cactus,green;ozone,2,synonym,100.0,1466
+palm leaf,28,palm,green,1,synonym,100.0,1446
+vanilla pod,28,vanilla pod,vanilla,1,fuzzy,90.0,111
+acácia,28,ac cia,floral;powdery,2,synonym,100.0,1177
+pitosporum,28,pitosporum,floral;orange,2,synonym,100.0,1148
+cade oil,27,cade,smoky,1,synonym,100.0,72
+green pepper,27,green pepper,green,1,fuzzy,90.0,1446
+mandarin blossom,27,mandarin,orange;citrus,2,synonym,100.0,424
+star jasmine,27,star jasmine,jasmin,1,fuzzy,92.3,103
+sandal,27,sandal,sandalwood,1,fuzzy,90.0,36
+black currant blossom,26,black currant,black currant,1,exact,100.0,43
+pink freesia,26,pink freesia,floral;fresh,2,synonym,100.0,1424
+copahu balm,26,copahu balm,balsamic;woody,2,synonym,100.0,893
+petitgrain paraguay,26,petitgrain paraguay,citrus;green,2,synonym,100.0,1657
+truffle,26,truffle,earthy;mushroom,2,synonym,100.0,379
+red pepper,26,red pepper,spicy,1,synonym,100.0,464
+african geranium,26,african geranium,geranium,1,fuzzy,100.0,61
+white tobacco,26,white tobacco,tobacco,1,fuzzy,100.0,102
+priprioca,26,priprioca,spicy;woody,2,synonym,100.0,1007
+night blooming cereus,26,night blooming cereus,floral,1,synonym,100.0,1100
+white sandalwood,26,white sandalwood,sandalwood,1,fuzzy,100.0,36
+ebony tree,26,ebony tree,woody,1,synonym,100.0,679
+maple,25,maple,sweet;woody,2,synonym,100.0,1867
+red thyme,25,red thyme,herbal,1,synonym,100.0,756
+cactus flower,25,cactus,floral;green,2,synonym,100.0,2152
+poppy,25,poppy,floral,1,synonym,100.0,1100
+dry wood,25,,woody;dry,2,synonym,100.0,758
+moroccan jasmine,25,moroccan jasmine,jasmin,1,fuzzy,92.3,103
+red cedar,25,red cedar,cedar,1,fuzzy,100.0,49
+balsamic notes,25,balsamic,balsamic,1,exact,100.0,298
+chinese osmanthus,24,chinese osmanthus,,0,unmatched,67.5,0
+skin,24,skin,fruit skin,1,fuzzy,90.0,52
+calamus,24,calamus,,0,unmatched,77.1,0
+sicilian orange,24,sicilian orange,orange,1,fuzzy,100.0,98
+tahitian vetiver,24,tahitian vetiver,vetiver,1,fuzzy,100.0,38
+macarons,23,macarons,,0,unmatched,67.5,0
+dried plum,23,dried plum,plum,1,fuzzy,100.0,61
+dahlia,23,dahlia,,0,unmatched,65.5,0
+pelargonium,23,pelargonium,,0,unmatched,67.5,0
+singapore patchouli,23,singapore patchouli,,0,unmatched,72.0,0
+camellia,23,camellia,,0,unmatched,77.8,0
+hyrax,23,hyrax,,0,unmatched,72.0,0
+sequoia,23,sequoia,,0,unmatched,60.0,0
+madagascar vetiver,23,madagascar vetiver,vetiver,1,fuzzy,100.0,38
+blackcurrant syrup,22,blackcurrant syrup,,0,unmatched,77.4,0
+madagascar pepper,22,madagascar pepper,,0,unmatched,77.1,0
+acai berry,22,acai berry,berry,1,fuzzy,100.0,156
+aromatic spices,22,aromatic spices,aromatic,1,fuzzy,90.0,76
+tea leaf,22,tea,tea,1,exact,100.0,56
+mojito,22,mojito,,0,unmatched,60.0,0
+apricot blossom,22,apricot,apricot,1,exact,100.0,78
+red peony,22,red peony,,0,unmatched,67.5,0
+buchu or agathosma,22,buchu or agathosma,,0,unmatched,60.0,0
+butter,22,butter,buttery,1,fuzzy,92.3,139
+fig nectar,22,fig nectar,,0,unmatched,60.0,0
+camelia,22,camelia,,0,unmatched,70.6,0
+soil tincture,22,soil tincture,,0,unmatched,67.5,0
+cupcake,22,cupcake,,0,unmatched,53.3,0
+daisy,22,daisy,,0,unmatched,80.0,0
+clearwood,22,clearwood,,0,unmatched,80.0,0
+nard himalayan (jatamansi),22,nard himalayan,,0,unmatched,72.0,0
+lemon peel,21,lemon peel,lemon,1,fuzzy,90.0,81
+fenugreek,21,fenugreek,,0,unmatched,72.0,0
+bellflower,21,bellflower,,0,unmatched,63.6,0
+wheat,21,wheat,,0,unmatched,72.7,0
+spun sugar,21,spun sugar,,0,unmatched,66.7,0
+celery seeds,21,celery,celery,1,exact,100.0,42
+cistus incanus,21,cistus incanus,,0,unmatched,75.0,0
+black violet,21,black violet,violet,1,fuzzy,100.0,66
+accord eudora®,21,eudora,,0,unmatched,60.0,0
+thailand oud,21,thailand oud,,0,unmatched,72.0,0
+roasted coffee beans,20,roasted coffee beans,coffee,1,fuzzy,90.0,110
+red chilli pepper,20,red chilli pepper,,0,unmatched,77.1,0
+cinammon,20,cinammon,,0,unmatched,87.5,0
+exotic floral notes,20,exotic floral,floral,1,fuzzy,100.0,1100
+brandy,20,brandy,brandy,1,exact,100.0,42
+lavender extract,20,lavender,lavender,1,exact,100.0,44
+costus,20,costus,,0,unmatched,66.7,0
+blue lotus,20,blue lotus,,0,unmatched,67.5,0
+ambrarome,20,ambrarome,,0,unmatched,80.0,0
+sweet almond,19,sweet almond,almond,1,fuzzy,100.0,87
+nashi pear,19,nashi pear,pear,1,fuzzy,100.0,130
+amaretto,19,amaretto,,0,unmatched,60.0,0
+black cherry,19,black cherry,cherry,1,fuzzy,100.0,82
+custard,19,custard,,0,unmatched,60.0,0
+coca-cola,19,coca-cola,,0,unmatched,80.0,0
+mignonette,19,mignonette,,0,unmatched,72.0,0
+rock rose,19,rock rose,rose,1,fuzzy,100.0,332
+wild orchid,19,wild orchid,,0,unmatched,60.0,0
+lemon tree,19,lemon tree,lemon,1,fuzzy,90.0,81
+allspice,19,allspice,,0,unmatched,72.0,0
+malt,19,malt,malty,1,fuzzy,88.9,33
+popcorn,19,popcorn,popcorn,1,exact,100.0,36
+white oud,19,white oud,,0,unmatched,72.0,0
+pink rose,19,pink rose,rose,1,fuzzy,100.0,332
+violet root,19,violet root,violet,1,fuzzy,90.0,66
+white suede,19,white suede,,0,unmatched,68.4,0
+indian patchouli,19,indian patchouli,,0,unmatched,72.0,0
+pineapple leaf,18,pineapple,pineapple,1,exact,100.0,205
+stephanotis,18,stephanotis,,0,unmatched,60.0,0
+mountain air,18,mountain air,ozone;fresh,2,synonym,100.0,547
+gooseberry,18,gooseberry,berry,1,fuzzy,90.0,156
+marine notes,18,marine,ozone,1,synonym,100.0,39
+silk tree blossom,18,silk tree,,0,unmatched,67.5,0
+ink,18,ink,,0,unmatched,72.0,0
+tahitian tiare flower,18,tahitian tiare,,0,unmatched,72.0,0
+moroccan cedar,18,moroccan cedar,cedar,1,fuzzy,100.0,49
+liatris,18,liatris,,0,unmatched,61.5,0
+blood grapefruit,17,blood grapefruit,grapefruit,1,fuzzy,100.0,74
+camphor,17,camphor,camphoreous,1,fuzzy,90.0,132
+cinnamon leaf,17,cinnamon,cinnamon,1,exact,100.0,66
+white currant,17,white currant,black currant,1,fuzzy,90.0,43
+white grapefruit,17,white grapefruit,grapefruit,1,fuzzy,100.0,74
+aloe vera,17,aloe vera,,0,unmatched,77.1,0
+celery,17,celery,celery,1,exact,100.0,42
+japanese cherry blossom,17,japanese cherry,cherry,1,fuzzy,100.0,82
+matcha tea,17,matcha tea,tea,1,fuzzy,100.0,56
+white violet,17,white violet,violet,1,fuzzy,100.0,66
+petalia,17,petalia,,0,unmatched,67.5,0
+marzipan,17,marzipan,,0,unmatched,67.5,0
+jasmine tea,17,jasmine tea,tea,1,fuzzy,100.0,56
+holly,17,holly,,0,unmatched,66.7,0
+white orchid,17,white orchid,,0,unmatched,68.4,0
+casablanca lily,17,casablanca lily,lily,1,fuzzy,100.0,71
+turkey red rose,17,turkey red rose,rose,1,fuzzy,100.0,332
+dark woodsy notes,17,dark woodsy,woody,1,fuzzy,90.9,679
+cetalox,17,cetalox,,0,unmatched,60.0,0
+himalayan cedar,17,himalayan cedar,cedar,1,fuzzy,100.0,49
+maltol,17,maltol,,0,unmatched,72.7,0
+orange leaf,16,orange,orange,1,exact,100.0,98
+ice cream,16,ice cream,creamy,1,fuzzy,90.9,190
+almond tree,16,almond tree,almond,1,fuzzy,90.0,87
+cascalone,16,cascalone,,0,unmatched,67.5,0
+mace,16,mace,,0,unmatched,67.5,0
+gentiana,16,gentiana,,0,unmatched,67.5,0
+cappuccino,16,cappuccino,,0,unmatched,60.0,0
+black,16,black,black currant,1,fuzzy,90.0,43
+spruce,16,spruce,,0,unmatched,54.5,0
+milk mousse,16,milk mousse,,0,unmatched,80.0,0
+black elder,16,black elder,,0,unmatched,72.7,0
+italian jasmine,16,italian jasmine,jasmin,1,fuzzy,92.3,103
+italian iris,16,italian iris,,0,unmatched,67.5,0
+rose geranium,16,rose geranium,geranium,1,fuzzy,100.0,61
+mahonial,16,mahonial,,0,unmatched,71.4,0
+russian leather,16,russian leather,leathery,1,fuzzy,93.3,54
+berry fruits,15,berry fruits,berry,1,fuzzy,90.0,156
+green almond,15,green almond,almond,1,fuzzy,100.0,87
+yellow freesia,15,yellow freesia,,0,unmatched,72.0,0
+mangosteen,15,mangosteen,,0,unmatched,67.5,0
+west indian bay,15,west indian bay,,0,unmatched,72.0,0
+black cardamom,15,black cardamom,,0,unmatched,67.5,0
+earl grey tea,15,earl grey tea,tea,1,fuzzy,100.0,56
+aromatic notes,15,aromatic,aromatic,1,exact,100.0,76
+lime (linden blossom),15,lime,lemon;citrus,2,synonym,100.0,400
+raspberry bloom,15,raspberry bloom,berry,1,fuzzy,90.0,156
+mirabelle plum,15,mirabelle plum,plum,1,fuzzy,100.0,61
+indonesian nutmeg,15,indonesian nutmeg,,0,unmatched,60.0,0
+apple tree,15,apple tree,apple,1,fuzzy,90.0,308
+nasturtium,15,nasturtium,,0,unmatched,67.5,0
+hortensia,15,hortensia,,0,unmatched,65.5,0
+turkish rose oil,15,turkish rose,rose,1,synonym,100.0,332
+gingerbread,15,gingerbread,,0,unmatched,67.5,0
+arum lily,15,arum lily,lily,1,fuzzy,100.0,71
+creme brulee,15,creme brulee,,0,unmatched,72.0,0
+dreamwood,15,dreamwood,,0,unmatched,80.0,0
+orcanox,15,orcanox,,0,unmatched,65.5,0
+neroli essence,14,neroli,orangeflower;citrus,2,synonym,100.0,407
+caviar,14,caviar,,0,unmatched,60.0,0
+parma violet,14,parma violet,violet,1,fuzzy,100.0,66
+algae,14,algae,,0,unmatched,60.0,0
+dewberry,14,dewberry,berry,1,fuzzy,90.0,156
+italian orange,14,italian orange,orange,1,fuzzy,100.0,98
+tropical fruit,14,tropical,tropical,1,exact,100.0,386
+tyger lily,14,tyger lily,lily,1,fuzzy,100.0,71
+graperfuit,14,graperfuit,grape,1,fuzzy,90.0,91
+piña colada,14,pi a colada,,0,unmatched,60.0,0
+bourbon pepper,14,bourbon pepper,,0,unmatched,77.1,0
+candied fruits,14,candied fruits,,0,unmatched,83.3,0
+rhubarb leaf,14,rhubarb,green;fruity,2,synonym,100.0,2618
+oily notes,14,oily,oily,1,exact,100.0,388
+siberian pine,14,siberian pine,pine,1,fuzzy,100.0,78
+ambrettolide,14,ambrettolide,,0,unmatched,80.0,0
+madagascar ylang-ylang,14,madagascar ylang-ylang,,0,unmatched,60.0,0
+candied almond,14,candied almond,almond,1,fuzzy,100.0,87
+marshamallow,14,marshamallow,,0,unmatched,60.0,0
+pink lotus,14,pink lotus,,0,unmatched,77.1,0
+italian orris root,14,italian orris root,orris,1,fuzzy,90.0,59
+bran,14,bran,brandy,1,fuzzy,90.0,42
+mexican vanilla,14,mexican vanilla,vanilla,1,fuzzy,100.0,111
+lorenox,14,lorenox,,0,unmatched,61.5,0
+cabreuva,13,cabreuva,,0,unmatched,60.0,0
+hibiscus seed,13,hibiscus,floral;fruity,2,synonym,100.0,2507
+calabrian mandarin,13,calabrian mandarin,,0,unmatched,60.0,0
+bitter orange blossom,13,bitter orange,orange,1,fuzzy,100.0,98
+magnolia petals,13,magnolia,floral;citrus,2,synonym,100.0,1322
+seagrass,13,seagrass,,0,unmatched,72.0,0
+asafoetida,13,asafoetida,,0,unmatched,54.0,0
+paradisone,13,paradisone,,0,unmatched,77.1,0
+mango blossom,13,mango,tropical;fruity,2,synonym,100.0,1979
+grenadine,13,grenadine,,0,unmatched,80.0,0
+false jasmine,13,false jasmine,jasmin,1,fuzzy,92.3,103
+black fig,13,black fig,,0,unmatched,72.0,0
+water mint,13,water mint,mint,1,fuzzy,100.0,226
+red poppy,13,red poppy,,0,unmatched,60.0,0
+water fruit,13,water,,0,unmatched,72.0,0
+damask plum,13,damask plum,plum,1,fuzzy,100.0,61
+pink tulip,13,pink tulip,,0,unmatched,77.1,0
+pataqueira,13,pataqueira,,0,unmatched,60.0,0
+amyl salicylate,13,amyl salicylate,,0,unmatched,72.0,0
+nutmeg flower,13,nutmeg,spicy,1,synonym,100.0,464
+pink jasmine,13,pink jasmine,jasmin,1,fuzzy,92.3,103
+blackwood,13,blackwood,,0,unmatched,80.0,0
+kashmir wood,13,kashmir,,0,unmatched,61.5,0
+chrysanthemum,12,chrysanthemum,,0,unmatched,72.0,0
+forest fruits,12,forest fruits,,0,unmatched,83.3,0
+amber xtreme,12,amber xtreme,amber,1,fuzzy,90.0,101
+pear leaf,12,pear,pear,1,exact,100.0,130
+french orange flower,12,french orange,orange,1,fuzzy,100.0,98
+watercress,12,watercress,,0,unmatched,60.0,0
+gourmand accord,12,gourmand,,0,unmatched,67.5,0
+orange oil,12,orange,orange,1,exact,100.0,98
+coriander leaf,12,coriander,herbal;spicy;citrus,3,synonym,100.0,1328
+persimmon,12,persimmon,,0,unmatched,77.1,0
+timur,12,timur,,0,unmatched,54.0,0
+boronia,12,boronia,,0,unmatched,54.0,0
+bellini,12,bellini,,0,unmatched,53.3,0
+meringue,12,meringue,,0,unmatched,67.5,0
+linen,12,linen,,0,unmatched,66.7,0
+coton candy,12,coton candy,,0,unmatched,72.7,0
+rhododendron,12,rhododendron,,0,unmatched,60.0,0
+olive blossom,12,olive,,0,unmatched,66.7,0
+biscuit,12,biscuit,,0,unmatched,60.0,0
+snowdrops,12,snowdrops,,0,unmatched,67.5,0
+velvet,12,velvet,,0,unmatched,66.7,0
+red lily,12,red lily,lily,1,fuzzy,100.0,71
+mimosa absolute,12,mimosa,floral;powdery;honey,3,synonym,100.0,1235
+chinese jasmine,12,chinese jasmine,jasmin,1,fuzzy,92.3,103
+wallflower,12,wallflower,,0,unmatched,63.6,0
+pomarose,12,pomarose,rose,1,fuzzy,90.0,332
+breu-branco,12,breu-branco,,0,unmatched,60.0,0
+mysore sandalwood,12,mysore sandalwood,sandalwood,1,fuzzy,100.0,36
+loukhoum,11,loukhoum,,0,unmatched,60.0,0
+rain notes,11,rain,,0,unmatched,67.5,0
+goji berries,11,goji berries,,0,unmatched,76.0,0
+indian saffron,11,indian saffron,,0,unmatched,60.0,0
+blue lavender,11,blue lavender,lavender,1,fuzzy,100.0,44
+baie rose,11,baie rose,rose,1,fuzzy,100.0,332
+juniper berry,11,juniper berry,berry,1,fuzzy,100.0,156
+maple sap,11,maple sap,,0,unmatched,75.0,0
+copal,11,copal,,0,unmatched,67.5,0
+monoi oil,11,monoi,,0,unmatched,67.5,0
+tiramisu,11,tiramisu,,0,unmatched,60.0,0
+brazilian redwood,11,brazilian redwood,,0,unmatched,80.0,0
+white lotus,11,white lotus,,0,unmatched,68.4,0
+kyara incense,11,kyara incense,,0,unmatched,67.5,0
+wild jasmine,11,wild jasmine,jasmin,1,fuzzy,92.3,103
+white magnolia,11,white magnolia,,0,unmatched,68.4,0
+hinoki,11,hinoki,,0,unmatched,57.1,0
+vetiver root,11,vetiver root,vetiver,1,fuzzy,90.0,38
+chinese cedar,11,chinese cedar,cedar,1,fuzzy,100.0,49
+synthetic civet,11,synthetic civet,,0,unmatched,62.2,0
+sinfonide,11,sinfonide,,0,unmatched,60.0,0
+aquatic notes,10,aquatic,,0,unmatched,66.7,0
+boysenberry,10,boysenberry,berry,1,fuzzy,90.0,156
+exotic spices,10,exotic spices,,0,unmatched,72.7,0
+lime blossom,10,lime,lemon;citrus,2,synonym,100.0,400
+pumpkin,10,pumpkin,,0,unmatched,77.1,0
+white leather,10,white leather,leathery,1,fuzzy,93.3,54
+yellow plum,10,yellow plum,plum,1,fuzzy,100.0,61
+coconut blossom,10,coconut,coconut,1,exact,100.0,91
+agave,10,agave,,0,unmatched,60.0,0
+banana leaf,10,banana,banana,1,exact,100.0,128
+french rose,10,french rose,rose,1,fuzzy,100.0,332
+heather,10,heather,,0,unmatched,80.0,0
+mulberry,10,mulberry,berry,1,fuzzy,90.0,156
+raisin,10,raisin,,0,unmatched,66.7,0
+syrup,10,syrup,,0,unmatched,60.0,0
+cedar essence,10,cedar,cedar,1,exact,100.0,49
+dulce de leche,10,dulce de leche,,0,unmatched,61.5,0
+dyers greenweed,10,dyer s greenweed,green,1,fuzzy,90.0,1446
+blue hyacinth,10,blue hyacinth,hyacinth,1,fuzzy,100.0,58
+black leather,10,black leather,leathery,1,fuzzy,93.3,54
+macadamia,10,macadamia,,0,unmatched,54.0,0
+black iris,10,black iris,,0,unmatched,67.5,0
+mugane,10,mugane,,0,unmatched,66.7,0
+brazil nut,10,brazil nut,nutty,1,synonym,100.0,366
+ambrocenide,10,ambrocenide,,0,unmatched,80.0,0
+ambertonic,10,ambertonic,amber,1,fuzzy,90.0,101
+ambrofix,10,ambrofix,,0,unmatched,80.0,0
+red amber,10,red amber,amber,1,fuzzy,100.0,101
+tonic water,9,tonic water,,0,unmatched,75.0,0
+co2 extracts,9,co2 extracts,,0,unmatched,60.0,0
+pink nerium oleander,9,pink nerium oleander,,0,unmatched,77.1,0
+pimento seeds,9,pimento,spicy;clove,2,synonym,100.0,469
+white ginger lily,9,white ginger lily,lily,1,fuzzy,100.0,71
+tomato,9,tomato,tomato,1,exact,100.0,37
+italian tangerine,9,italian tangerine,,0,unmatched,77.1,0
+strawberry leaf,9,strawberry,strawberry,1,exact,100.0,49
+vine,9,vine,,0,unmatched,75.0,0
+red algae,9,red algae,,0,unmatched,67.5,0
+citrus,9,citrus,citrus,1,exact,100.0,379
+californian lemon,9,californian lemon,lemon,1,fuzzy,100.0,81
+pebbles,9,pebbles,,0,unmatched,60.0,0
+vinyl,9,vinyl,,0,unmatched,60.0,0
+flint,9,flint,,0,unmatched,66.7,0
+palm tree,9,palm tree,,0,unmatched,67.5,0
+ash,9,ash,,0,unmatched,72.0,0
+mirabilis,9,mirabilis,,0,unmatched,60.0,0
+oolong tea,9,oolong tea,tea,1,fuzzy,100.0,56
+nougat,9,nougat,,0,unmatched,54.5,0
+lady of the night flower,9,lady of the night,,0,unmatched,60.0,0
+vanilla sugar,9,vanilla sugar,vanilla,1,fuzzy,90.0,111
+coffee blossom,9,coffee,coffee,1,exact,100.0,110
+leatherwood,9,leatherwood,,0,unmatched,80.0,0
+paramela,9,paramela,,0,unmatched,77.1,0
+blonde woods,9,blonde woods,,0,unmatched,80.0,0
+gray musk,9,gray musk,musk,1,fuzzy,100.0,98
+guarana,8,guarana,,0,unmatched,61.5,0
+blue sage,8,blue sage,,0,unmatched,77.1,0
+ginseng,8,ginseng,,0,unmatched,67.5,0
+nettle,8,nettle,,0,unmatched,60.0,0
+marmalade,8,marmalade,,0,unmatched,67.5,0
+florida grapefruit,8,florida grapefruit,grapefruit,1,fuzzy,100.0,74
+campari,8,campari,,0,unmatched,67.5,0
+galanga,8,galanga,,0,unmatched,61.5,0
+karo karounde,8,karo karounde,,0,unmatched,60.0,0
+finger lime,8,finger lime,,0,unmatched,67.5,0
+reed,8,reed,,0,unmatched,66.7,0
+hyssop,8,hyssop,,0,unmatched,72.0,0
+limoncello,8,limoncello,,0,unmatched,72.0,0
+citrus blossom,8,citrus,citrus,1,exact,100.0,379
+tequila,8,tequila,,0,unmatched,72.0,0
+mushroom,8,mushroom,mushroom,1,exact,100.0,99
+nerium oleander,8,nerium oleander,,0,unmatched,75.0,0
+peat,8,peat,,0,unmatched,75.0,0
+plum tree,8,plum tree,plum,1,fuzzy,90.0,61
+strelitzia,8,strelitzia,,0,unmatched,60.0,0
+ishpink,8,ishpink,,0,unmatched,67.5,0
+ocotea quixos,8,ocotea quixos,tea,1,fuzzy,90.0,56
+thuja,8,thuja,,0,unmatched,51.4,0
+maninka,8,maninka,,0,unmatched,61.5,0
+olive,8,olive,,0,unmatched,66.7,0
+transparent woods,8,transparent woods,,0,unmatched,80.0,0
+oak tree,8,oak tree,,0,unmatched,67.5,0
+barley,8,barley,,0,unmatched,60.0,0
+panacotta,8,panacotta,,0,unmatched,72.0,0
+liquidambar,8,liquidambar,,0,unmatched,72.0,0
+indian vanilla,8,indian vanilla,vanilla,1,fuzzy,100.0,111
+egyptian pelargonium,7,egyptian pelargonium,,0,unmatched,67.5,0
+jackfruit,7,jackfruit,,0,unmatched,81.8,0
+ambrox super,7,ambrox super,,0,unmatched,80.0,0
+apple tree blossom,7,apple tree,apple,1,fuzzy,90.0,308
+bergamot leaf,7,bergamot,bergamot,1,exact,100.0,32
+italian cypress,7,italian cypress,,0,unmatched,60.0,0
+white wine,7,white wine,winey,1,fuzzy,88.9,221
+calypsone,7,calypsone,,0,unmatched,67.5,0
+iced lemon,7,iced lemon,lemon,1,fuzzy,100.0,81
+vermouth,7,vermouth,,0,unmatched,62.5,0
+pitanga,7,pitanga,,0,unmatched,60.0,0
+citrus leaf,7,citrus,citrus,1,exact,100.0,379
+martini,7,martini,,0,unmatched,70.6,0
+rooibos tea,7,rooibos tea,tea,1,fuzzy,100.0,56
+gunpowder,7,gunpowder,,0,unmatched,75.0,0
+african ginger,7,african ginger,,0,unmatched,67.5,0
+flower petals,7,,,0,unmatched,0.0,0
+larch,7,larch,,0,unmatched,67.5,0
+peppertree,7,peppertree,,0,unmatched,67.5,0
+asphalt,7,asphalt,,0,unmatched,60.0,0
+flax,7,flax,,0,unmatched,60.0,0
+candied orange,7,candied orange,orange,1,fuzzy,100.0,98
+chinese peony,7,chinese peony,,0,unmatched,67.5,0
+floral fruity notes,7,floral fruity,fruity,1,fuzzy,100.0,1902
+pepperwood or hercules club,7,pepperwood or hercules club,,0,unmatched,76.0,0
+indian ginger,7,indian ginger,,0,unmatched,67.5,0
+karo-korund,7,karo-korund,,0,unmatched,54.0,0
+curry tree,7,curry tree,,0,unmatched,67.5,0
+wild lavender,7,wild lavender,lavender,1,fuzzy,100.0,44
+blue rose,7,blue rose,rose,1,fuzzy,100.0,332
+orangewood,7,orangewood,orange,1,fuzzy,90.0,98
+egyptian musk,7,egyptian musk,musk,1,fuzzy,100.0,98
+plumeria,7,plumeria,plum,1,fuzzy,90.0,61
+butterfly orchid,7,butterfly orchid,,0,unmatched,83.1,0
+massoia,7,massoia,,0,unmatched,51.4,0
+lactones,7,lactones,,0,unmatched,75.0,0
+light amber,7,light amber,amber,1,fuzzy,100.0,101
+marron glace,7,marron glace,,0,unmatched,72.0,0
+oriental woodsy notes,7,oriental woodsy,woody,1,fuzzy,90.9,679
+sylkolide,7,sylkolide,,0,unmatched,51.4,0
+egyptian balsam,7,egyptian balsam,,0,unmatched,85.7,0
+bubble gum,6,bubble gum,,0,unmatched,72.0,0
+papaya flower,6,papaya,tropical;fruity,2,synonym,100.0,1979
+citrus leaves,6,citrus,citrus,1,exact,100.0,379
+lotus leaf,6,lotus,floral;ozone,2,synonym,100.0,1118
+chinese cinnamon wood,6,chinese cinnamon,cinnamon,1,fuzzy,100.0,66
+champagne rosé,6,champagne ros,,0,unmatched,85.7,0
+soybean,6,soybean,,0,unmatched,60.0,0
+pandanus,6,pandanus,,0,unmatched,60.0,0
+green lilac,6,green lilac,green,1,fuzzy,90.0,1446
+bergamot blossom,6,bergamot,bergamot,1,exact,100.0,32
+pimento leaf,6,pimento,spicy;clove,2,synonym,100.0,469
+vanillin,6,vanillin,,0,unmatched,80.0,0
+iris petals,6,iris,orris;violet;powdery,3,synonym,100.0,261
+mock orange,6,mock orange,orange,1,fuzzy,100.0,98
+nectarine blossom,6,nectarine,peach;fruity,2,synonym,100.0,1917
+barberry,6,barberry,berry,1,fuzzy,90.0,156
+red sandalwood,6,red sandalwood,sandalwood,1,fuzzy,100.0,36
+cloudberry,6,cloudberry,berry,1,fuzzy,90.0,156
+storax,6,storax,,0,unmatched,72.0,0
+lydia broom,6,lydia broom,,0,unmatched,80.0,0
+prunella,6,prunella,,0,unmatched,60.0,0
+rice basmati,6,rice basmati,,0,unmatched,67.5,0
+water flowers,6,water,,0,unmatched,72.0,0
+lime peel,6,lime peel,,0,unmatched,60.0,0
+madagascar cloves,6,madagascar cloves,clove,1,fuzzy,90.9,34
+sicilian citruses,6,sicilian citruses,citrus,1,fuzzy,90.0,379
+javanol,6,javanol,,0,unmatched,60.0,0
+safraleine,6,safraleine,,0,unmatched,77.1,0
+desert rose,6,desert rose,rose,1,fuzzy,100.0,332
+indole,6,indole,,0,unmatched,66.7,0
+clove leaf,6,clove,clove,1,exact,100.0,34
+cypress leaf,6,cypress,pine;woody,2,synonym,100.0,707
+cherry liqueur,6,cherry liqueur,cherry,1,fuzzy,90.0,82
+massoia wood,6,massoia,,0,unmatched,51.4,0
+honeycomb,6,honeycomb,honey,1,fuzzy,90.0,157
+sweet grass,6,sweet grass,grassy,1,fuzzy,90.9,64
+cedar leaves,6,cedar,cedar,1,exact,100.0,49
+boxwood,6,boxwood,,0,unmatched,66.7,0
+silver fir,6,silver fir,,0,unmatched,72.0,0
+boletus edulis,6,boletus edulis,,0,unmatched,65.5,0
+cherry extract,6,cherry,cherry,1,exact,100.0,82
+spanish jasmine,6,spanish jasmine,jasmin,1,fuzzy,92.3,103
+cassia bourbon,6,cassia bourbon,,0,unmatched,67.5,0
+henna,6,henna,,0,unmatched,60.0,0
+buddleia,6,buddleia,,0,unmatched,60.0,0
+bourbon whiskey,6,bourbon whiskey,,0,unmatched,67.5,0
+indian spices,6,indian spices,,0,unmatched,72.7,0
+cedarmoss,6,cedarmoss,cedar,1,fuzzy,90.0,49
+natural vanilla,6,natural vanilla,vanilla,1,fuzzy,100.0,111
+pear wood,6,pear,pear,1,exact,100.0,130
+african violet,5,african violet,violet,1,fuzzy,100.0,66
+wasabi,5,wasabi,,0,unmatched,60.0,0
+green mango,5,green mango,green,1,fuzzy,90.0,1446
+ground cherry,5,ground cherry,cherry,1,fuzzy,100.0,82
+pear ice cream,5,pear ice cream,creamy,1,fuzzy,90.9,190
+red litchi,5,red litchi,,0,unmatched,60.0,0
+olive leaf,5,olive,,0,unmatched,66.7,0
+star apple,5,star apple,apple,1,fuzzy,100.0,308
+rangoon creeper,5,rangoon creeper,,0,unmatched,77.1,0
+chinotto,5,chinotto,,0,unmatched,67.5,0
+valerian,5,valerian,,0,unmatched,61.5,0
+mandora,5,mandora,,0,unmatched,60.0,0
+pink litchi,5,pink litchi,,0,unmatched,77.1,0
+italian violet,5,italian violet,violet,1,fuzzy,100.0,66
+soap,5,soap,soapy,1,fuzzy,88.9,50
+japanese osmanthus,5,japanese osmanthus,,0,unmatched,67.5,0
+cilantro,5,cilantro,,0,unmatched,72.0,0
+aquozone,5,aquozone,ozone,1,fuzzy,90.0,39
+tangerine blossom,5,tangerine,orange;citrus,2,synonym,100.0,424
+pansy,5,pansy,,0,unmatched,60.0,0
+yellow fruits,5,yellow fruits,,0,unmatched,83.3,0
+snow,5,snow,,0,unmatched,60.0,0
+green anjou pears,5,green anjou pears,green,1,fuzzy,90.0,1446
+japanese loquat,5,japanese loquat,,0,unmatched,67.5,0
+hellebore flower,5,hellebore,,0,unmatched,60.0,0
+pepper oil,5,pepper,spicy,1,synonym,100.0,464
+pepperwood,5,pepperwood,,0,unmatched,80.0,0
+tahitian gardenia,5,tahitian gardenia,,0,unmatched,72.0,0
+mirabella plum,5,mirabella plum,plum,1,fuzzy,100.0,61
+rosebay willowherb,5,rosebay willowherb,rose,1,fuzzy,90.0,332
+red currant leaf,5,red currant,berry;fruity,2,synonym,100.0,1921
+black licorice,5,black licorice,,0,unmatched,67.5,0
+poplar (populus) buds,5,poplar buds,,0,unmatched,67.5,0
+stems greens,5,stems greens,green,1,fuzzy,90.9,1446
+blackberry blossom,5,blackberry,berry,1,fuzzy,90.0,156
+candied ginger,5,candied ginger,,0,unmatched,67.5,0
+confetti (sugared almonds),5,confetti,,0,unmatched,57.1,0
+muscenone,5,muscenone,,0,unmatched,77.1,0
+hamanasu or japanese rose,5,hamanasu or japanese rose,rose,1,fuzzy,100.0,332
+primrose,5,primrose,rose,1,fuzzy,90.0,332
+pineapple blossom,5,pineapple,pineapple,1,exact,100.0,205
+jabuticaba,5,jabuticaba,,0,unmatched,54.0,0
+kulfi,5,kulfi,,0,unmatched,60.0,0
+nutty notes,5,nutty,nutty,1,exact,100.0,366
+guava blossom,5,guava,tropical;fruity,2,synonym,100.0,1979
+rubber,5,rubber,,0,unmatched,60.0,0
+black locust honey,5,black locust honey,honey,1,fuzzy,100.0,157
+pink lily,5,pink lily,lily,1,fuzzy,100.0,71
+edelweiss,5,edelweiss,,0,unmatched,58.8,0
+lantana,5,lantana,,0,unmatched,76.9,0
+yellow narcissus,5,yellow narcissus,,0,unmatched,60.0,0
+wood resin,5,,,0,unmatched,0.0,0
+mahonia,5,mahonia,,0,unmatched,61.5,0
+evernyl,5,evernyl,,0,unmatched,61.5,0
+french narcissus,5,french narcissus,,0,unmatched,67.5,0
+chocolate flower,5,chocolate,chocolate,1,exact,100.0,69
+clay,5,clay,,0,unmatched,67.5,0
+plum wood,5,plum,plum,1,exact,100.0,61
+fire,5,fire,,0,unmatched,66.7,0
+ambretone,5,ambretone,,0,unmatched,80.0,0
+black basil,4,black basil,,0,unmatched,67.5,0
+mandarin,4,mandarin,orange;citrus,2,synonym,100.0,424
+argentinian lemon,4,argentinian lemon,lemon,1,fuzzy,100.0,81
+indian mandarin,4,indian mandarin,,0,unmatched,60.0,0
+hog plum,4,hog plum,plum,1,fuzzy,100.0,61
+white pear,4,white pear,pear,1,fuzzy,100.0,130
+yellow rose,4,yellow rose,rose,1,fuzzy,100.0,332
+maraschino cherry,4,maraschino cherry,cherry,1,fuzzy,100.0,82
+curacao,4,curacao,,0,unmatched,51.4,0
+sand lily,4,sand lily,lily,1,fuzzy,100.0,71
+green tangerine,4,green tangerine,green,1,fuzzy,90.0,1446
+california orange,4,california orange,orange,1,fuzzy,100.0,98
+bigarade,4,bigarade,,0,unmatched,61.5,0
+rose mallow,4,rose mallow,rose,1,fuzzy,90.0,332
+jasmine leaf,4,jasmine,jasmin,1,synonym,100.0,103
+lysylang,4,lysylang,,0,unmatched,60.0,0
+methyl pamplemousse,4,methyl pamplemousse,,0,unmatched,72.0,0
+tangelo,4,tangelo,,0,unmatched,77.1,0
+dandelion,4,dandelion,,0,unmatched,72.0,0
+scent trek®,4,scent trek,,0,unmatched,60.0,0
+dill,4,dill,,0,unmatched,67.5,0
+sour cherry blossom,4,sour cherry,cherry,1,fuzzy,100.0,82
+diamond orchid,4,diamond orchid,,0,unmatched,75.0,0
+wine lees,4,wine lees,,0,unmatched,80.0,0
+cachaça,4,cacha a,almond,1,fuzzy,90.0,87
+grape leaves,4,grape,grape,1,exact,100.0,91
+santolina,4,santolina,,0,unmatched,54.0,0
+white hyacinth,4,white hyacinth,hyacinth,1,fuzzy,100.0,58
+banana flower,4,banana,banana,1,exact,100.0,128
+parsley,4,parsley,,0,unmatched,77.1,0
+fuchsia,4,fuchsia,,0,unmatched,47.1,0
+apple leaf,4,apple,apple,1,exact,100.0,308
+betel pepper,4,betel pepper,,0,unmatched,77.1,0
+beetroot,4,beetroot,,0,unmatched,67.5,0
+iran galbanum,4,iran galbanum,,0,unmatched,62.5,0
+cacao butter,4,cacao butter,buttery,1,fuzzy,92.3,139
+red tea,4,red tea,tea,1,fuzzy,100.0,56
+japanese plum,4,japanese plum,plum,1,fuzzy,100.0,61
+mayflower,4,mayflower,,0,unmatched,67.5,0
+brazilian mandarin,4,brazilian mandarin,,0,unmatched,60.0,0
+dihydromyrcenol,4,dihydromyrcenol,,0,unmatched,60.0,0
+silkwood blossom,4,silkwood,,0,unmatched,80.0,0
+gorse,4,gorse,,0,unmatched,66.7,0
+daim,4,daim,,0,unmatched,67.5,0
+indonesian jasmine,4,indonesian jasmine,jasmin,1,fuzzy,92.3,103
+balsamic vinegar,4,balsamic vinegar,balsamic,1,fuzzy,90.0,298
+yogurt,4,yogurt,,0,unmatched,67.5,0
+white carnation,4,white carnation,,0,unmatched,68.4,0
+cashew,4,cashew,,0,unmatched,50.0,0
+white rum,4,white rum,rummy,1,fuzzy,90.0,89
+milk chocolate,4,milk chocolate,chocolate,1,fuzzy,100.0,69
+lemon balm,4,lemon balm,lemon,1,fuzzy,90.0,81
+cyperus esculentus,4,cyperus esculentus,,0,unmatched,72.0,0
+tansy,4,tansy,,0,unmatched,72.0,0
+genet,4,genet,,0,unmatched,66.7,0
+geosmin,4,geosmin,,0,unmatched,77.1,0
+helvetolide,4,helvetolide,,0,unmatched,60.0,0
+hot iron,4,hot iron,,0,unmatched,66.7,0
+white heliotrope,4,white heliotrope,,0,unmatched,68.4,0
+jacaranda,4,jacaranda,,0,unmatched,65.5,0
+iris butter,4,iris butter,buttery,1,fuzzy,92.3,139
+pine tar,4,pine tar,pine,1,fuzzy,90.0,78
+bulrush,4,bulrush,,0,unmatched,62.5,0
+sycamore,4,sycamore,,0,unmatched,63.2,0
+almond cream,4,almond cream,creamy,1,fuzzy,90.9,190
+laburnum,4,laburnum,,0,unmatched,72.0,0
+white tabacco,4,white tabacco,,0,unmatched,85.7,0
+hazelnut cocoa spread,4,hazelnut cocoa spread,cocoa,1,fuzzy,90.0,118
+coal,4,coal,,0,unmatched,77.1,0
+georgywood,4,georgywood,,0,unmatched,80.0,0
+thanaka wood,4,thanaka,,0,unmatched,61.5,0
+mousse de saxe,4,mousse de saxe,,0,unmatched,67.5,0
+wild strawberry leaf,3,wild strawberry,strawberry,1,fuzzy,100.0,49
+kir royal,3,kir royal,,0,unmatched,61.5,0
+rosa rubiginosa,3,rosa rubiginosa,,0,unmatched,77.1,0
+khella,3,khella,,0,unmatched,51.4,0
+pea,3,pea,peach,1,fuzzy,90.0,95
+lemonade,3,lemonade,lemon,1,fuzzy,90.0,81
+fruity,3,fruity,fruity,1,exact,100.0,1902
+iced tea,3,iced tea,tea,1,fuzzy,100.0,56
+oat,3,oat,,0,unmatched,72.0,0
+ho wood,3,ho,alcoholic,1,fuzzy,90.0,105
+sweet pepper,3,sweet pepper,sweet,1,fuzzy,90.0,1429
+french pastries,3,french pastries,,0,unmatched,67.5,0
+myrrh oil,3,myrrh,balsamic;smoky,2,synonym,100.0,365
+indian pepper,3,indian pepper,,0,unmatched,77.1,0
+suntan lotion,3,suntan lotion,,0,unmatched,72.7,0
+sea buckthorn,3,sea buckthorn,,0,unmatched,69.2,0
+red peach,3,red peach,peach,1,fuzzy,100.0,95
+rice flower,3,rice,powdery;milky,2,synonym,100.0,251
+peanut,3,peanut,,0,unmatched,77.1,0
+chinese plum,3,chinese plum,plum,1,fuzzy,100.0,61
+hemlock,3,hemlock,,0,unmatched,53.3,0
+hivernal®,3,hivernal,,0,unmatched,71.4,0
+beech,3,beech,,0,unmatched,60.0,0
+white cyclamen,3,white cyclamen,,0,unmatched,68.4,0
+moroccan lemon,3,moroccan lemon,lemon,1,fuzzy,100.0,81
+forget me not,3,forget me not,,0,unmatched,72.0,0
+grapefruit leaf,3,grapefruit,grapefruit,1,exact,100.0,74
+lotus petals,3,lotus,floral;ozone,2,synonym,100.0,1118
+white almond,3,white almond,almond,1,fuzzy,100.0,87
+coral reef,3,coral reef,,0,unmatched,67.5,0
+elm,3,elm,,0,unmatched,60.0,0
+daiquiri,3,daiquiri,,0,unmatched,67.5,0
+chinese black tea,3,chinese black tea,tea,1,fuzzy,100.0,56
+tayberry,3,tayberry,berry,1,fuzzy,90.0,156
+chinese orange,3,chinese orange,orange,1,fuzzy,100.0,98
+egyptian sage,3,egyptian sage,,0,unmatched,77.1,0
+israeli basil,3,israeli basil,,0,unmatched,67.5,0
+milk cream,3,milk cream,creamy,1,fuzzy,90.9,190
+coriander extract,3,coriander,herbal;spicy;citrus,3,synonym,100.0,1328
+red freesia,3,red freesia,,0,unmatched,72.0,0
+green lily,3,green lily,lily,1,fuzzy,100.0,71
+bluebell,3,bluebell,,0,unmatched,60.0,0
+erigeron (fleabane),3,erigeron,,0,unmatched,67.5,0
+orchid pink leopard,3,orchid pink leopard,,0,unmatched,67.5,0
+white bergamot,3,white bergamot,bergamot,1,fuzzy,100.0,32
+soursop,3,soursop,sour,1,fuzzy,90.0,72
+chinese tea,3,chinese tea,tea,1,fuzzy,100.0,56
+pomegranate blossom,3,pomegranate,fruity;berry,2,synonym,100.0,1921
+masala chai,3,masala chai,,0,unmatched,77.1,0
+blackberry leaf,3,blackberry,berry,1,fuzzy,90.0,156
+laminaria,3,laminaria,,0,unmatched,67.5,0
+columbian coffee,3,columbian coffee,coffee,1,fuzzy,100.0,110
+cactus juice,3,cactus juice,,0,unmatched,80.0,0
+prunol,3,prunol,,0,unmatched,60.0,0
+dragon blood resin,3,dragon blood,,0,unmatched,72.0,0
+hibiscus blossom,3,hibiscus,floral;fruity,2,synonym,100.0,2507
+baobab,3,baobab,,0,unmatched,50.0,0
+bougainvillea,3,bougainvillea,,0,unmatched,72.0,0
+citruses water,3,citruses water,citrus,1,fuzzy,90.0,379
+iris leaf,3,iris,orris;violet;powdery,3,synonym,100.0,261
+pink hyacinth,3,pink hyacinth,hyacinth,1,fuzzy,100.0,58
+ginger leaf,3,ginger,spicy;citrus,2,synonym,100.0,803
+bourbon rose,3,bourbon rose,rose,1,fuzzy,100.0,332
+greengage,3,greengage,green,1,fuzzy,90.0,1446
+acerola,3,acerola,,0,unmatched,53.3,0
+hatkora lemon,3,hatkora lemon,lemon,1,fuzzy,100.0,81
+icing pink,3,icing pink,,0,unmatched,77.1,0
+fig wood bark,3,fig bark,,0,unmatched,60.0,0
+arnica,3,arnica,,0,unmatched,75.0,0
+rose oxide,3,rose oxide,rose,1,fuzzy,90.0,332
+rose leaf,3,rose,rose,1,exact,100.0,332
+yellow champaca,3,yellow champaca,,0,unmatched,60.0,0
+crithmum,3,crithmum,,0,unmatched,60.0,0
+french violet,3,french violet,violet,1,fuzzy,100.0,66
+tea tree oil,3,tea tree,tea,1,fuzzy,90.0,56
+white camelia,3,white camelia,,0,unmatched,70.6,0
+creosote bush,3,creosote bush,,0,unmatched,68.4,0
+cobblestone,3,cobblestone,,0,unmatched,67.5,0
+princess tree or paulownia,3,princess tree or paulownia,,0,unmatched,67.5,0
+silk,3,silk,,0,unmatched,66.7,0
+saffiano leather,3,saffiano leather,leathery,1,fuzzy,93.3,54
+periwinkle,3,periwinkle,,0,unmatched,77.1,0
+yellow water lily,3,yellow water lily,lily,1,fuzzy,100.0,71
+reseda,3,reseda,,0,unmatched,67.5,0
+lichen,3,lichen,,0,unmatched,60.0,0
+cottonwood (poplar),3,cottonwood,,0,unmatched,80.0,0
+propolis,3,propolis,,0,unmatched,60.0,0
+melilot or sweet clover,3,melilot or sweet clover,clove,1,fuzzy,90.9,34
+somalian opoponax,3,somalian opoponax,,0,unmatched,66.7,0
+white mimosa,3,white mimosa,,0,unmatched,68.4,0
+bay essence,3,bay,,0,unmatched,72.0,0
+cananga,3,cananga,,0,unmatched,76.9,0
+roasted nuts,3,roasted nuts,roasted,1,fuzzy,90.0,305
+choya loban,3,choya loban,,0,unmatched,60.0,0
+lipstick,3,lipstick,,0,unmatched,60.0,0
+black hemlock or tsuga,3,black hemlock or tsuga,,0,unmatched,85.5,0
+white nerium oleander,3,white nerium oleander,,0,unmatched,75.0,0
+pinot noir grapes,3,pinot noir grapes,grape,1,fuzzy,90.9,91
+cereals,3,cereals,,0,unmatched,66.7,0
+norlimbanol,3,norlimbanol,,0,unmatched,60.0,0
+cosmone,3,cosmone,,0,unmatched,66.7,0
+belambra tree,3,belambra tree,,0,unmatched,72.0,0
+calissons d'aix,3,calissons d aix,,0,unmatched,60.0,0
+madagascar sandalwood,3,madagascar sandalwood,sandalwood,1,fuzzy,100.0,36
+canadian balsam,3,canadian balsam,,0,unmatched,85.7,0
+choya nakh,3,choya nakh,,0,unmatched,60.0,0
+seashells,3,seashells,,0,unmatched,60.0,0
+juicy apricot,2,juicy apricot,apricot,1,fuzzy,100.0,78
+green pear,2,green pear,pear,1,fuzzy,100.0,130
+frosted berries,2,frosted berries,,0,unmatched,78.9,0
+aqual,2,aqual,,0,unmatched,66.7,0
+american apple,2,american apple,apple,1,fuzzy,100.0,308
+sake,2,sake,,0,unmatched,60.0,0
+sicilian citrus,2,sicilian citrus,citrus,1,fuzzy,100.0,379
+italian melon,2,italian melon,melon,1,fuzzy,100.0,132
+canadian fir,2,canadian fir,,0,unmatched,72.0,0
+cubeb or tailed pepper,2,cubeb or tailed pepper,,0,unmatched,77.1,0
+bread,2,bread,,0,unmatched,72.7,0
+black gardenia,2,black gardenia,,0,unmatched,61.5,0
+red fruits sorbet,2,red fruits sorbet,,0,unmatched,77.7,0
+ravensara,2,ravensara,,0,unmatched,60.0,0
+punch,2,punch,,0,unmatched,60.0,0
+peruvian pepper,2,peruvian pepper,,0,unmatched,77.1,0
+brioche,2,brioche,,0,unmatched,54.5,0
+croissant,2,croissant,,0,unmatched,67.5,0
+orange cassia tree,2,orange cassia tree,orange,1,fuzzy,90.0,98
+prickly pear,2,prickly pear,pear,1,fuzzy,100.0,130
+fig blossom,2,fig,fruity;green;coconut,3,synonym,100.0,2660
+pelargonium leaf,2,pelargonium,,0,unmatched,67.5,0
+water violet,2,water violet,violet,1,fuzzy,100.0,66
+lilybelle®,2,lilybelle,lily,1,fuzzy,90.0,71
+darjeeling tea,2,darjeeling tea,tea,1,fuzzy,100.0,56
+fabric,2,fabric,,0,unmatched,66.7,0
+galbanum leaf,2,galbanum,green;leafy,2,synonym,100.0,1461
+sicilian bitter orange,2,sicilian bitter orange,orange,1,fuzzy,100.0,98
+williams pear,2,williams pear,pear,1,fuzzy,100.0,130
+garden dill,2,garden dill,,0,unmatched,67.5,0
+calamansi,2,calamansi,,0,unmatched,72.0,0
+green orange,2,green orange,orange,1,fuzzy,100.0,98
+gasoline,2,gasoline,,0,unmatched,77.1,0
+green coriander,2,green coriander,green,1,fuzzy,90.0,1446
+red currant blossom,2,red currant,berry;fruity,2,synonym,100.0,1921
+almond wood,2,almond,almond,1,exact,100.0,87
+aglaia,2,aglaia,,0,unmatched,65.5,0
+toscanol,2,toscanol,,0,unmatched,62.5,0
+limewood,2,limewood,,0,unmatched,80.0,0
+green tea flower,2,green tea,tea,1,fuzzy,100.0,56
+amazon lily,2,amazon lily,lily,1,fuzzy,100.0,71
+eucalyptus blossom,2,eucalyptus,camphoreous;cooling,2,synonym,100.0,181
+lip gloss,2,lip gloss,,0,unmatched,60.0,0
+chimonanthus or wintersweet,2,chimonanthus or wintersweet,sweet,1,fuzzy,90.0,1429
+buddha wood,2,buddha,,0,unmatched,72.0,0
+orange pepper,2,orange pepper,orange,1,fuzzy,90.0,98
+blood,2,blood,,0,unmatched,72.0,0
+silver pine,2,silver pine,pine,1,fuzzy,100.0,78
+mimosa leaves,2,mimosa,floral;powdery;honey,3,synonym,100.0,1235
+pomegranate seed,2,pomegranate,fruity;berry,2,synonym,100.0,1921
+flouve,2,flouve,,0,unmatched,72.7,0
+frosted apple,2,frosted apple,apple,1,fuzzy,100.0,308
+chinese grapefruit,2,chinese grapefruit,grapefruit,1,fuzzy,100.0,74
+portulaca or pigweed,2,portulaca or pigweed,,0,unmatched,80.0,0
+paper,2,paper,,0,unmatched,72.0,0
+musk vodka,2,musk vodka,musk,1,fuzzy,90.0,98
+himalayan poppy,2,himalayan poppy,,0,unmatched,72.0,0
+basil leaf,2,basil,herbal;green,2,synonym,100.0,1889
+lapsang souchong tea,2,lapsang souchong tea,tea,1,fuzzy,100.0,56
+frosted orange,2,frosted orange,orange,1,fuzzy,100.0,98
+agave nectar,2,agave nectar,,0,unmatched,60.0,0
+chinese litchi,2,chinese litchi,,0,unmatched,67.5,0
+lemon leaf oil,2,lemon,lemon,1,exact,100.0,81
+cosmos flower,2,cosmos,,0,unmatched,60.0,0
+frosted melon,2,frosted melon,melon,1,fuzzy,100.0,132
+bulgarian light tobacco,2,bulgarian light tobacco,tobacco,1,fuzzy,100.0,102
+poinsettia,2,poinsettia,,0,unmatched,67.5,0
+kaffir lime,2,kaffir lime,,0,unmatched,60.0,0
+white ginger,2,white ginger,,0,unmatched,68.4,0
+nigerian ginger,2,nigerian ginger,,0,unmatched,67.5,0
+mystikal,2,mystikal,,0,unmatched,60.0,0
+apple juice,2,apple juice,apple,1,fuzzy,90.0,308
+nettle blossom,2,nettle,,0,unmatched,60.0,0
+mango tree,2,mango tree,,0,unmatched,67.5,0
+wild orange,2,wild orange,orange,1,fuzzy,100.0,98
+dianthus,2,dianthus,,0,unmatched,67.5,0
+avocado,2,avocado,,0,unmatched,50.0,0
+zinnia,2,zinnia,,0,unmatched,57.1,0
+blue curacao,2,blue curacao,,0,unmatched,56.0,0
+ginkgo,2,ginkgo,,0,unmatched,51.4,0
+tulsi,2,tulsi,,0,unmatched,54.5,0
+red cyclamen,2,red cyclamen,,0,unmatched,67.5,0
+head space waterfall,2,head space waterfall,,0,unmatched,64.3,0
+creamy flowers,2,creamy,creamy,1,exact,100.0,190
+pamplewood,2,pamplewood,,0,unmatched,80.0,0
+cypriol,2,cypriol,woody;earthy,2,synonym,100.0,936
+goldenrod,2,goldenrod,,0,unmatched,54.0,0
+egyptian tuberose,2,egyptian tuberose,rose,1,fuzzy,90.0,332
+white willow,2,white willow,,0,unmatched,60.0,0
+coffee co2,2,coffee co2,coffee,1,fuzzy,90.0,110
+cascarilla,2,cascarilla,,0,unmatched,58.8,0
+slate,2,slate,,0,unmatched,80.0,0
+dark patchouli,2,dark patchouli,,0,unmatched,72.0,0
+plastic,2,plastic,,0,unmatched,66.7,0
+neoprene,2,neoprene,,0,unmatched,60.0,0
+angels trumpet,2,angels trumpet,,0,unmatched,72.0,0
+white cardamom,2,white cardamom,,0,unmatched,68.4,0
+freesia petals,2,freesia,floral;fresh,2,synonym,100.0,1424
+privet,2,privet,,0,unmatched,67.5,0
+wild peony,2,wild peony,,0,unmatched,67.5,0
+red myrrh,2,red myrrh,,0,unmatched,60.0,0
+iris pallida,2,iris pallida,,0,unmatched,60.0,0
+coranol,2,coranol,,0,unmatched,65.5,0
+corall orchid,2,corall orchid,,0,unmatched,65.5,0
+buttercup,2,buttercup,,0,unmatched,75.0,0
+varnish accord,2,varnish,,0,unmatched,61.5,0
+althaea,2,althaea,,0,unmatched,72.0,0
+pink violet,2,pink violet,violet,1,fuzzy,100.0,66
+egyptian rose,2,egyptian rose,rose,1,fuzzy,100.0,332
+pink paprika,2,pink paprika,,0,unmatched,77.1,0
+talc,2,talc,,0,unmatched,77.1,0
+turnera diffusa (damiana),2,turnera diffusa,,0,unmatched,60.0,0
+hinoki incense,2,hinoki incense,,0,unmatched,67.5,0
+kyphi,2,kyphi,,0,unmatched,51.4,0
+carnation leaves,2,carnation,floral;clove,2,synonym,100.0,1121
+cornflower or sultan seeds,2,cornflower or sultan,,0,unmatched,73.6,0
+silk vine or milk broom,2,silk vine or milk broom,,0,unmatched,80.0,0
+red tulip,2,red tulip,,0,unmatched,60.0,0
+nympheal,2,nympheal,,0,unmatched,67.5,0
+magnolan,2,magnolan,,0,unmatched,67.5,0
+water pepper,2,water pepper,,0,unmatched,77.1,0
+snowberry,2,snowberry,berry,1,fuzzy,90.0,156
+cherimoya,2,cherimoya,,0,unmatched,72.0,0
+kephalis,2,kephalis,,0,unmatched,60.0,0
+rose jam,2,rose jam,rose,1,fuzzy,90.0,332
+curry,2,curry,,0,unmatched,72.7,0
+salicylic acid,2,salicylic acid,,0,unmatched,67.5,0
+egyptian rosewood,2,egyptian rosewood,rose,1,fuzzy,90.0,332
+yarrow,2,yarrow,,0,unmatched,51.4,0
+indonesian carnation,2,indonesian carnation,,0,unmatched,68.4,0
+cocobolo,2,cocobolo,,0,unmatched,80.0,0
+mangosteen blossom,2,mangosteen,,0,unmatched,67.5,0
+thistle,2,thistle,,0,unmatched,60.0,0
+belladonna,2,belladonna,,0,unmatched,62.5,0
+loganberry,2,loganberry,berry,1,fuzzy,90.0,156
+opium,2,opium,,0,unmatched,67.5,0
+pollen,2,pollen,,0,unmatched,61.5,0
+transparent flowers,2,transparent,,0,unmatched,67.5,0
+japanese cypress,2,japanese cypress,,0,unmatched,67.5,0
+violet woodsorrel,2,violet woodsorrel,violet,1,fuzzy,90.0,66
+vietnamese oud,2,vietnamese oud,,0,unmatched,72.0,0
+damascone,2,damascone,,0,unmatched,67.5,0
+carob tree,2,carob tree,,0,unmatched,67.5,0
+asian lily,2,asian lily,lily,1,fuzzy,100.0,71
+cork,2,cork,,0,unmatched,77.1,0
+woodruff or galium odoratum,2,woodruff or galium odoratum,,0,unmatched,80.0,0
+calycanthus,2,calycanthus,,0,unmatched,60.0,0
+fruit tea,2,tea,tea,1,exact,100.0,56
+cashalox,2,cashalox,,0,unmatched,60.0,0
+sideritis,2,sideritis,,0,unmatched,60.0,0
+mountain tea,2,mountain tea,tea,1,fuzzy,100.0,56
+safflower,2,safflower,,0,unmatched,66.7,0
+hazel bloosom,2,hazel bloosom,,0,unmatched,72.0,0
+satureja,2,satureja,,0,unmatched,66.7,0
+daphne,2,daphne,,0,unmatched,67.5,0
+redwood flower,2,redwood,,0,unmatched,66.7,0
+liv tyler rose,2,liv tyler rose,rose,1,fuzzy,100.0,332
+argan,2,argan,,0,unmatched,60.0,0
+vanilla caviar,2,vanilla caviar,vanilla,1,fuzzy,90.0,111
+moscow mule,2,moscow mule,,0,unmatched,67.5,0
+bark,2,bark,,0,unmatched,60.0,0
+tomato flower,2,tomato,tomato,1,exact,100.0,37
+panettone,2,panettone,,0,unmatched,67.5,0
+spearmint,2,spearmint,mint,1,fuzzy,90.0,226
+mariposa lily,2,mariposa lily,lily,1,fuzzy,100.0,71
+borage,2,borage,,0,unmatched,83.3,0
+rye,2,rye,,0,unmatched,72.0,0
+mitti attar,2,mitti attar,,0,unmatched,77.1,0
+teakwood essence,2,teakwood,tea,1,fuzzy,90.0,56
+cherry tree,2,cherry tree,cherry,1,fuzzy,90.0,82
+guaiacol,2,guaiacol,,0,unmatched,60.0,0
+ambrostar,2,ambrostar,,0,unmatched,80.0,0
+chinese patchouli,2,chinese patchouli,,0,unmatched,72.0,0
+black diamond,2,black diamond,,0,unmatched,81.8,0
+california redwood,2,california redwood,,0,unmatched,80.0,0
+ambreine,2,ambreine,,0,unmatched,80.0,0
+assam oud,2,assam oud,,0,unmatched,72.0,0
+serenolide,2,serenolide,,0,unmatched,60.0,0
+pancake,2,pancake,,0,unmatched,60.0,0
+california cedar,2,california cedar,cedar,1,fuzzy,100.0,49
+rhum agricole,2,rhum agricole,,0,unmatched,66.7,0
+amber oil,2,amber,amber,1,exact,100.0,101
+serbian oakmoss,2,serbian oakmoss,,0,unmatched,60.0,0
+muhuhu,2,muhuhu,,0,unmatched,60.0,0
+indonesian myrrh,2,indonesian myrrh,,0,unmatched,60.0,0
+australian blue cypress,2,australian blue cypress,,0,unmatched,64.3,0
+concrete,1,concrete,,0,unmatched,72.0,0
+dried apricot,1,dried apricot,apricot,1,fuzzy,100.0,78
+dark plum wu mei,1,dark plum wu mei,plum,1,fuzzy,90.0,61
+coffee tincture,1,coffee tincture,coffee,1,fuzzy,90.0,110
+eglantine rose,1,eglantine rose,rose,1,fuzzy,100.0,332
+aluminum,1,aluminum,,0,unmatched,67.5,0
+red willow,1,red willow,,0,unmatched,60.0,0
+frosted mango,1,frosted mango,,0,unmatched,77.1,0
+red nectarine,1,red nectarine,,0,unmatched,77.1,0
+iodine,1,iodine,,0,unmatched,77.1,0
+medlar,1,medlar,,0,unmatched,72.7,0
+nard,1,nard,,0,unmatched,60.0,0
+mistletoe,1,mistletoe,,0,unmatched,67.5,0
+cream soda,1,cream soda,,0,unmatched,81.8,0
+grape seed,1,grape,grape,1,exact,100.0,91
+chinese apricot,1,chinese apricot,apricot,1,fuzzy,100.0,78
+black pomegranate,1,black pomegranate,,0,unmatched,72.0,0
+japanese orchid,1,japanese orchid,,0,unmatched,67.5,0
+rangpur,1,rangpur,,0,unmatched,61.5,0
+white cherry,1,white cherry,cherry,1,fuzzy,100.0,82
+polygonum,1,polygonum,,0,unmatched,67.5,0
+green coconut,1,green coconut,coconut,1,fuzzy,100.0,91
+green orchid,1,green orchid,green,1,fuzzy,90.0,1446
+californian gardenia,1,californian gardenia,,0,unmatched,61.5,0
+african freesia petals,1,african freesia,,0,unmatched,72.0,0
+indian white pepper,1,indian white pepper,,0,unmatched,77.1,0
+nail polish,1,nail polish,,0,unmatched,67.5,0
+eau de vie,1,eau de vie,,0,unmatched,72.0,0
+burnt match,1,burnt match,burnt,1,fuzzy,90.0,186
+japanese orange,1,japanese orange,orange,1,fuzzy,100.0,98
+cassowary fruit,1,cassowary,,0,unmatched,72.0,0
+moon flower,1,moon,,0,unmatched,77.1,0
+buckwheat tea,1,buckwheat tea,tea,1,fuzzy,100.0,56
+pearadise®,1,pearadise,pear,1,fuzzy,90.0,130
+solomon's seal,1,solomon s seal,,0,unmatched,77.1,0
+bigarane,1,bigarane,,0,unmatched,61.5,0
+oak leaves,1,oak,woody,1,synonym,100.0,679
+royal lily,1,royal lily,lily,1,fuzzy,100.0,71
+myrica,1,myrica,,0,unmatched,57.1,0
+coca,1,coca,cocoa,1,fuzzy,88.9,118
+angelica root,1,angelica root,,0,unmatched,72.0,0
+hexyl acetate,1,hexyl acetate,,0,unmatched,72.0,0
+sp3 carbon,1,sp3 carbon,,0,unmatched,64.1,0
+rice leaf,1,rice,powdery;milky,2,synonym,100.0,251
+japanese pink lotus,1,japanese pink lotus,,0,unmatched,67.5,0
+cupuacu,1,cupuacu,,0,unmatched,53.3,0
+cupuassu,1,cupuassu,,0,unmatched,60.0,0
+copoasu,1,copoasu,,0,unmatched,66.7,0
+citruses with sugar,1,citruses with sugar,citrus,1,fuzzy,90.0,379
+belanis,1,belanis,,0,unmatched,61.5,0
+french hyacinth,1,french hyacinth,hyacinth,1,fuzzy,100.0,58
+georgian apricot,1,georgian apricot,apricot,1,fuzzy,100.0,78
+white honeysuckle,1,white honeysuckle,honey,1,fuzzy,90.0,157
+grass tree,1,grass tree,,0,unmatched,81.8,0
+caipirinha,1,caipirinha,,0,unmatched,72.0,0
+fresh almond,1,almond,almond,1,exact,100.0,87
+hawaiian fruits,1,hawaiian fruits,,0,unmatched,83.3,0
+sangria,1,sangria,,0,unmatched,61.5,0
+fougassette,1,fougassette,,0,unmatched,72.0,0
+wisteria petals,1,wisteria,floral,1,synonym,100.0,1100
+blue margarita,1,blue margarita,,0,unmatched,72.0,0
+zefir,1,zefir,,0,unmatched,54.0,0
+dodecanal,1,dodecanal,,0,unmatched,72.0,0
+wolfberry,1,wolfberry,berry,1,fuzzy,90.0,156
+peyote,1,peyote,,0,unmatched,72.0,0
+yuzu flower,1,yuzu,citrus;lemon,2,synonym,100.0,400
+sapodilla,1,sapodilla,,0,unmatched,67.5,0
+instant film accord,1,instant film,,0,unmatched,67.5,0
+acetylfuran,1,acetylfuran,,0,unmatched,60.0,0
+burning cherry,1,burning cherry,cherry,1,fuzzy,100.0,82
+japanese green tea,1,japanese green tea,tea,1,fuzzy,100.0,56
+citron leaf,1,citron,citrus;lemon,2,synonym,100.0,400
+molasses,1,molasses,,0,unmatched,54.0,0
+sulphur,1,sulphur,,0,unmatched,62.5,0
+applejack,1,applejack,apple,1,fuzzy,90.0,308
+starfish,1,starfish,,0,unmatched,80.0,0
+ember,1,ember,,0,unmatched,80.0,0
+grapefruit peel,1,grapefruit peel,grape,1,fuzzy,90.0,91
+chayote,1,chayote,hay,1,fuzzy,90.0,74
+ouzo,1,ouzo,,0,unmatched,66.7,0
+candied lemon,1,candied lemon,lemon,1,fuzzy,100.0,81
+turkish coffee beans,1,turkish coffee beans,coffee,1,fuzzy,90.0,110
+chutney,1,chutney,,0,unmatched,66.7,0
+antillone,1,antillone,,0,unmatched,67.5,0
+red mulberry,1,red mulberry,berry,1,fuzzy,90.0,156
+rosebud,1,rosebud,rose,1,fuzzy,90.0,332
+genipapo,1,genipapo,,0,unmatched,67.5,0
+strawberry syrup,1,strawberry syrup,berry,1,fuzzy,90.0,156
+darjeeling black tea,1,darjeeling black tea,tea,1,fuzzy,100.0,56
+buttercream,1,buttercream,,0,unmatched,83.1,0
+palestinian sweet lime,1,palestinian sweet lime,sweet,1,fuzzy,90.0,1429
+cheesecake,1,cheesecake,,0,unmatched,81.8,0
+jujube blossom,1,jujube,,0,unmatched,57.1,0
+californian fig,1,californian fig,,0,unmatched,72.0,0
+hassaku,1,hassaku,,0,unmatched,72.0,0
+white tea blossom,1,white tea,tea,1,fuzzy,100.0,56
+limnophila aromatica,1,limnophila aromatica,aromatic,1,fuzzy,94.1,76
+durian,1,durian,,0,unmatched,60.0,0
+cherry milk,1,cherry milk,cherry,1,fuzzy,90.0,82
+kiwi flower,1,kiwi,fruity;green,2,synonym,100.0,2618
+orange honey,1,orange honey,honey,1,fuzzy,100.0,157
+shamama attar,1,shamama attar,,0,unmatched,67.5,0
+algerian geranium,1,algerian geranium,geranium,1,fuzzy,100.0,61
+lantana leaves,1,lantana,,0,unmatched,76.9,0
+buriti,1,buriti,,0,unmatched,72.7,0
+sumac,1,sumac,,0,unmatched,54.0,0
+shiikuwasha,1,shiikuwasha,,0,unmatched,72.0,0
+roselle,1,roselle,rose,1,fuzzy,90.0,332
+toast,1,toast,,0,unmatched,72.7,0
+pistachio leaf,1,pistachio,nutty,1,synonym,100.0,366
+holly flower,1,holly,,0,unmatched,66.7,0
+feijoa fruit,1,feijoa,,0,unmatched,50.0,0
+petroleum,1,petroleum,,0,unmatched,67.5,0
+seriguela,1,seriguela,,0,unmatched,60.0,0
+mezcal,1,mezcal,,0,unmatched,66.7,0
+indian mango,1,indian mango,,0,unmatched,60.0,0
+mamey,1,mamey,,0,unmatched,60.0,0
+naturalcalm,1,naturalcalm,natural,1,fuzzy,90.0,77
+bearberry,1,bearberry,berry,1,fuzzy,90.0,156
+linden blossom,1,linden,,0,unmatched,67.5,0
+soy milk,1,soy milk,milky,1,fuzzy,88.9,87
+taro,1,taro,,0,unmatched,77.1,0
+lemon soda,1,lemon soda,lemon,1,fuzzy,90.0,81
+cocktail fruits,1,cocktail fruits,,0,unmatched,83.3,0
+kopi luwak coffee,1,kopi luwak coffee,coffee,1,fuzzy,100.0,110
+carambola,1,carambola,,0,unmatched,67.5,0
+lychee,1,lychee,fruity;rose;tropical,3,synonym,100.0,2157
+coral amber,1,coral amber,amber,1,fuzzy,100.0,101
+limetta,1,limetta,,0,unmatched,72.0,0
+boozy notes,1,boozy,,0,unmatched,60.0,0
+cantaloupe,1,cantaloupe,,0,unmatched,67.5,0
+corn,1,corn,popcorn,1,fuzzy,90.0,36
+vanilla leaves,1,vanilla,vanilla,1,exact,100.0,111
+white peach blossom,1,white peach,peach,1,fuzzy,100.0,95
+azalea,1,azalea,,0,unmatched,72.0,0
+bubbaloo,1,bubbaloo,,0,unmatched,51.4,0
+oriental flower notes,1,oriental,,0,unmatched,67.5,0
+saw palmetto,1,saw palmetto,,0,unmatched,67.5,0
+linaloe berry,1,linaloe berry,berry,1,fuzzy,100.0,156
+spray paint,1,spray paint,,0,unmatched,77.1,0
+sarsaparilla,1,sarsaparilla,,0,unmatched,69.2,0
+skeleton flower (diphylleia grayi),1,skeleton,,0,unmatched,72.0,0
+ravenala,1,ravenala,,0,unmatched,60.0,0
+bonbon,1,bonbon,,0,unmatched,72.7,0
+fringed pink,1,fringed pink,,0,unmatched,77.1,0
+alyssum,1,alyssum,,0,unmatched,60.0,0
+indian lotus,1,indian lotus,,0,unmatched,67.5,0
+wisteria flower,1,wisteria,floral,1,synonym,100.0,1100
+butomus umbellatus,1,butomus umbellatus,,0,unmatched,67.5,0
+st. john's wort,1,st john s wort,,0,unmatched,67.5,0
+hoary stock,1,hoary stock,,0,unmatched,60.0,0
+jelly,1,jelly,,0,unmatched,66.7,0
+lamprocapnos,1,lamprocapnos,,0,unmatched,60.0,0
+indonesian pepper,1,indonesian pepper,,0,unmatched,77.1,0
+english rose,1,english rose,rose,1,fuzzy,100.0,332
+arctic bramble,1,arctic bramble,,0,unmatched,72.0,0
+karmaflor®,1,karmaflor,,0,unmatched,72.0,0
+fish,1,fish,fishy,1,fuzzy,88.9,78
+moroccan mimosa,1,moroccan mimosa,,0,unmatched,64.1,0
+caoutchouc,1,caoutchouc,,0,unmatched,58.8,0
+apple mint,1,apple mint,mint,1,fuzzy,100.0,226
+ornithogalum,1,ornithogalum,,0,unmatched,77.1,0
+indian woods,1,indian woods,,0,unmatched,80.0,0
+araucaria,1,araucaria,,0,unmatched,60.0,0
+chinese pink peony,1,chinese pink peony,,0,unmatched,67.5,0
+longan berries,1,longan berries,,0,unmatched,76.0,0
+play-doh,1,play-doh,,0,unmatched,60.0,0
+fig honey,1,fig honey,honey,1,fuzzy,100.0,157
+yellow flowers,1,yellow,,0,unmatched,60.0,0
+moepel accord,1,moepel,,0,unmatched,54.5,0
+surf wax,1,surf wax,,0,unmatched,85.7,0
+white datura,1,white datura,,0,unmatched,76.9,0
+kyoto rose petals,1,kyoto rose,rose,1,fuzzy,100.0,332
+japanese pepper,1,japanese pepper,,0,unmatched,77.1,0
+sainfoins,1,sainfoins,,0,unmatched,60.0,0
+cosmopolitan cocktail,1,cosmopolitan cocktail,,0,unmatched,67.5,0
+water peony,1,water peony,,0,unmatched,67.5,0
+hollyhock,1,hollyhock,,0,unmatched,67.5,0
+moroccan,1,moroccan,,0,unmatched,67.5,0
+rose thorn,1,rose thorn,rose,1,fuzzy,90.0,332
+rambutan,1,rambutan,,0,unmatched,60.0,0
+white royal lily,1,white royal lily,lily,1,fuzzy,100.0,71
+rosa alba,1,rosa alba,,0,unmatched,77.1,0
+japanese gardenia,1,japanese gardenia,,0,unmatched,67.5,0
+firwood,1,firwood,,0,unmatched,66.7,0
+red vanill-orchid,1,red vanill-orchid,,0,unmatched,83.1,0
+indian mimosa,1,indian mimosa,,0,unmatched,60.0,0
+cacao blossom,1,cacao,cocoa,1,synonym,100.0,118
+orchard blossom,1,orchard,,0,unmatched,60.0,0
+gustavia flower,1,gustavia,,0,unmatched,60.0,0
+calla lily,1,calla lily,lily,1,fuzzy,100.0,71
+cep,1,cep,,0,unmatched,72.0,0
+laurissilva forest,1,laurissilva forest,,0,unmatched,72.7,0
+rice pudding,1,rice pudding,,0,unmatched,67.5,0
+daylily,1,daylily,lily,1,fuzzy,90.0,71
+jade flower,1,jade,,0,unmatched,67.5,0
+azteca lily,1,azteca lily,lily,1,fuzzy,100.0,71
+factor x,1,factor x,cortex,1,fuzzy,90.0,56
+plum wine,1,plum wine,plum,1,fuzzy,90.0,61
+indian tea,1,indian tea,tea,1,fuzzy,100.0,56
+white chocolate truffle,1,white chocolate truffle,chocolate,1,fuzzy,90.0,69
+mai tai cocktail,1,mai tai cocktail,,0,unmatched,67.5,0
+jasmolactone,1,jasmolactone,,0,unmatched,72.0,0
+jellybean,1,jellybean,,0,unmatched,67.5,0
+gladiolus,1,gladiolus,,0,unmatched,60.0,0
+chocolate truffle,1,chocolate truffle,chocolate,1,fuzzy,90.0,69
+sea daffodil,1,sea daffodil,,0,unmatched,68.4,0
+western skunk cabbage,1,western skunk cabbage,cabbage,1,fuzzy,100.0,46
+white blossom,1,white,,0,unmatched,72.0,0
+tucumã,1,tucum,,0,unmatched,72.0,0
+sparkling wine,1,sparkling wine,winey,1,fuzzy,88.9,221
+protea,1,protea,tea,1,fuzzy,90.0,56
+gianduia,1,gianduia,,0,unmatched,57.1,0
+satinwood,1,satinwood,,0,unmatched,80.0,0
+arbutus (madrona,1,arbutus madrona,,0,unmatched,60.0,0
+bearberry tree),1,bearberry tree,berry,1,fuzzy,90.0,156
+chocolate fudge,1,chocolate fudge,chocolate,1,fuzzy,90.0,69
+baileys irish cream,1,baileys irish cream,creamy,1,fuzzy,90.9,190
+geranium macrorrhizum (zdravetz),1,geranium macrorrhizum,geranium,1,fuzzy,90.0,61
+blueberry leaf,1,blueberry,berry,1,fuzzy,90.0,156
+campion flower,1,campion,,0,unmatched,69.2,0
+rumex,1,rumex,,0,unmatched,60.0,0
+gold,1,gold,,0,unmatched,60.0,0
+elderberry,1,elderberry,berry,1,fuzzy,90.0,156
+floral bouquet,1,floral bouquet,floral,1,fuzzy,90.0,1100
+coconut leaf,1,coconut,coconut,1,exact,100.0,91
+cinnamon flower,1,cinnamon,cinnamon,1,exact,100.0,66
+gariguette strawberry,1,gariguette strawberry,strawberry,1,fuzzy,100.0,49
+hat straw,1,hat straw,strawberry,1,fuzzy,90.0,49
+capitiú,1,capiti,,0,unmatched,61.5,0
+pistachio blossom,1,pistachio,nutty,1,synonym,100.0,366
+green lotus,1,green lotus,green,1,fuzzy,90.0,1446
+cookie,1,cookie,,0,unmatched,83.3,0
+dried rose,1,dried rose,rose,1,fuzzy,100.0,332
+green forest,1,green forest,green,1,fuzzy,90.0,1446
+halva,1,halva,,0,unmatched,72.0,0
+white dahlia,1,white dahlia,,0,unmatched,68.4,0
+rose juliette greco,1,rose juliette greco,rose,1,fuzzy,90.0,332
+ravello rose,1,ravello rose,rose,1,fuzzy,100.0,332
+sandalwood flower,1,sandalwood,sandalwood,1,exact,100.0,36
+shea nuts,1,shea nuts,,0,unmatched,77.1,0
+red fruits smoothie,1,red fruits smoothie,,0,unmatched,77.7,0
+nag champa,1,nag champa,,0,unmatched,72.0,0
+starflower,1,starflower,,0,unmatched,63.6,0
+siam wood,1,siam,,0,unmatched,67.5,0
+impatiens,1,impatiens,,0,unmatched,60.0,0
+beer/ale,1,beer ale,,0,unmatched,75.0,0
+white mimosa honey,1,white mimosa honey,honey,1,fuzzy,100.0,157
+chinotto blossom,1,chinotto,,0,unmatched,67.5,0
+kadam,1,kadam,,0,unmatched,54.0,0
+malva,1,malva,,0,unmatched,60.0,0
+acerola blossom,1,acerola,,0,unmatched,53.3,0
+yellow poppy,1,yellow poppy,,0,unmatched,60.0,0
+melissa flower,1,melissa,,0,unmatched,53.3,0
+mugwort,1,mugwort,,0,unmatched,61.5,0
+carambola blossom,1,carambola,,0,unmatched,67.5,0
+cookie dough,1,cookie dough,,0,unmatched,75.0,0
+sclarene,1,sclarene,,0,unmatched,62.5,0
+mimosa petals,1,mimosa,floral;powdery;honey,3,synonym,100.0,1235
+bengal pepper,1,bengal pepper,,0,unmatched,77.1,0
+cocoa,1,cocoa,cocoa,1,synonym,100.0,118
+artichoke,1,artichoke,,0,unmatched,65.5,0
+frosting [glacé],1,frosting glac,,0,unmatched,77.1,0
+green nard,1,green nard,green,1,fuzzy,90.0,1446
+mascarpone cheese,1,mascarpone cheese,,0,unmatched,83.3,0
+alumroot,1,alumroot,,0,unmatched,67.5,0
+canelé,1,canel,,0,unmatched,67.5,0
+golden lily,1,golden lily,lily,1,fuzzy,100.0,71
+orange blossom absolute,1,orange,orange,1,exact,100.0,98
+watery cyclamen,1,watery cyclamen,,0,unmatched,68.4,0
+chinese oud,1,chinese oud,,0,unmatched,72.0,0
+dove tree,1,dove tree,,0,unmatched,67.5,0
+lupin,1,lupin,,0,unmatched,67.5,0
+pink flamingo heliconia,1,pink flamingo heliconia,,0,unmatched,77.1,0
+spinach,1,spinach,,0,unmatched,67.5,0
+alpinia,1,alpinia,,0,unmatched,67.5,0
+bakhoor,1,bakhoor,,0,unmatched,60.0,0
+cake,1,cake,,0,unmatched,60.0,0
+blackcurrant,1,blackcurrant,black currant,1,synonym,100.0,43
+chive,1,chive,,0,unmatched,60.0,0
+ultravanil,1,ultravanil,,0,unmatched,72.0,0
+yohimbe,1,yohimbe,,0,unmatched,50.0,0
+liatrix,1,liatrix,,0,unmatched,60.0,0
+oysters,1,oysters,,0,unmatched,60.0,0
+valencia orange flower,1,valencia orange,orange,1,fuzzy,100.0,98
+tuscan cypress,1,tuscan cypress,,0,unmatched,64.1,0
+island musk,1,island musk,musk,1,fuzzy,100.0,98
+steam accord,1,steam,tea,1,fuzzy,90.0,56
+terranol,1,terranol,,0,unmatched,72.0,0
+trimofix®,1,trimofix,,0,unmatched,51.4,0
+christmas tree or flame tree,1,christmas tree or flame tree,,0,unmatched,67.5,0
+stone,1,stone,,0,unmatched,60.0,0
+ducke,1,ducke,,0,unmatched,54.5,0
+sweat,1,sweat,sweaty,1,fuzzy,90.9,38
+graphite,1,graphite,,0,unmatched,80.0,0
+crinum lily,1,crinum lily,lily,1,fuzzy,100.0,71
+vanilla bahiana,1,vanilla bahiana,vanilla,1,fuzzy,90.0,111
+coffee tree,1,coffee tree,coffee,1,fuzzy,90.0,110
+pisco sour cocktal,1,pisco sour cocktal,sour,1,fuzzy,90.0,72
+green sap,1,green sap,green,1,fuzzy,90.0,1446
+vinyl guaiacol,1,vinyl guaiacol,,0,unmatched,61.1,0
+madeira,1,madeira,,0,unmatched,53.3,0
+sodium silicate,1,sodium silicate,,0,unmatched,72.0,0
+pink crystal,1,pink crystal,,0,unmatched,77.1,0
+prosecco,1,prosecco,rose,1,fuzzy,90.0,332
+physcool®,1,physcool,,0,unmatched,60.0,0
+choya ral,1,choya ral,floral,1,fuzzy,90.0,1100
+butterscotch,1,butterscotch,,0,unmatched,83.1,0
+lava,1,lava,,0,unmatched,77.1,0
+pearls,1,pearls,pear,1,fuzzy,90.0,130
+canadian pine,1,canadian pine,pine,1,fuzzy,100.0,78
+trees,1,trees,,0,unmatched,60.0,0
+ditax wood,1,ditax,,0,unmatched,60.0,0
+malaysian oud,1,malaysian oud,,0,unmatched,72.0,0
+red maple,1,red maple,,0,unmatched,80.0,0
+tamarisk,1,tamarisk,,0,unmatched,72.0,0
+gerbera,1,gerbera,,0,unmatched,61.5,0
+peach cream,1,peach cream,creamy,1,fuzzy,90.9,190
+snake plant,1,snake plant,,0,unmatched,67.5,0
+roots,1,roots,,0,unmatched,66.7,0
+macchiato,1,macchiato,,0,unmatched,60.0,0
+virginian patchouli,1,virginian patchouli,,0,unmatched,72.0,0
+breadnut,1,breadnut,,0,unmatched,67.5,0
+black clover,1,black clover,clove,1,fuzzy,90.9,34
+walnut milk,1,walnut milk,milky,1,fuzzy,88.9,87
+siam resin,1,siam,,0,unmatched,67.5,0
+nutella,1,nutella,,0,unmatched,60.0,0
+siam,1,siam,,0,unmatched,67.5,0
+st,1,st,musty,1,fuzzy,90.0,200
+poivrol,1,poivrol,,0,unmatched,60.0,0
+texas rosewood,1,texas rosewood,rose,1,fuzzy,90.0,332
+mocha,1,mocha,,0,unmatched,72.0,0
+paperbark,1,paperbark,,0,unmatched,67.5,0
+wet plaster,1,wet plaster,,0,unmatched,67.5,0
+industrial glue,1,industrial glue,,0,unmatched,67.5,0
+brown scotch tape,1,brown scotch tape,,0,unmatched,67.5,0
+field scabious,1,field scabious,,0,unmatched,60.0,0
+milkshake,1,milkshake,,0,unmatched,80.0,0
+orchid black diamond,1,orchid black diamond,,0,unmatched,85.5,0
+canada balsam,1,canada balsam,,0,unmatched,85.7,0
+coral limestone,1,coral limestone,,0,unmatched,67.5,0
+gajumaru banyan,1,gajumaru banyan,,0,unmatched,83.3,0
+katsura leaf,1,katsura,,0,unmatched,71.4,0
+tulle accord,1,tulle,,0,unmatched,54.0,0
+muskrat,1,muskrat,musk,1,fuzzy,90.0,98
+katrafay,1,katrafay,,0,unmatched,72.0,0
+bushman candle,1,bushman candle,,0,unmatched,60.0,0

@@ -1,0 +1,567 @@
+{
+  "accords": [
+    "woody",
+    "citrus",
+    "aromatic",
+    "sweet",
+    "fruity",
+    "powdery",
+    "floral",
+    "warm spicy",
+    "white floral",
+    "fresh spicy",
+    "amber",
+    "vanilla",
+    "musky",
+    "green",
+    "rose",
+    "fresh",
+    "patchouli",
+    "leather",
+    "earthy",
+    "aquatic",
+    "lavender",
+    "oud",
+    "iris",
+    "yellow floral",
+    "soft spicy",
+    "balsamic",
+    "tropical",
+    "violet",
+    "ozonic",
+    "animalic",
+    "tuberose",
+    "marine",
+    "herbal",
+    "caramel",
+    "cinnamon",
+    "smoky",
+    "mossy",
+    "almond",
+    "tobacco",
+    "coconut",
+    "lactonic",
+    "honey",
+    "aldehydic",
+    "nutty",
+    "cherry",
+    "cacao",
+    "coffee"
+  ],
+  "best_val_macro_auprc": 0.6412991371254742,
+  "encoder_artifact": "artifacts/gnn-cluster_split/model.joblib",
+  "freeze_encoder": true,
+  "history": [
+    {
+      "epoch": 1,
+      "train_loss": 0.6826741970241409,
+      "val_macro_auprc": 0.207266495348877
+    },
+    {
+      "epoch": 2,
+      "train_loss": 0.6130180093097506,
+      "val_macro_auprc": 0.26380630066285293
+    },
+    {
+      "epoch": 3,
+      "train_loss": 0.561854831803682,
+      "val_macro_auprc": 0.3356376331498581
+    },
+    {
+      "epoch": 4,
+      "train_loss": 0.5145312640427185,
+      "val_macro_auprc": 0.3982181184327729
+    },
+    {
+      "epoch": 5,
+      "train_loss": 0.47719322289189986,
+      "val_macro_auprc": 0.4505239568607854
+    },
+    {
+      "epoch": 6,
+      "train_loss": 0.4458307485879033,
+      "val_macro_auprc": 0.48312894749186863
+    },
+    {
+      "epoch": 7,
+      "train_loss": 0.4230273099619704,
+      "val_macro_auprc": 0.5176595272356899
+    },
+    {
+      "epoch": 8,
+      "train_loss": 0.4041159290403297,
+      "val_macro_auprc": 0.5403688052580377
+    },
+    {
+      "epoch": 9,
+      "train_loss": 0.3875285194766137,
+      "val_macro_auprc": 0.5602398859143375
+    },
+    {
+      "epoch": 10,
+      "train_loss": 0.37468232680995733,
+      "val_macro_auprc": 0.5750755216852728
+    },
+    {
+      "epoch": 11,
+      "train_loss": 0.3646720049503406,
+      "val_macro_auprc": 0.5829437250230773
+    },
+    {
+      "epoch": 12,
+      "train_loss": 0.35566089922947497,
+      "val_macro_auprc": 0.5858387867145823
+    },
+    {
+      "epoch": 13,
+      "train_loss": 0.34622830033754715,
+      "val_macro_auprc": 0.6059947200541681
+    },
+    {
+      "epoch": 14,
+      "train_loss": 0.3386175429176334,
+      "val_macro_auprc": 0.611929371620794
+    },
+    {
+      "epoch": 15,
+      "train_loss": 0.33300186965112666,
+      "val_macro_auprc": 0.6163617878669083
+    },
+    {
+      "epoch": 16,
+      "train_loss": 0.32688767526588586,
+      "val_macro_auprc": 0.6132305941191912
+    },
+    {
+      "epoch": 17,
+      "train_loss": 0.32043218103712834,
+      "val_macro_auprc": 0.6196408854192875
+    },
+    {
+      "epoch": 18,
+      "train_loss": 0.31638230615254825,
+      "val_macro_auprc": 0.6205096051013129
+    },
+    {
+      "epoch": 19,
+      "train_loss": 0.31193243806909565,
+      "val_macro_auprc": 0.6257133839149003
+    },
+    {
+      "epoch": 20,
+      "train_loss": 0.3053906947317793,
+      "val_macro_auprc": 0.622105700069502
+    },
+    {
+      "epoch": 21,
+      "train_loss": 0.30152339616921187,
+      "val_macro_auprc": 0.6311926997173478
+    },
+    {
+      "epoch": 22,
+      "train_loss": 0.2974069489473636,
+      "val_macro_auprc": 0.6288552323248047
+    },
+    {
+      "epoch": 23,
+      "train_loss": 0.2937103424793855,
+      "val_macro_auprc": 0.6317467811871412
+    },
+    {
+      "epoch": 24,
+      "train_loss": 0.2894022545337225,
+      "val_macro_auprc": 0.6288679280305708
+    },
+    {
+      "epoch": 25,
+      "train_loss": 0.2882525667519904,
+      "val_macro_auprc": 0.637375643503086
+    },
+    {
+      "epoch": 26,
+      "train_loss": 0.28433230445778573,
+      "val_macro_auprc": 0.6367945144961997
+    },
+    {
+      "epoch": 27,
+      "train_loss": 0.28058320512920903,
+      "val_macro_auprc": 0.6355679224829738
+    },
+    {
+      "epoch": 28,
+      "train_loss": 0.277503111217687,
+      "val_macro_auprc": 0.6410874923718851
+    },
+    {
+      "epoch": 29,
+      "train_loss": 0.2753856995583033,
+      "val_macro_auprc": 0.6382130523885149
+    },
+    {
+      "epoch": 30,
+      "train_loss": 0.2715736200619468,
+      "val_macro_auprc": 0.6412991371254742
+    }
+  ],
+  "macro_auprc": 0.6475981463049287,
+  "max_per_note": 8,
+  "metrics": {
+    "binary_nll": 0.19733280291275404,
+    "expected_calibration_error": 0.060448523888168564,
+    "macro_auprc": 0.6475981463049287,
+    "macro_roc_auc": 0.9445758622427091,
+    "mean_brier": 0.0611266933980376,
+    "micro_auprc": 0.7157124403251294,
+    "micro_roc_auc": 0.9551864686672091,
+    "per_label": {
+      "aldehydic": {
+        "auprc": 0.5253814450342669,
+        "brier": 0.01762481443713656,
+        "roc_auc": 0.9610161927833737,
+        "support": 44,
+        "threshold": 0.75
+      },
+      "almond": {
+        "auprc": 0.7400893791825838,
+        "brier": 0.010281101518943387,
+        "roc_auc": 0.9782518101786738,
+        "support": 54,
+        "threshold": 0.5
+      },
+      "amber": {
+        "auprc": 0.7314729917379931,
+        "brier": 0.11481291711397658,
+        "roc_auc": 0.8867053576088623,
+        "support": 846,
+        "threshold": 0.44999998807907104
+      },
+      "animalic": {
+        "auprc": 0.45170670468948226,
+        "brier": 0.05362821928737407,
+        "roc_auc": 0.9296455526894047,
+        "support": 120,
+        "threshold": 0.8500000238418579
+      },
+      "aquatic": {
+        "auprc": 0.6208002899504601,
+        "brier": 0.06901216545968092,
+        "roc_auc": 0.9464286434857698,
+        "support": 143,
+        "threshold": 0.8999999761581421
+      },
+      "aromatic": {
+        "auprc": 0.8909547614994571,
+        "brier": 0.1078236317069138,
+        "roc_auc": 0.93490538413044,
+        "support": 1210,
+        "threshold": 0.699999988079071
+      },
+      "balsamic": {
+        "auprc": 0.4851852841187246,
+        "brier": 0.031029383995954674,
+        "roc_auc": 0.917199935197748,
+        "support": 113,
+        "threshold": 0.6499999761581421
+      },
+      "cacao": {
+        "auprc": 0.6211477827604738,
+        "brier": 0.007653474877965418,
+        "roc_auc": 0.9909136464796828,
+        "support": 38,
+        "threshold": 0.800000011920929
+      },
+      "caramel": {
+        "auprc": 0.8273175218327936,
+        "brier": 0.010407809738983038,
+        "roc_auc": 0.9869216972020711,
+        "support": 78,
+        "threshold": 0.800000011920929
+      },
+      "cherry": {
+        "auprc": 0.6833926050534387,
+        "brier": 0.005571616965850809,
+        "roc_auc": 0.9882164807145278,
+        "support": 38,
+        "threshold": 0.3499999940395355
+      },
+      "cinnamon": {
+        "auprc": 0.5758810275787624,
+        "brier": 0.014975784000867293,
+        "roc_auc": 0.9737400747836189,
+        "support": 76,
+        "threshold": 0.4000000059604645
+      },
+      "citrus": {
+        "auprc": 0.8388123617251981,
+        "brier": 0.15851784543952366,
+        "roc_auc": 0.8945147644501724,
+        "support": 1328,
+        "threshold": 0.6499999761581421
+      },
+      "coconut": {
+        "auprc": 0.7651316038448466,
+        "brier": 0.01869761864613553,
+        "roc_auc": 0.9879457024089231,
+        "support": 88,
+        "threshold": 0.8999999761581421
+      },
+      "coffee": {
+        "auprc": 0.6390066824975612,
+        "brier": 0.009676559661895328,
+        "roc_auc": 0.9951946482987432,
+        "support": 31,
+        "threshold": 0.75
+      },
+      "earthy": {
+        "auprc": 0.48424481367688144,
+        "brier": 0.060302666707382074,
+        "roc_auc": 0.9184853839067498,
+        "support": 202,
+        "threshold": 0.550000011920929
+      },
+      "floral": {
+        "auprc": 0.7964908221165187,
+        "brier": 0.11644724084151518,
+        "roc_auc": 0.9058690869086908,
+        "support": 909,
+        "threshold": 0.550000011920929
+      },
+      "fresh": {
+        "auprc": 0.6505165296162981,
+        "brier": 0.11953076171644635,
+        "roc_auc": 0.9238136030704545,
+        "support": 419,
+        "threshold": 0.8500000238418579
+      },
+      "fresh spicy": {
+        "auprc": 0.7908537689504392,
+        "brier": 0.12469186895850366,
+        "roc_auc": 0.9157047232579304,
+        "support": 843,
+        "threshold": 0.699999988079071
+      },
+      "fruity": {
+        "auprc": 0.8641384443345314,
+        "brier": 0.09611417080978388,
+        "roc_auc": 0.9388016966246908,
+        "support": 1028,
+        "threshold": 0.6499999761581421
+      },
+      "green": {
+        "auprc": 0.7594577195837642,
+        "brier": 0.07492454732858216,
+        "roc_auc": 0.9457764879513547,
+        "support": 446,
+        "threshold": 0.6499999761581421
+      },
+      "herbal": {
+        "auprc": 0.5159697885374682,
+        "brier": 0.025736450337998002,
+        "roc_auc": 0.961503107505456,
+        "support": 96,
+        "threshold": 0.699999988079071
+      },
+      "honey": {
+        "auprc": 0.6315765642965769,
+        "brier": 0.015563927399005468,
+        "roc_auc": 0.9725736071932299,
+        "support": 64,
+        "threshold": 0.8999999761581421
+      },
+      "iris": {
+        "auprc": 0.5321839103030815,
+        "brier": 0.06119002390385513,
+        "roc_auc": 0.9663303038403279,
+        "support": 129,
+        "threshold": 0.8999999761581421
+      },
+      "lactonic": {
+        "auprc": 0.5529775456797147,
+        "brier": 0.023286532517512015,
+        "roc_auc": 0.9338791431593794,
+        "support": 64,
+        "threshold": 0.8999999761581421
+      },
+      "lavender": {
+        "auprc": 0.4976945132538088,
+        "brier": 0.054848478313903506,
+        "roc_auc": 0.9639841033283657,
+        "support": 132,
+        "threshold": 0.8999999761581421
+      },
+      "leather": {
+        "auprc": 0.7032323125552432,
+        "brier": 0.04590912926502776,
+        "roc_auc": 0.9701899802983395,
+        "support": 209,
+        "threshold": 0.75
+      },
+      "marine": {
+        "auprc": 0.6482944243531759,
+        "brier": 0.027601580473004848,
+        "roc_auc": 0.9789730755257741,
+        "support": 70,
+        "threshold": 0.8999999761581421
+      },
+      "mossy": {
+        "auprc": 0.2683210228791428,
+        "brier": 0.036311737224968485,
+        "roc_auc": 0.9417569972496359,
+        "support": 77,
+        "threshold": 0.8500000238418579
+      },
+      "musky": {
+        "auprc": 0.623006830192808,
+        "brier": 0.1652520560916048,
+        "roc_auc": 0.8748057238783685,
+        "support": 638,
+        "threshold": 0.75
+      },
+      "nutty": {
+        "auprc": 0.5333396610174432,
+        "brier": 0.01258040525290166,
+        "roc_auc": 0.9637615320100643,
+        "support": 32,
+        "threshold": 0.699999988079071
+      },
+      "oud": {
+        "auprc": 0.7157461488286725,
+        "brier": 0.025617362562881198,
+        "roc_auc": 0.9744576071169208,
+        "support": 153,
+        "threshold": 0.8500000238418579
+      },
+      "ozonic": {
+        "auprc": 0.5302681514109822,
+        "brier": 0.04852672818768305,
+        "roc_auc": 0.9686258562247598,
+        "support": 122,
+        "threshold": 0.8999999761581421
+      },
+      "patchouli": {
+        "auprc": 0.46557245462553154,
+        "brier": 0.05734791981819173,
+        "roc_auc": 0.9324781874472277,
+        "support": 209,
+        "threshold": 0.550000011920929
+      },
+      "powdery": {
+        "auprc": 0.7673186888851716,
+        "brier": 0.15681222060880057,
+        "roc_auc": 0.8876914032755064,
+        "support": 955,
+        "threshold": 0.699999988079071
+      },
+      "rose": {
+        "auprc": 0.6833304509813268,
+        "brier": 0.09737634764105187,
+        "roc_auc": 0.9316852229956711,
+        "support": 422,
+        "threshold": 0.75
+      },
+      "smoky": {
+        "auprc": 0.46782465696394654,
+        "brier": 0.021642446894959547,
+        "roc_auc": 0.9540378908765152,
+        "support": 81,
+        "threshold": 0.6000000238418579
+      },
+      "soft spicy": {
+        "auprc": 0.3903378513941027,
+        "brier": 0.04175790335833525,
+        "roc_auc": 0.9283335403095612,
+        "support": 101,
+        "threshold": 0.699999988079071
+      },
+      "sweet": {
+        "auprc": 0.8467866217302106,
+        "brier": 0.10733479434546057,
+        "roc_auc": 0.9133288210034987,
+        "support": 1141,
+        "threshold": 0.4000000059604645
+      },
+      "tobacco": {
+        "auprc": 0.614401421586137,
+        "brier": 0.013020722162826587,
+        "roc_auc": 0.9907232927174837,
+        "support": 80,
+        "threshold": 0.6499999761581421
+      },
+      "tropical": {
+        "auprc": 0.6024115472155054,
+        "brier": 0.03161168938160115,
+        "roc_auc": 0.9635688118683259,
+        "support": 110,
+        "threshold": 0.75
+      },
+      "tuberose": {
+        "auprc": 0.7085660532016784,
+        "brier": 0.015581309522634685,
+        "roc_auc": 0.9866515194547003,
+        "support": 88,
+        "threshold": 0.75
+      },
+      "vanilla": {
+        "auprc": 0.7751214621531559,
+        "brier": 0.09381698077439009,
+        "roc_auc": 0.9372146473273908,
+        "support": 682,
+        "threshold": 0.6000000238418579
+      },
+      "violet": {
+        "auprc": 0.6185780447210801,
+        "brier": 0.0512034940210727,
+        "roc_auc": 0.9722429496323931,
+        "support": 104,
+        "threshold": 0.8500000238418579
+      },
+      "warm spicy": {
+        "auprc": 0.8455659720664644,
+        "brier": 0.09040976156648274,
+        "roc_auc": 0.9313881955012262,
+        "support": 971,
+        "threshold": 0.30000001192092896
+      },
+      "white floral": {
+        "auprc": 0.7730780416602104,
+        "brier": 0.13439023748718268,
+        "roc_auc": 0.9156742887568434,
+        "support": 781,
+        "threshold": 0.699999988079071
+      },
+      "woody": {
+        "auprc": 0.8481121514325716,
+        "brier": 0.16705308531017588,
+        "roc_auc": 0.8318041642871474,
+        "support": 1934,
+        "threshold": 0.3499999940395355
+      },
+      "yellow floral": {
+        "auprc": 0.5355140446219634,
+        "brier": 0.029447066070841264,
+        "roc_auc": 0.9273506804913185,
+        "support": 121,
+        "threshold": 0.5
+      }
+    },
+    "precision_at_3": 0.7517317816569686,
+    "precision_at_5": 0.654364089775561,
+    "recall_at_3": 0.4649395030941166,
+    "recall_at_5": 0.6726932668329177,
+    "sample_f1": 0.6949121858099414,
+    "sample_jaccard": 0.5576875412079069,
+    "supported_labels": 47
+  },
+  "micro_auprc": 0.7157124403251294,
+  "model": "mixture-deepsets",
+  "n_accords": 47,
+  "n_test": 3609,
+  "n_train": 16844,
+  "n_validation": 3610,
+  "prevalence_macro_auprc": 0.10387742228353467,
+  "prevalence_micro_auprc": 0.3359559080551428,
+  "prevalence_sample_f1": 0.18139835596194698,
+  "sample_f1": 0.6949121858099414,
+  "split": "brand_disjoint",
+  "unique_molecules_encoded": 2719
+}

@@ -527,7 +527,12 @@ class NoteMapper:
                 seen.setdefault(smi, None)
         smiles = list(seen)
         if max_per_note is not None and len(smiles) > max_per_note:
-            rng = np.random.default_rng(abs(hash(match.normalized)) % (2**32) + seed)
+            # Stable across processes (Python's built-in hash() is randomized).
+            note_seed = (
+                int.from_bytes(match.normalized.encode("utf-8"), "little", signed=False)
+                % (2**32)
+            )
+            rng = np.random.default_rng(note_seed + seed)
             smiles = sorted(smiles)
             smiles = list(rng.choice(smiles, size=max_per_note, replace=False))
         return smiles

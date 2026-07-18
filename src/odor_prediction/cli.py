@@ -83,6 +83,32 @@ def build_parser() -> argparse.ArgumentParser:
     mixture.add_argument("--min-accord-support", type=int, default=200)
     mixture.add_argument("--learning-rate", type=float, default=1e-3)
     mixture.add_argument("--seed", type=int, default=42)
+
+    mixture_predict = subparsers.add_parser(
+        "mixture-predict",
+        help="Predict main accords for a Top/Middle/Base note pyramid",
+    )
+    mixture_predict.add_argument(
+        "--artifact",
+        type=Path,
+        default=Path("artifacts/mixture-accords/model.joblib"),
+    )
+    mixture_predict.add_argument("--molecules", type=Path, default=DEFAULT_DATA)
+    mixture_predict.add_argument(
+        "--top", type=str, default="", help='e.g. "bergamot, pink pepper"'
+    )
+    mixture_predict.add_argument(
+        "--middle", type=str, default="", help='e.g. "rose, jasmine"'
+    )
+    mixture_predict.add_argument(
+        "--base", type=str, default="", help='e.g. "sandalwood, vanilla"'
+    )
+    mixture_predict.add_argument("--top-k", type=int, default=10)
+    mixture_predict.add_argument(
+        "--json",
+        action="store_true",
+        help="Print full JSON instead of a table",
+    )
     return parser
 
 
@@ -170,6 +196,23 @@ def main() -> None:
         print(json.dumps(headline, indent=2))
         return
 
+    if arguments.command == "mixture-predict":
+        from odor_prediction.mixture_training import predict_perfume_accords
+
+        result = predict_perfume_accords(
+            top=arguments.top,
+            middle=arguments.middle,
+            base=arguments.base,
+            artifact_path=arguments.artifact,
+            molecule_path=arguments.molecules,
+            top_k=arguments.top_k,
+        )
+        if arguments.json:
+            print(json.dumps(result, indent=2))
+        else:
+            print(_format_mixture_predict_table(result))
+        return
+
     artifact = ModelArtifact.load(arguments.artifact)
     print(
         json.dumps(
@@ -177,3 +220,37 @@ def main() -> None:
             indent=2,
         )
     )
+
+
+def _format_mixture_predict_table(result: dict) -> str:
+    lines: list[str] = []
+    if result.get("warning"):
+        lines.append(result["warning"])
+        return "\n".join(lines)
+
+    lines.append(f"Molecules used: {result.get('n_molecules', 0)}")
+    lines.append("")
+    lines.append("Matched notes")
+    lines.append(f"{'Position':<10} {'Note':<22} {'Labels':<28} Method")
+    lines.append("-" * 72)
+    for item in result.get("matched_notes", []):
+        labels = ", ".join(item.get("labels", []))
+        lines.append(
+            f"{item.get('position', ''):<10} "
+            f"{item.get('note', ''):<22} "
+            f"{labels:<28} "
+            f"{item.get('method', '')}"
+        )
+
+    lines.append("")
+    lines.append("Predicted accords")
+    lines.append(f"{'Accord':<16} {'Probability':>11}  Present")
+    lines.append("-" * 40)
+    for item in result.get("top_accords", []):
+        present = "yes" if item.get("above_threshold") else ""
+        lines.append(
+            f"{item.get('accord', ''):<16} "
+            f"{item.get('probability', 0.0):>11.3f}  "
+            f"{present}"
+        )
+    return "\n".join(lines)

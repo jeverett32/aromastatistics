@@ -197,6 +197,104 @@ def _predict_loader(
     return np.concatenate(targets), np.concatenate(outputs)
 
 
+def predict_perfume_accords(
+    top: str = "",
+    middle: str = "",
+    base: str = "",
+    artifact_path: str | Path = "artifacts/mixture-accords/model.joblib",
+    molecule_path: str | Path = "Multi-Labelled_Smiles_Odors_dataset.parquet",
+    top_k: int = 10,
+    device: str | None = None,
+) -> dict[str, Any]:
+    """Predict main-accord probabilities for a Top/Middle/Base note pyramid."""
+    device = device or ("cuda" if torch.cuda.is_available() else "cpu")
+    checkpoint = joblib.load(artifact_path)
+    vocabulary: list[str] = list(checkpoint["vocabulary"])
+    max_per_note = int(checkpoint.get("max_per_note", 8))
+    aggregator = checkpoint.get("aggregator", "deepsets")
+
+    molecules = pd.read_parquet(molecule_path)
+    mapper = NoteMapper.from_molecules(molecules)
+    row = pd.Series({"Top": top, "Middle": middle, "Base": base})
+    bag = perfume_molecule_bag(row, mapper, max_per_note=max_per_note)
+    seen: dict[str, int] = {}
+    smiles: list[str] = []
+    positions: list[int] = []
+    matched_notes: list[dict[str, Any]] = []
+    for position, note, smi in bag:
+        match = mapper.match_note(note)
+        if not any(item["note"] == note and item["position"] == position for item in matched_notes):
+            matched_notes.append(
+                {
+                    "position": position,
+                    "note": note,
+                    "labels": list(match.labels),
+                    "method": match.method,
+                }
+            )
+        if smi in seen:
+            continue
+        seen[smi] = 1
+        smiles.append(smi)
+        positions.append(POSITION_INDEX.get(position, 0))
+
+    if not smiles:
+        return {
+            "n_molecules": 0,
+            "matched_notes": matched_notes,
+            "accords": [],
+            "warning": "No notes mapped to molecules; check note spelling.",
+        }
+
+    encoder, descriptor_mean, descriptor_scale = load_pretrained_encoder(
+        checkpoint["encoder_artifact"], device=device
+    )
+    embedding_table = precompute_embeddings(
+        smiles, encoder, descriptor_mean, descriptor_scale, device=device
+    )
+    model = MixtureAccordModel(
+        encoder=encoder,
+        num_accords=len(vocabulary),
+        aggregator=aggregator,
+        freeze_encoder=True,
+        projection_dim=int(checkpoint.get("projection_dim", 256)),
+    )
+    model.load_state_dict(checkpoint["state_dict"])
+    model.to(device)
+    model.eval()
+
+    embeddings = torch.stack([embedding_table[smi] for smi in smiles]).to(device)
+    perfume_index = torch.zeros(len(smiles), dtype=torch.long, device=device)
+    position_tensor = torch.tensor(positions, dtype=torch.long, device=device)
+    with torch.no_grad():
+        logits = model.forward_from_embeddings(
+            embeddings, perfume_index, position_tensor
+        )
+        probabilities = torch.sigmoid(logits).cpu().numpy()[0]
+
+    thresholds = checkpoint.get("thresholds")
+    ranked = sorted(
+        (
+            {
+                "accord": name,
+                "probability": float(probabilities[index]),
+                "above_threshold": bool(
+                    thresholds is not None
+                    and probabilities[index] >= float(thresholds[index])
+                ),
+            }
+            for index, name in enumerate(vocabulary)
+        ),
+        key=lambda item: -item["probability"],
+    )
+    return {
+        "n_molecules": len(smiles),
+        "matched_notes": matched_notes,
+        "top_accords": ranked[:top_k],
+        "accords": ranked,
+    }
+
+
 def train_mixture_model(
     molecule_path: str | Path = "Multi-Labelled_Smiles_Odors_dataset.parquet",
     fragrance_path: str | Path = "fragrance_dataset.parquet",

@@ -1,15 +1,37 @@
-# Single-molecule odor prediction
+# Aroma Statistics
 
-This project predicts 138 odor labels from one molecule's SMILES string. It does
-not predict the smell of mixtures or the products of chemical reactions: the
-dataset contains neither mixture composition nor reaction records.
+This Python project studies multilabel odor prediction from molecular structure.
+Its working, command-line pipeline predicts 138 odor labels for one molecule
+from a SMILES string. A second, experimental code path maps free-text perfume
+notes to candidate molecules and defines a set-of-graphs model for perfume
+accords.
 
-The parquet contains 4,983 molecules. Labels are sparse and imbalanced, and the
-`descriptors` text column is a direct serialization of the labels. The pipeline
-therefore excludes that column and evaluates primarily on chemically clustered,
-held-out molecules.
+These are different levels of maturity:
 
-## Setup and first benchmark
+- **Supported:** audit molecular data, create leakage-resistant splits, train
+  five single-molecule model families, evaluate them, save artifacts, and
+  predict labels for new SMILES.
+- **Experimental:** note-to-label alignment and perfume-mixture model
+  components. There is no mixture training loop, evaluation pipeline, saved
+  model format, or CLI command yet.
+
+The main molecular dataset has 4,983 molecules and 138 sparse, imbalanced
+labels. Its `descriptors` column is a text serialization of those labels, so it
+is explicitly excluded from model features.
+
+## Documentation
+
+- [Development workflow](docs/DEVELOPMENT.md): setup, data contracts, pipeline
+  stages, model behavior, validation, extension points, and current gaps.
+- [Repository map](docs/REPOSITORY_MAP.md): purpose and ownership of every
+  meaningful folder and file.
+- [AGENTS.md](AGENTS.md): repository rules for agents and contributors,
+  including when these documents must be updated.
+
+## Quick start
+
+Install [uv](https://docs.astral.sh/uv/), clone the repository, and run these
+commands from its root:
 
 ```bash
 uv sync
@@ -18,43 +40,42 @@ uv run odor-predict split
 uv run odor-predict train --model prevalence
 uv run odor-predict train --model knn
 uv run odor-predict train --model logistic
+uv run pytest
 ```
 
-The default training split is `cluster_split`, the realistic novel-chemistry
-test. `interpolation_split` is available as an easier in-distribution upper
-bound:
+Python 3.14 is pinned in `.python-version`. `uv sync` creates `.venv`, installs
+the locked dependencies from `uv.lock`, and installs this package so the
+`odor-predict` command is available.
+
+The commands above use these defaults:
+
+- input dataset: `Multi-Labelled_Smiles_Odors_dataset.parquet`
+- audit report: `artifacts/audit.json`
+- split assignments: `artifacts/splits.parquet`
+- split strategy: `cluster_split`
+- seed: `42`
+- training output: `artifacts/<model>-<split>/`
+
+The default `cluster_split` keeps chemical clusters together and measures
+generalization to less familiar chemistry. The `interpolation_split` keeps
+standardized identities together but is an easier, more in-distribution
+comparison:
 
 ```bash
 uv run odor-predict train --model logistic \
   --split-column interpolation_split
 ```
 
-Train the learned-feature models only after comparing the simple baselines:
+After establishing the inexpensive baselines, train learned-feature models:
 
 ```bash
 uv run odor-predict train --model mlp --epochs 80
 uv run odor-predict train --model gnn --epochs 80
 ```
 
-The GNN is a compact, residual GINE network with categorical atom/bond
-embeddings, edge-aware message passing, sum/mean/max pooling, and normalized
-RDKit molecular descriptors. Try `--positive-weighting` as a separate
-rare-label recall experiment; it can worsen probability calibration.
-
-### Initial cluster-held-out results
-
-| Model | Macro AUPRC | Micro AUPRC | Sample F1 |
-|---|---:|---:|---:|
-| Label prevalence | 0.036 | 0.177 | 0.193 |
-| Tanimoto 10-NN | 0.255 | 0.367 | 0.348 |
-| ECFP logistic | **0.279** | 0.395 | **0.366** |
-| ECFP + descriptors MLP (40 epochs) | 0.263 | **0.428** | 0.358 |
-| GINE + descriptors (10 CPU epochs) | 0.219 | 0.377 | 0.341 |
-
-These are first-pass benchmark results, not final model claims. Logistic
-regression is the current default because it has the strongest macro AUPRC and
-is inexpensive to retrain. The GNN needs tuning and repeated-seed evaluation
-before drawing conclusions about learned graph features.
+`--positive-weighting` is an optional rare-label recall experiment for
+logistic, MLP, and GNN models. It can reduce probability calibration and should
+be evaluated as a separate run.
 
 ## Predict a new molecule
 
@@ -65,41 +86,66 @@ uv run odor-predict predict \
   --top-k 10
 ```
 
-Treat output probabilities as model scores within the training applicability
-domain. The saved test predictions include each molecule's maximum Tanimoto
-similarity to training data.
+The command emits JSON with ranked labels, model probabilities, validation-set
+threshold decisions, maximum Tanimoto similarity to training chemistry, and an
+applicability category. Probabilities are model scores within the training
+domain, not physical measurements of perceived odor.
 
-## Outputs
+## Current benchmark
 
-- `artifacts/audit.json`: target support, chemistry warnings, and identity collisions
-- `artifacts/splits.parquet`: fixed identity groups, chemical clusters, and partitions
-- `artifacts/<model>-<split>/model.joblib`: reusable model and validation thresholds
-- `artifacts/<model>-<split>/metrics.json`: aggregate and per-label metrics
-- `artifacts/<model>-<split>/test_predictions.parquet`: labels, scores, and applicability
+These are first-pass, cluster-held-out results, not final model claims:
 
-Primary model selection uses macro AUPRC. Reports also include micro AUPRC,
-sample F1/Jaccard, precision/recall at 3 and 5, ROC-AUC, Brier score, NLL,
-calibration error, per-label support, similarity-stratified results, and a
+| Model | Macro AUPRC | Micro AUPRC | Sample F1 |
+|---|---:|---:|---:|
+| Label prevalence | 0.036 | 0.177 | 0.193 |
+| Tanimoto 10-NN | 0.255 | 0.367 | 0.348 |
+| ECFP logistic | **0.279** | 0.395 | **0.366** |
+| ECFP + descriptors MLP (40 epochs) | 0.263 | **0.428** | 0.358 |
+| GINE + descriptors (10 CPU epochs) | 0.219 | 0.377 | 0.341 |
+
+Logistic regression is the current default because it has the strongest macro
+AUPRC and is inexpensive to retrain. The learned models need tuning and
+repeated-seed evaluation before stronger conclusions are justified.
+
+## Generated outputs
+
+- `artifacts/audit.json`: data support, assumptions, chemistry warnings, and
+  identity collisions.
+- `artifacts/splits.parquet` and `splits.summary.json`: fixed identity groups,
+  chemical clusters, partitions, and counts.
+- `artifacts/<model>-<split>/model.joblib`: model, label ordering, validation
+  thresholds, and training SMILES.
+- `artifacts/<model>-<split>/metrics.json`: aggregate, per-label, calibration,
+  applicability, and bootstrap metrics.
+- `artifacts/<model>-<split>/test_predictions.parquet`: true labels,
+  probabilities, thresholded predictions, and train similarity.
+- `artifacts/note_alignment.{csv,parquet}`: experimental diagnostics for
+  free-text fragrance-note alignment.
+
+Model selection primarily uses macro AUPRC. Reports also include micro AUPRC,
+sample F1/Jaccard, precision/recall at 3 and 5, ROC-AUC, Brier score, binary
+NLL, calibration error, per-label support, similarity ranges, and a
 chemical-cluster bootstrap interval.
 
-## Important limitations
+## Data sources and limits
 
-- Zeros are assumed to be negative labels, although the source may mean
-  “unreported.” This assumption must be revisited if provenance is recovered.
-- SMILES have no stereochemistry; enantiomer-specific odor cannot be learned.
+- Molecular odor labels:
+  [Multi-Labelled SMILES Odors Dataset](https://www.kaggle.com/datasets/aryanamitbarsainyan/multi-labelled-smiles-odors-dataset)
+- Perfume notes and accords:
+  [Fragrantica.com Fragrance Dataset](https://www.kaggle.com/datasets/olgagmiufana1/fragrantica-com-fragrance-dataset)
+
+Important limits:
+
+- A zero target is treated as a negative, though it may mean “unreported” in
+  the source data.
+- Molecular SMILES do not carry stereochemistry, so enantiomer-specific odor
+  cannot be learned.
 - Concentration, volatility, temperature, medium, and human-panel metadata are
   absent.
-- Salts, charged forms, tautomers, disconnected structures, and unusual
-  inorganic records exist. Standardized identity collisions are kept within a
-  single split to prevent leakage.
-- Predictions are odor-database annotation predictions, not controlled sensory
+- Salts, charges, tautomers, disconnected structures, and unusual inorganic
+  records exist. Related standardized identities are grouped into one split.
+- Molecular predictions estimate database annotations, not controlled sensory
   measurements.
-
-Run tests with:
-
-```bash
-uv run pytest
-```
-Multi-Labelled_Smiles_Odors_dataset got from https://www.kaggle.com/datasets/aryanamitbarsainyan/multi-labelled-smiles-odors-dataset
-
-Our first model will just predict scent labels for a new single molecule
+- The fragrance dataset does not identify ingredient molecules. Experimental
+  note alignment creates weakly supervised candidate molecule bags; it does
+  not reconstruct real perfume formulations.

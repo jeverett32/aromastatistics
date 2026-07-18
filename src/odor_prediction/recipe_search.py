@@ -1,14 +1,14 @@
-"""Inverse recipe search: target accords -> suggested Top/Middle/Base notes.
+"""Inverse recipe search: target accords -> Top/Middle/Base note pyramids.
 
-Uses the trained forward mixture model as a scorer and greedily assembles a
-note pyramid that maximizes the predicted probabilities of the requested
-accords. Also retrieves real fragrances whose listed accords match the
-targets, as grounded reference recipes.
+Pipeline:
+1. Inverse model proposes note probabilities from target accords.
+2. Position priors reweight proposals toward notes that belong in each layer.
+3. Beam search assembles diverse pyramids.
+4. Frozen forward mixture model re-ranks by predicted target-accord score.
 """
 
 from __future__ import annotations
 
-from collections import Counter
 from dataclasses import dataclass, field
 from pathlib import Path
 from typing import Any
@@ -20,11 +20,9 @@ import torch
 
 from odor_prediction.formulation import (
     ACCORD_COLUMNS,
-    NOTE_COLUMNS,
-    NoteMapper,
     perfume_molecule_bag,
-    split_notes,
 )
+from odor_prediction.inverse import InverseArtifact, predict_note_scores
 from odor_prediction.mixture import POSITION_INDEX, MixtureAccordModel
 from odor_prediction.mixture_training import (
     load_pretrained_encoder,
@@ -52,33 +50,62 @@ class NotePyramid:
 
     def add(self, position: str, note: str) -> None:
         getattr(self, position).append(note)
+        self.canonicalize()
+
+    def canonicalize(self) -> None:
+        self.top = sorted(set(self.top))
+        self.middle = sorted(set(self.middle))
+        self.base = sorted(set(self.base))
 
     def notes_for(self, position: str) -> list[str]:
         return getattr(self, position)
 
+    def all_notes(self) -> set[str]:
+        return set(self.top) | set(self.middle) | set(self.base)
+
+    def note_list(self) -> list[str]:
+        return [*self.top, *self.middle, *self.base]
+
+    def signature(self) -> tuple[tuple[str, ...], tuple[str, ...], tuple[str, ...]]:
+        self.canonicalize()
+        return (tuple(self.top), tuple(self.middle), tuple(self.base))
+
+
+@dataclass
+class _Beam:
+    pyramid: NotePyramid
+    proposal_score: float
+    forward_score: float = 0.0
+
 
 class RecipeSearcher:
-    """Score note pyramids with the frozen mixture model and search recipes."""
+    """Assemble note pyramids with inverse proposals + forward re-ranking."""
 
     def __init__(
         self,
-        artifact_path: str | Path = "artifacts/mixture-accords/model.joblib",
+        forward_artifact: str | Path = "artifacts/mixture-accords/model.joblib",
+        inverse_artifact: str | Path = "artifacts/inverse-notes/model.joblib",
         molecule_path: str | Path = "Multi-Labelled_Smiles_Odors_dataset.parquet",
         fragrance_path: str | Path = "fragrance_dataset.parquet",
-        candidates_per_position: int = 80,
-        min_note_support: int = 30,
         device: str | None = None,
     ):
         self.device = device or ("cuda" if torch.cuda.is_available() else "cpu")
-        self.checkpoint = joblib.load(artifact_path)
+        self.checkpoint = joblib.load(forward_artifact)
         self.vocabulary: list[str] = list(self.checkpoint["vocabulary"])
         self.accord_index = {name: i for i, name in enumerate(self.vocabulary)}
         self.thresholds = self.checkpoint.get("thresholds")
         self.max_per_note = int(self.checkpoint.get("max_per_note", 8))
         self.aggregator = self.checkpoint.get("aggregator", "deepsets")
 
+        self.inverse = InverseArtifact.load(inverse_artifact)
+        self.inverse_model = self.inverse.build_model().to(self.device)
+        self.note_vocabulary = list(self.inverse.note_vocabulary)
+        self.priors = self.inverse.position_priors
+
         self.molecules = pd.read_parquet(molecule_path)
         self.fragrances = pd.read_parquet(fragrance_path).reset_index(drop=True)
+        from odor_prediction.formulation import NoteMapper
+
         self.mapper = NoteMapper.from_molecules(self.molecules)
 
         encoder, descriptor_mean, descriptor_scale = load_pretrained_encoder(
@@ -95,14 +122,10 @@ class RecipeSearcher:
         self.model.to(self.device)
         self.model.eval()
 
-        self.candidates = self._build_candidates(
-            candidates_per_position, min_note_support
-        )
         unique_smiles = sorted(
             {
                 smi
-                for notes in self.candidates.values()
-                for note in notes
+                for note in self.note_vocabulary
                 for smi in self.mapper.note_to_smiles(
                     note, max_per_note=self.max_per_note
                 )
@@ -116,24 +139,23 @@ class RecipeSearcher:
             device=self.device,
         )
 
-    def _build_candidates(
-        self, per_position: int, min_support: int
-    ) -> dict[str, list[str]]:
-        counts = {position: Counter() for position in ("top", "middle", "base")}
-        for _, row in self.fragrances.iterrows():
-            for column, position in zip(NOTE_COLUMNS, counts, strict=True):
-                for note in split_notes(row[column]):
-                    key = note.lower()
-                    if self.mapper.match_note(key).method == "unmatched":
-                        continue
-                    counts[position][key] += 1
-        return {
-            position: [
-                note
-                for note, support in counter.most_common()
-                if support >= min_support
-            ][:per_position]
-            for position, counter in counts.items()
+        # Frequency for cliché penalty (higher = more common / more generic).
+        self.note_frequency = {
+            note: float(self.priors.probabilities[index].sum())
+            for index, note in enumerate(self.priors.notes)
+        }
+        # Actually priors are normalized per note; use corpus support via fragrance scan.
+        from collections import Counter
+        from odor_prediction.formulation import NOTE_COLUMNS, split_notes
+
+        counts: Counter[str] = Counter()
+        for column in NOTE_COLUMNS:
+            for cell in self.fragrances[column]:
+                for note in split_notes(cell):
+                    counts[note.lower()] += 1
+        total = max(sum(counts.values()), 1)
+        self.note_frequency = {
+            note: counts.get(note, 0) / total for note in self.note_vocabulary
         }
 
     def resolve_targets(self, accords: list[str]) -> list[str]:
@@ -146,16 +168,14 @@ class RecipeSearcher:
             if name in self.accord_index:
                 resolved.append(name)
                 continue
-            # soft match: substring / prefix against vocabulary
-            hits = [v for v in self.vocabulary if name in v or v in name]
+            hits = [value for value in self.vocabulary if name in value or value in name]
             if len(hits) == 1:
                 resolved.append(hits[0])
             else:
                 unknown.append(raw.strip())
         if unknown:
-            available = ", ".join(self.vocabulary)
             raise ValueError(
-                f"Unknown accords: {unknown}. Available: {available}"
+                f"Unknown accords: {unknown}. Available: {', '.join(self.vocabulary)}"
             )
         if not resolved:
             raise ValueError("Provide at least one target accord")
@@ -177,8 +197,12 @@ class RecipeSearcher:
         if not embeddings:
             return np.zeros(len(self.vocabulary), dtype=np.float32)
         stacked = torch.stack(embeddings).to(self.device)
-        perfume_index = torch.zeros(len(embeddings), dtype=torch.long, device=self.device)
-        position_tensor = torch.tensor(positions, dtype=torch.long, device=self.device)
+        perfume_index = torch.zeros(
+            len(embeddings), dtype=torch.long, device=self.device
+        )
+        position_tensor = torch.tensor(
+            positions, dtype=torch.long, device=self.device
+        )
         with torch.no_grad():
             logits = self.model.forward_from_embeddings(
                 stacked, perfume_index, position_tensor
@@ -186,10 +210,14 @@ class RecipeSearcher:
             return torch.sigmoid(logits).cpu().numpy()[0]
 
     def target_score(self, probabilities: np.ndarray, targets: list[str]) -> float:
+        """Geometric mean so one weak target (e.g. amber=0.08) is penalized."""
         indices = [self.accord_index[name] for name in targets]
-        return float(probabilities[indices].mean())
+        values = np.clip(probabilities[indices], 1e-6, 1.0)
+        return float(np.exp(np.log(values).mean()))
 
-    def rank_accords(self, probabilities: np.ndarray, top_k: int = 8) -> list[dict[str, Any]]:
+    def rank_accords(
+        self, probabilities: np.ndarray, top_k: int = 8
+    ) -> list[dict[str, Any]]:
         ranked = sorted(
             (
                 {
@@ -206,96 +234,172 @@ class RecipeSearcher:
         )
         return ranked[:top_k]
 
-    def greedy_recipe(
+    def proposal_scores(self, targets: list[str]) -> dict[str, dict[str, float]]:
+        """Inverse model probs × position prior, per note per position."""
+        inverse_probs = predict_note_scores(
+            self.inverse, targets, model=self.inverse_model, device=self.device
+        )
+        proposals: dict[str, dict[str, float]] = {
+            "top": {},
+            "middle": {},
+            "base": {},
+        }
+        for position in ("top", "middle", "base"):
+            for index, note in enumerate(self.note_vocabulary):
+                prior = self.priors.prior(note, position)
+                # Blend inverse signal with position prior; prior^0.5 softens.
+                score = float(inverse_probs[position][index]) * (prior**0.5)
+                # Mild anti-cliché: downweight ultra-common notes a bit.
+                freq = self.note_frequency.get(note, 0.0)
+                score *= 1.0 / (1.0 + 8.0 * freq)
+                proposals[position][note] = score
+        return proposals
+
+    def beam_search(
         self,
         targets: list[str],
         max_top: int = 3,
         max_middle: int = 3,
         max_base: int = 3,
-    ) -> dict[str, Any]:
-        """Greedily add notes that most improve mean target-accord probability."""
-        pyramid = NotePyramid()
-        history: list[dict[str, Any]] = []
+        beam_width: int = 12,
+        n_results: int = 5,
+        proposal_pool: int = 40,
+        diversity_penalty: float = 0.55,
+        max_overlap: float = 0.65,
+    ) -> list[dict[str, Any]]:
+        proposals = self.proposal_scores(targets)
+        # Boost notes that literally name a target accord (vanilla→vanilla).
+        for target in targets:
+            for position in ("top", "middle", "base"):
+                if target in proposals[position]:
+                    proposals[position][target] += 0.35
+                for note in list(proposals[position]):
+                    if target in note or note in target:
+                        proposals[position][note] += 0.15
+        pools = {
+            position: [
+                note
+                for note, _score in sorted(
+                    proposals[position].items(), key=lambda item: -item[1]
+                )[:proposal_pool]
+            ]
+            for position in ("top", "middle", "base")
+        }
+
+        beams = [_Beam(NotePyramid(), 0.0)]
         schedule = (
             [("top", max_top)] + [("middle", max_middle)] + [("base", max_base)]
         )
-        used_notes: set[str] = set()
         for position, limit in schedule:
-            for _ in range(limit):
-                best_note = None
-                best_score = -1.0
-                best_probs = None
-                for note in self.candidates[position]:
-                    if note in used_notes:
-                        continue
-                    trial = pyramid.copy()
-                    trial.add(position, note)
-                    probs = self.score_pyramid(trial)
-                    score = self.target_score(probs, targets)
-                    if score > best_score + 1e-6:
-                        best_score = score
-                        best_note = note
-                        best_probs = probs
-                if best_note is None or best_probs is None:
+            for _slot in range(limit):
+                expanded: list[_Beam] = []
+                seen_signatures: set[
+                    tuple[tuple[str, ...], tuple[str, ...], tuple[str, ...]]
+                ] = set()
+                for beam in beams:
+                    used = beam.pyramid.all_notes()
+                    for note in pools[position]:
+                        if note in used:
+                            continue
+                        trial = beam.pyramid.copy()
+                        trial.add(position, note)
+                        signature = trial.signature()
+                        if signature in seen_signatures:
+                            continue
+                        seen_signatures.add(signature)
+                        proposal = beam.proposal_score + proposals[position][note]
+                        expanded.append(_Beam(trial, proposal))
+                    if beam.pyramid.notes_for(position):
+                        signature = beam.pyramid.signature()
+                        if signature not in seen_signatures:
+                            seen_signatures.add(signature)
+                            expanded.append(beam)
+                if not expanded:
                     break
-                # After the first note in a position, stop when gains flatten.
-                # Always allow the first note of each layer so middle/base are
-                # not skipped just because top already scored well.
-                if pyramid.notes_for(position):
-                    current = self.score_pyramid(pyramid)
-                    current_score = self.target_score(current, targets)
-                    if best_score < current_score + 0.005:
-                        break
-                pyramid.add(position, best_note)
-                used_notes.add(best_note)
-                history.append(
-                    {
-                        "position": position,
-                        "note": best_note,
-                        "target_score": best_score,
-                    }
-                )
+                expanded.sort(key=lambda item: -item.proposal_score)
+                beams = expanded[: max(beam_width * 4, n_results * 6)]
+                for beam in beams:
+                    probs = self.score_pyramid(beam.pyramid)
+                    beam.forward_score = self.target_score(probs, targets)
+                proposal_scores = [beam.proposal_score for beam in beams]
+                low = min(proposal_scores) if proposal_scores else 0.0
+                high = max(proposal_scores) if proposal_scores else 1.0
+                span = high - low if high > low else 1.0
 
-        probabilities = self.score_pyramid(pyramid)
-        return {
-            "method": "greedy_model_search",
-            "targets": targets,
-            "target_score": self.target_score(probabilities, targets),
-            "recipe": {
-                "top": pyramid.top,
-                "middle": pyramid.middle,
-                "base": pyramid.base,
-            },
-            "build_steps": history,
-            "predicted_accords": self.rank_accords(probabilities),
-            "target_probabilities": {
-                name: float(probabilities[self.accord_index[name]]) for name in targets
-            },
-        }
+                def _rank_key(item: _Beam) -> float:
+                    normalized = (item.proposal_score - low) / span
+                    return -(0.8 * item.forward_score + 0.2 * normalized)
+
+                beams.sort(key=_rank_key)
+                beams = beams[:beam_width]
+
+        selected: list[_Beam] = []
+        remaining = sorted(beams, key=lambda item: -item.forward_score)
+        while remaining and len(selected) < n_results:
+            best_index = None
+            best_value = -1e9
+            for index, beam in enumerate(remaining):
+                overlaps = [
+                    _jaccard(beam.pyramid.note_list(), other.pyramid.note_list())
+                    for other in selected
+                ]
+                if overlaps and max(overlaps) >= max_overlap:
+                    continue
+                diversity = float(np.mean(overlaps)) if overlaps else 0.0
+                value = beam.forward_score - diversity_penalty * diversity
+                if value > best_value:
+                    best_value = value
+                    best_index = index
+            if best_index is None:
+                # Relax overlap constraint if we cannot fill n_results.
+                best_index = 0
+            selected.append(remaining.pop(best_index))
+
+        results = []
+        for rank, beam in enumerate(selected, start=1):
+            probabilities = self.score_pyramid(beam.pyramid)
+            results.append(
+                {
+                    "rank": rank,
+                    "method": "inverse_beam_forward_rerank",
+                    "targets": targets,
+                    "target_score": self.target_score(probabilities, targets),
+                    "proposal_score": beam.proposal_score,
+                    "recipe": {
+                        "top": beam.pyramid.top,
+                        "middle": beam.pyramid.middle,
+                        "base": beam.pyramid.base,
+                    },
+                    "predicted_accords": self.rank_accords(probabilities),
+                    "target_probabilities": {
+                        name: float(probabilities[self.accord_index[name]])
+                        for name in targets
+                    },
+                }
+            )
+        return results
 
     def retrieve_references(
         self, targets: list[str], limit: int = 5
     ) -> list[dict[str, Any]]:
-        """Real fragrances whose listed main accords best match the targets."""
         target_set = set(targets)
         records: list[dict[str, Any]] = []
         for _, row in self.fragrances.iterrows():
             listed = []
             for column in ACCORD_COLUMNS:
                 value = row[column]
-                if isinstance(value, str) and value.strip() and value.strip().lower() != "nan":
+                if (
+                    isinstance(value, str)
+                    and value.strip()
+                    and value.strip().lower() != "nan"
+                ):
                     listed.append(value.strip().lower())
             listed_set = set(listed)
-            if not listed_set:
-                continue
             hit = listed_set & target_set
             if not hit:
                 continue
-            recall = len(hit) / len(target_set)
-            precision = len(hit) / len(listed_set)
-            rating = row.get("Rating Value")
             try:
-                rating_value = float(str(rating).replace(",", "."))
+                rating_value = float(str(row.get("Rating Value")).replace(",", "."))
             except (TypeError, ValueError):
                 rating_value = 0.0
             try:
@@ -308,12 +412,14 @@ class RecipeSearcher:
                     "brand": row.get("Brand"),
                     "accords": listed,
                     "matched_targets": sorted(hit),
-                    "recall": recall,
-                    "precision": precision,
+                    "recall": len(hit) / len(target_set),
+                    "precision": len(hit) / max(len(listed_set), 1),
                     "rating": rating_value,
                     "rating_count": rating_count,
                     "top": row.get("Top") if isinstance(row.get("Top"), str) else "",
-                    "middle": row.get("Middle") if isinstance(row.get("Middle"), str) else "",
+                    "middle": (
+                        row.get("Middle") if isinstance(row.get("Middle"), str) else ""
+                    ),
                     "base": row.get("Base") if isinstance(row.get("Base"), str) else "",
                 }
             )
@@ -328,43 +434,59 @@ class RecipeSearcher:
         return records[:limit]
 
 
+def _jaccard(left: list[str], right: list[str]) -> float:
+    a, b = set(left), set(right)
+    if not a and not b:
+        return 0.0
+    return len(a & b) / len(a | b)
+
+
 def search_recipes(
     accords: list[str] | str,
-    artifact_path: str | Path = "artifacts/mixture-accords/model.joblib",
+    forward_artifact: str | Path = "artifacts/mixture-accords/model.joblib",
+    inverse_artifact: str | Path = "artifacts/inverse-notes/model.joblib",
     molecule_path: str | Path = "Multi-Labelled_Smiles_Odors_dataset.parquet",
     fragrance_path: str | Path = "fragrance_dataset.parquet",
     max_top: int = 3,
     max_middle: int = 3,
     max_base: int = 3,
     references: int = 5,
-    candidates_per_position: int = 80,
+    n_recipes: int = 5,
+    beam_width: int = 12,
     top_k_accords: int = 8,
 ) -> dict[str, Any]:
     if isinstance(accords, str):
         accords = [part.strip() for part in accords.split(",") if part.strip()]
     searcher = RecipeSearcher(
-        artifact_path=artifact_path,
+        forward_artifact=forward_artifact,
+        inverse_artifact=inverse_artifact,
         molecule_path=molecule_path,
         fragrance_path=fragrance_path,
-        candidates_per_position=candidates_per_position,
     )
     targets = searcher.resolve_targets(accords)
-    suggestion = searcher.greedy_recipe(
-        targets, max_top=max_top, max_middle=max_middle, max_base=max_base
+    suggestions = searcher.beam_search(
+        targets,
+        max_top=max_top,
+        max_middle=max_middle,
+        max_base=max_base,
+        beam_width=beam_width,
+        n_results=n_recipes,
     )
-    suggestion["predicted_accords"] = searcher.rank_accords(
-        searcher.score_pyramid(
-            NotePyramid(
-                suggestion["recipe"]["top"],
-                suggestion["recipe"]["middle"],
-                suggestion["recipe"]["base"],
-            )
-        ),
-        top_k=top_k_accords,
-    )
+    for suggestion in suggestions:
+        suggestion["predicted_accords"] = searcher.rank_accords(
+            searcher.score_pyramid(
+                NotePyramid(
+                    suggestion["recipe"]["top"],
+                    suggestion["recipe"]["middle"],
+                    suggestion["recipe"]["base"],
+                )
+            ),
+            top_k=top_k_accords,
+        )
     return {
         "targets": targets,
-        "suggestion": suggestion,
+        "suggestions": suggestions,
+        "suggestion": suggestions[0] if suggestions else {},
         "references": searcher.retrieve_references(targets, limit=references),
         "available_accords": searcher.vocabulary,
     }

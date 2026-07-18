@@ -410,7 +410,148 @@ CROSS_REFERENCE: dict[str, tuple[str, ...]] = {
     "red thyme": ("herbal",),
     "poppy": ("floral",),
     "dry wood": ("woody", "dry"),
+    # --- leftover long-tail synonyms ---
+    "chinese osmanthus": ("floral", "apricot", "fruity"),
+    "calamus": ("spicy", "woody"),
+    "macarons": ("sweet", "almond"),
+    "dahlia": ("floral",),
+    "pelargonium": ("geranium",),
+    "singapore patchouli": ("woody", "earthy"),
+    "camellia": ("floral", "tea"),
+    "camelia": ("floral", "tea"),
+    "hyrax": ("animal", "leathery"),
+    "sequoia": ("woody", "pine"),
+    "blackcurrant syrup": ("black currant", "sweet"),
+    "madagascar pepper": ("spicy",),
+    "mojito": ("mint", "citrus"),
+    "red peony": ("floral", "rose"),
+    "buchu or agathosma": ("black currant", "fruity"),
+    "fig nectar": ("fruity", "coconut", "green"),
+    "soil tincture": ("earthy",),
+    "cupcake": ("sweet", "caramellic"),
+    "daisy": ("floral",),
+    "clearwood": ("woody", "earthy"),
+    "nard himalayan (jatamansi)": ("earthy", "woody"),
+    "fenugreek": ("spicy", "coumarinic"),
+    "bellflower": ("floral",),
+    "wheat": ("hay", "powdery"),
+    "spun sugar": ("sweet", "caramellic"),
+    "cistus incanus": ("balsamic", "amber"),
+    "thailand oud": ("woody",),
+    "red chilli pepper": ("spicy",),
+    "cinammon": ("cinnamon",),
+    "costus": ("animal", "earthy"),
+    "blue lotus": ("floral", "ozone"),
+    "ambrarome": ("amber", "animal"),
+    "amaretto": ("almond", "sweet"),
+    "custard": ("creamy", "sweet"),
+    "coca-cola": ("spicy", "citrus"),
+    "mignonette": ("floral", "violet"),
+    "wild orchid": ("floral",),
+    "allspice": ("spicy", "clove"),
+    "white oud": ("woody",),
 }
+
+# Whole-word family roots -> odor labels. Applied after exact/synonym and before
+# fuzzy, so "madagascar vanilla" / "taif rose" resolve without listing every
+# geographic variant. Exclusions block false friends (rosemary != rose).
+NOTE_FAMILIES: tuple[tuple[str, tuple[str, ...]], ...] = (
+    ("vanilla", ("vanilla",)),
+    ("jasmine", ("jasmin",)),
+    ("jasmin", ("jasmin",)),
+    ("patchouli", ("woody", "earthy")),
+    ("sandalwood", ("sandalwood",)),
+    ("vetiver", ("vetiver",)),
+    ("vetyver", ("vetiver",)),
+    ("lavender", ("lavender",)),
+    ("bergamot", ("bergamot",)),
+    ("grapefruit", ("grapefruit",)),
+    ("cedar", ("cedar",)),
+    ("cedarwood", ("cedar",)),
+    ("musk", ("musk",)),
+    ("amber", ("amber",)),
+    ("oud", ("woody",)),
+    ("agarwood", ("woody",)),
+    ("tonka", ("coumarinic", "sweet")),
+    ("benzoin", ("balsamic", "sweet")),
+    ("labdanum", ("balsamic", "amber")),
+    ("iris", ("orris", "violet", "powdery")),
+    ("orris", ("orris", "powdery")),
+    ("violet", ("violet",)),
+    ("rose", ("rose",)),
+    ("lemon", ("lemon",)),
+    ("orange", ("orange", "citrus")),
+    ("mandarin", ("orange", "citrus")),
+    ("pepper", ("spicy",)),
+    ("cinnamon", ("cinnamon",)),
+    ("carnation", ("floral", "clove")),
+    ("gardenia", ("floral",)),
+    ("tuberose", ("floral", "creamy")),
+    ("ylang", ("floral",)),
+    ("neroli", ("orangeflower", "citrus")),
+    ("incense", ("balsamic", "woody", "smoky")),
+    ("myrrh", ("balsamic", "smoky")),
+    ("olibanum", ("balsamic", "woody")),
+    ("frankincense", ("balsamic", "woody")),
+    ("galbanum", ("green", "leafy"),),
+    ("osmanthus", ("floral", "apricot", "fruity")),
+    ("peony", ("floral", "rose")),
+    ("freesia", ("floral", "fresh")),
+    ("magnolia", ("floral", "citrus")),
+    ("orchid", ("floral",)),
+    ("lotus", ("floral", "ozone")),
+    ("tea", ("tea",)),
+    ("coffee", ("coffee",)),
+    ("cocoa", ("cocoa",)),
+    ("cacao", ("cocoa",)),
+    ("tobacco", ("tobacco",)),
+    ("leather", ("leathery",)),
+    ("honey", ("honey",)),
+    ("coconut", ("coconut",)),
+    ("peach", ("peach",)),
+    ("pear", ("pear",)),
+    ("apple", ("apple",)),
+    ("berry", ("berry", "fruity")),
+    ("currant", ("black currant",)),
+    ("pine", ("pine",)),
+    ("fir", ("pine",)),
+    ("mint", ("mint",)),
+    ("ginger", ("spicy", "citrus")),
+    ("cardamom", ("spicy",)),
+    ("saffron", ("spicy", "leathery")),
+    ("clove", ("clove",)),
+    ("anise", ("anisic",)),
+    ("licorice", ("anisic", "sweet")),
+    ("fig", ("fruity", "green", "coconut")),
+    ("mango", ("tropical", "fruity")),
+    ("pineapple", ("pineapple",)),
+    ("melon", ("melon",)),
+    ("cucumber", ("cucumber", "green")),
+    ("tomato", ("tomato", "green")),
+    ("mushroom", ("mushroom", "earthy")),
+    ("oakmoss", ("earthy", "woody")),
+    ("moss", ("earthy",)),
+    ("wood", ("woody",)),
+    ("woods", ("woody",)),
+)
+
+_FAMILY_EXCLUSIONS = frozenset(
+    {
+        "rosemary",
+        "rosewood",
+        "brazilian rosewood",
+        "palisander rosewood",
+        "peppermint",
+        "lemongrass",
+        "lemon balm",
+        "lemon verbena",  # keep herbal/citrus via synonym if present
+        "cloudberry",
+        "ambergris",  # handled by synonym; family "amber" would drop animal
+        "fruitwood",
+        "underwood",
+        "cottonwood",
+    }
+)
 
 
 def _normalize(text: str) -> str:
@@ -486,13 +627,18 @@ class NoteMapper:
         if normalized in label_set:
             return NoteMatch(note, normalized, (normalized,), "exact", 100.0)
 
-        # 3. Curated synonym on the normalized form.
+        # Curated synonym on the normalized form.
         if normalized in CROSS_REFERENCE:
             labels = tuple(l for l in CROSS_REFERENCE[normalized] if l in label_set)
             if labels:
                 return NoteMatch(note, normalized, labels, "synonym", 100.0)
 
-        # 4. Fuzzy match of the normalized phrase (and its head word) to labels.
+        # Note-family ontology: "taif rose" / "madagascar vanilla" / "indian oud".
+        family = _family_labels(raw, normalized, label_set)
+        if family:
+            return NoteMatch(note, normalized, family, "family", 95.0)
+
+        # Fuzzy match of the normalized phrase (and its head word) to labels.
         candidates = [normalized]
         head = normalized.split()[-1] if normalized.split() else ""
         if head and head != normalized:
@@ -536,6 +682,33 @@ class NoteMapper:
             smiles = sorted(smiles)
             smiles = list(rng.choice(smiles, size=max_per_note, replace=False))
         return smiles
+
+
+def _family_labels(
+    raw: str, normalized: str, label_set: set[str]
+) -> tuple[str, ...]:
+    """Map a note to odor labels via whole-word family roots."""
+    if raw in _FAMILY_EXCLUSIONS or normalized in _FAMILY_EXCLUSIONS:
+        return ()
+    # Prefer longer roots first so "cedarwood" wins over "wood".
+    for root, mapped in sorted(NOTE_FAMILIES, key=lambda item: -len(item[0])):
+        if root in _FAMILY_EXCLUSIONS:
+            continue
+        pattern = rf"(?:^|[\s\-]){re.escape(root)}(?:$|[\s\-])"
+        if re.search(pattern, f" {raw} ") or re.search(pattern, f" {normalized} "):
+            # Extra guard for rose/pepper false friends.
+            if root == "rose" and "rosemar" in raw:
+                continue
+            if root == "pepper" and "peppermint" in raw:
+                continue
+            if root == "lemon" and any(
+                token in raw for token in ("lemongrass", "lemon balm", "lemon verbena")
+            ):
+                continue
+            labels = tuple(label for label in mapped if label in label_set)
+            if labels:
+                return labels
+    return ()
 
 
 def split_notes(cell: str | float) -> list[str]:

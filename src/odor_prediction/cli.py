@@ -124,6 +124,13 @@ def build_parser() -> argparse.ArgumentParser:
         "--artifact",
         type=Path,
         default=Path("artifacts/mixture-accords/model.joblib"),
+        help="Forward mixture model artifact",
+    )
+    recipe.add_argument(
+        "--inverse-artifact",
+        type=Path,
+        default=Path("artifacts/inverse-notes/model.joblib"),
+        help="Inverse accords->notes model artifact",
     )
     recipe.add_argument("--molecules", type=Path, default=DEFAULT_DATA)
     recipe.add_argument("--fragrances", type=Path, default=DEFAULT_FRAGRANCE)
@@ -131,18 +138,41 @@ def build_parser() -> argparse.ArgumentParser:
     recipe.add_argument("--max-middle", type=int, default=3)
     recipe.add_argument("--max-base", type=int, default=3)
     recipe.add_argument(
+        "--n-recipes",
+        type=int,
+        default=5,
+        help="How many diverse recipe alternatives to return",
+    )
+    recipe.add_argument("--beam-width", type=int, default=12)
+    recipe.add_argument(
         "--references",
         type=int,
         default=5,
         help="How many real perfume reference recipes to show",
     )
-    recipe.add_argument("--candidates", type=int, default=80)
     recipe.add_argument("--top-k", type=int, default=8)
     recipe.add_argument(
         "--json",
         action="store_true",
         help="Print full JSON instead of a table",
     )
+
+    inverse = subparsers.add_parser(
+        "inverse-train",
+        help="Train accords -> note-pyramid inverse model",
+    )
+    inverse.add_argument("--molecules", type=Path, default=DEFAULT_DATA)
+    inverse.add_argument("--fragrances", type=Path, default=DEFAULT_FRAGRANCE)
+    inverse.add_argument(
+        "--output-dir", type=Path, default=Path("artifacts/inverse-notes")
+    )
+    inverse.add_argument("--epochs", type=int, default=40)
+    inverse.add_argument("--batch-size", type=int, default=256)
+    inverse.add_argument("--max-notes", type=int, default=250)
+    inverse.add_argument("--min-note-support", type=int, default=40)
+    inverse.add_argument("--min-accord-support", type=int, default=200)
+    inverse.add_argument("--learning-rate", type=float, default=1e-3)
+    inverse.add_argument("--seed", type=int, default=42)
     return parser
 
 
@@ -247,23 +277,54 @@ def main() -> None:
             print(_format_mixture_predict_table(result))
         return
 
+    if arguments.command == "inverse-train":
+        from odor_prediction.inverse import train_inverse_model
+
+        summary = train_inverse_model(
+            molecule_path=arguments.molecules,
+            fragrance_path=arguments.fragrances,
+            output_directory=arguments.output_dir,
+            max_notes=arguments.max_notes,
+            min_note_support=arguments.min_note_support,
+            min_accord_support=arguments.min_accord_support,
+            epochs=arguments.epochs,
+            batch_size=arguments.batch_size,
+            learning_rate=arguments.learning_rate,
+            seed=arguments.seed,
+        )
+        headline = {
+            key: summary[key]
+            for key in (
+                "model",
+                "split",
+                "n_notes",
+                "n_accords",
+                "test_macro_auprc",
+                "best_val_macro_auprc",
+                "test_per_position",
+            )
+        }
+        print(json.dumps(headline, indent=2))
+        return
+
     if arguments.command == "mixture-recipe":
         from odor_prediction.recipe_search import search_recipes
 
         result = search_recipes(
             accords=arguments.accords,
-            artifact_path=arguments.artifact,
+            forward_artifact=arguments.artifact,
+            inverse_artifact=arguments.inverse_artifact,
             molecule_path=arguments.molecules,
             fragrance_path=arguments.fragrances,
             max_top=arguments.max_top,
             max_middle=arguments.max_middle,
             max_base=arguments.max_base,
             references=arguments.references,
-            candidates_per_position=arguments.candidates,
+            n_recipes=arguments.n_recipes,
+            beam_width=arguments.beam_width,
             top_k_accords=arguments.top_k,
         )
         if arguments.json:
-            # Keep the response readable; drop the full available list unless needed.
             printable = {
                 key: value
                 for key, value in result.items()
@@ -320,38 +381,37 @@ def _format_mixture_predict_table(result: dict) -> str:
 def _format_mixture_recipe_table(result: dict) -> str:
     lines: list[str] = []
     targets = ", ".join(result.get("targets", []))
-    suggestion = result.get("suggestion", {})
-    recipe = suggestion.get("recipe", {})
     lines.append(f"Target accords: {targets}")
-    lines.append(f"Target score:   {suggestion.get('target_score', 0.0):.3f}")
     lines.append("")
-    lines.append("Suggested recipe")
-    lines.append(f"  Top:    {', '.join(recipe.get('top', [])) or '(none)'}")
-    lines.append(f"  Middle: {', '.join(recipe.get('middle', [])) or '(none)'}")
-    lines.append(f"  Base:   {', '.join(recipe.get('base', [])) or '(none)'}")
 
-    lines.append("")
-    lines.append("Target probabilities for suggested recipe")
-    lines.append(f"{'Accord':<16} {'Probability':>11}")
-    lines.append("-" * 30)
-    for name, probability in suggestion.get("target_probabilities", {}).items():
-        lines.append(f"{name:<16} {probability:>11.3f}")
-
-    lines.append("")
-    lines.append("Full predicted profile")
-    lines.append(f"{'Accord':<16} {'Probability':>11}  Present")
-    lines.append("-" * 40)
-    for item in suggestion.get("predicted_accords", []):
-        present = "yes" if item.get("above_threshold") else ""
+    suggestions = result.get("suggestions") or (
+        [result["suggestion"]] if result.get("suggestion") else []
+    )
+    for suggestion in suggestions:
+        recipe = suggestion.get("recipe", {})
+        rank = suggestion.get("rank", 1)
         lines.append(
-            f"{item.get('accord', ''):<16} "
-            f"{item.get('probability', 0.0):>11.3f}  "
-            f"{present}"
+            f"Recipe #{rank}  (forward score {suggestion.get('target_score', 0.0):.3f})"
         )
+        lines.append(f"  Top:    {', '.join(recipe.get('top', [])) or '(none)'}")
+        lines.append(f"  Middle: {', '.join(recipe.get('middle', [])) or '(none)'}")
+        lines.append(f"  Base:   {', '.join(recipe.get('base', [])) or '(none)'}")
+        target_bits = [
+            f"{name}={probability:.2f}"
+            for name, probability in suggestion.get(
+                "target_probabilities", {}
+            ).items()
+        ]
+        lines.append(f"  Targets: {', '.join(target_bits)}")
+        profile = ", ".join(
+            f"{item['accord']} {item['probability']:.2f}"
+            for item in suggestion.get("predicted_accords", [])[:5]
+        )
+        lines.append(f"  Profile: {profile}")
+        lines.append("")
 
     references = result.get("references", [])
     if references:
-        lines.append("")
         lines.append("Real perfume references")
         for index, item in enumerate(references, start=1):
             matched = len(item.get("matched_targets", []))

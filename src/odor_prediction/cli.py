@@ -109,6 +109,40 @@ def build_parser() -> argparse.ArgumentParser:
         action="store_true",
         help="Print full JSON instead of a table",
     )
+
+    recipe = subparsers.add_parser(
+        "mixture-recipe",
+        help="Suggest Top/Middle/Base notes for target accords",
+    )
+    recipe.add_argument(
+        "--accords",
+        type=str,
+        required=True,
+        help='Comma-separated target accords, e.g. "woody, amber, vanilla"',
+    )
+    recipe.add_argument(
+        "--artifact",
+        type=Path,
+        default=Path("artifacts/mixture-accords/model.joblib"),
+    )
+    recipe.add_argument("--molecules", type=Path, default=DEFAULT_DATA)
+    recipe.add_argument("--fragrances", type=Path, default=DEFAULT_FRAGRANCE)
+    recipe.add_argument("--max-top", type=int, default=3)
+    recipe.add_argument("--max-middle", type=int, default=3)
+    recipe.add_argument("--max-base", type=int, default=3)
+    recipe.add_argument(
+        "--references",
+        type=int,
+        default=5,
+        help="How many real perfume reference recipes to show",
+    )
+    recipe.add_argument("--candidates", type=int, default=80)
+    recipe.add_argument("--top-k", type=int, default=8)
+    recipe.add_argument(
+        "--json",
+        action="store_true",
+        help="Print full JSON instead of a table",
+    )
     return parser
 
 
@@ -213,6 +247,33 @@ def main() -> None:
             print(_format_mixture_predict_table(result))
         return
 
+    if arguments.command == "mixture-recipe":
+        from odor_prediction.recipe_search import search_recipes
+
+        result = search_recipes(
+            accords=arguments.accords,
+            artifact_path=arguments.artifact,
+            molecule_path=arguments.molecules,
+            fragrance_path=arguments.fragrances,
+            max_top=arguments.max_top,
+            max_middle=arguments.max_middle,
+            max_base=arguments.max_base,
+            references=arguments.references,
+            candidates_per_position=arguments.candidates,
+            top_k_accords=arguments.top_k,
+        )
+        if arguments.json:
+            # Keep the response readable; drop the full available list unless needed.
+            printable = {
+                key: value
+                for key, value in result.items()
+                if key != "available_accords"
+            }
+            print(json.dumps(printable, indent=2))
+        else:
+            print(_format_mixture_recipe_table(result))
+        return
+
     artifact = ModelArtifact.load(arguments.artifact)
     print(
         json.dumps(
@@ -254,3 +315,54 @@ def _format_mixture_predict_table(result: dict) -> str:
             f"{present}"
         )
     return "\n".join(lines)
+
+
+def _format_mixture_recipe_table(result: dict) -> str:
+    lines: list[str] = []
+    targets = ", ".join(result.get("targets", []))
+    suggestion = result.get("suggestion", {})
+    recipe = suggestion.get("recipe", {})
+    lines.append(f"Target accords: {targets}")
+    lines.append(f"Target score:   {suggestion.get('target_score', 0.0):.3f}")
+    lines.append("")
+    lines.append("Suggested recipe")
+    lines.append(f"  Top:    {', '.join(recipe.get('top', [])) or '(none)'}")
+    lines.append(f"  Middle: {', '.join(recipe.get('middle', [])) or '(none)'}")
+    lines.append(f"  Base:   {', '.join(recipe.get('base', [])) or '(none)'}")
+
+    lines.append("")
+    lines.append("Target probabilities for suggested recipe")
+    lines.append(f"{'Accord':<16} {'Probability':>11}")
+    lines.append("-" * 30)
+    for name, probability in suggestion.get("target_probabilities", {}).items():
+        lines.append(f"{name:<16} {probability:>11.3f}")
+
+    lines.append("")
+    lines.append("Full predicted profile")
+    lines.append(f"{'Accord':<16} {'Probability':>11}  Present")
+    lines.append("-" * 40)
+    for item in suggestion.get("predicted_accords", []):
+        present = "yes" if item.get("above_threshold") else ""
+        lines.append(
+            f"{item.get('accord', ''):<16} "
+            f"{item.get('probability', 0.0):>11.3f}  "
+            f"{present}"
+        )
+
+    references = result.get("references", [])
+    if references:
+        lines.append("")
+        lines.append("Real perfume references")
+        for index, item in enumerate(references, start=1):
+            matched = len(item.get("matched_targets", []))
+            total = len(result.get("targets", []))
+            lines.append(
+                f"{index}. {item.get('perfume')} ({item.get('brand')})  "
+                f"match {matched}/{total}  rating {item.get('rating', 0.0):.2f}"
+            )
+            lines.append(f"   Accords: {', '.join(item.get('accords', []))}")
+            lines.append(f"   Top:    {item.get('top', '')}")
+            lines.append(f"   Middle: {item.get('middle', '')}")
+            lines.append(f"   Base:   {item.get('base', '')}")
+            lines.append("")
+    return "\n".join(lines).rstrip() + "\n"

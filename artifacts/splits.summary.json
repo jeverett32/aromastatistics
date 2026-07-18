@@ -1,0 +1,12 @@
+{
+  "cluster_split": {
+    "test": 747,
+    "train": 3488,
+    "validation": 748
+  },
+  "interpolation_split": {
+    "test": 748,
+    "train": 3488,
+    "validation": 747
+  }
+}

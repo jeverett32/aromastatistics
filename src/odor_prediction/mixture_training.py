@@ -272,12 +272,20 @@ def predict_perfume_accords(
         )
         probabilities = torch.sigmoid(logits).cpu().numpy()[0]
 
+    from odor_prediction.accord_triggers import apply_hybrid_boost, trigger_evidence
+
+    note_names = [item["note"] for item in matched_notes]
+    chemistry = probabilities.copy()
+    probabilities = apply_hybrid_boost(probabilities, vocabulary, note_names)
+    evidence = trigger_evidence(note_names)
+
     thresholds = checkpoint.get("thresholds")
     ranked = sorted(
         (
             {
                 "accord": name,
                 "probability": float(probabilities[index]),
+                "chemistry_probability": float(chemistry[index]),
                 "above_threshold": bool(
                     thresholds is not None
                     and probabilities[index] >= float(thresholds[index])
@@ -290,6 +298,7 @@ def predict_perfume_accords(
     return {
         "n_molecules": len(smiles),
         "matched_notes": matched_notes,
+        "trigger_evidence": evidence,
         "top_accords": ranked[:top_k],
         "accords": ranked,
     }

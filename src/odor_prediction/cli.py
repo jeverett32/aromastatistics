@@ -118,7 +118,10 @@ def build_parser() -> argparse.ArgumentParser:
         "--accords",
         type=str,
         required=True,
-        help='Comma-separated target accords, e.g. "woody, amber, vanilla"',
+        help=(
+            'Comma-separated target accords with optional weights, '
+            'e.g. "oud:2, woody:1, floral:0.5"'
+        ),
     )
     recipe.add_argument(
         "--artifact",
@@ -364,6 +367,14 @@ def _format_mixture_predict_table(result: dict) -> str:
             f"{item.get('method', '')}"
         )
 
+    evidence = result.get("trigger_evidence") or {}
+    if evidence:
+        lines.append("")
+        lines.append(
+            "Note-trigger evidence: "
+            + ", ".join(f"{k}={v:.2f}" for k, v in sorted(evidence.items()))
+        )
+
     lines.append("")
     lines.append("Predicted accords")
     lines.append(f"{'Accord':<16} {'Probability':>11}  Present")
@@ -380,8 +391,15 @@ def _format_mixture_predict_table(result: dict) -> str:
 
 def _format_mixture_recipe_table(result: dict) -> str:
     lines: list[str] = []
-    targets = ", ".join(result.get("targets", []))
-    lines.append(f"Target accords: {targets}")
+    weights = result.get("weights") or {}
+    if weights:
+        target_bits = [
+            f"{name}:{weights[name]:g}" if weights.get(name, 1.0) != 1.0 else name
+            for name in result.get("targets", [])
+        ]
+        lines.append(f"Target accords: {', '.join(target_bits)}")
+    else:
+        lines.append(f"Target accords: {', '.join(result.get('targets', []))}")
     lines.append("")
 
     suggestions = result.get("suggestions") or (

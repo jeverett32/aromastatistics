@@ -18,6 +18,15 @@ import numpy as np
 import pandas as pd
 import torch
 
+from odor_prediction.accord_triggers import (
+    ACCORD_TRIGGER_PATTERNS,
+    allowed_positions_for_note,
+    apply_hybrid_boost,
+    is_heavy_note,
+    note_matches_pattern,
+    oud_family_notes,
+    trigger_evidence,
+)
 from odor_prediction.formulation import (
     ACCORD_COLUMNS,
     perfume_molecule_bag,
@@ -122,10 +131,11 @@ class RecipeSearcher:
         self.model.to(self.device)
         self.model.eval()
 
+        proposal_notes = set(self.note_vocabulary) | set(oud_family_notes())
         unique_smiles = sorted(
             {
                 smi
-                for note in self.note_vocabulary
+                for note in proposal_notes
                 for smi in self.mapper.note_to_smiles(
                     note, max_per_note=self.max_per_note
                 )
@@ -158,19 +168,36 @@ class RecipeSearcher:
             note: counts.get(note, 0) / total for note in self.note_vocabulary
         }
 
-    def resolve_targets(self, accords: list[str]) -> list[str]:
-        resolved = []
+    def resolve_targets(
+        self, accords: list[str]
+    ) -> tuple[list[str], dict[str, float]]:
+        """Parse ``oud:2, woody`` into names + weights (default weight 1.0)."""
+        resolved: list[str] = []
+        weights: dict[str, float] = {}
         unknown = []
         for raw in accords:
-            name = raw.strip().lower()
-            if not name:
+            token = raw.strip().lower()
+            if not token:
                 continue
+            if ":" in token:
+                name, weight_text = token.split(":", 1)
+                name = name.strip()
+                try:
+                    weight = float(weight_text.strip())
+                except ValueError as exc:
+                    raise ValueError(
+                        f"Invalid accord weight in {raw!r}; expected name:number"
+                    ) from exc
+            else:
+                name, weight = token, 1.0
             if name in self.accord_index:
                 resolved.append(name)
+                weights[name] = weight
                 continue
             hits = [value for value in self.vocabulary if name in value or value in name]
             if len(hits) == 1:
                 resolved.append(hits[0])
+                weights[hits[0]] = weight
             else:
                 unknown.append(raw.strip())
         if unknown:
@@ -179,7 +206,7 @@ class RecipeSearcher:
             )
         if not resolved:
             raise ValueError("Provide at least one target accord")
-        return resolved
+        return resolved, weights
 
     def score_pyramid(self, pyramid: NotePyramid) -> np.ndarray:
         bag = perfume_molecule_bag(
@@ -195,25 +222,41 @@ class RecipeSearcher:
             embeddings.append(self.embedding_table[smiles])
             positions.append(POSITION_INDEX.get(position, 0))
         if not embeddings:
-            return np.zeros(len(self.vocabulary), dtype=np.float32)
-        stacked = torch.stack(embeddings).to(self.device)
-        perfume_index = torch.zeros(
-            len(embeddings), dtype=torch.long, device=self.device
-        )
-        position_tensor = torch.tensor(
-            positions, dtype=torch.long, device=self.device
-        )
-        with torch.no_grad():
-            logits = self.model.forward_from_embeddings(
-                stacked, perfume_index, position_tensor
+            chemistry = np.zeros(len(self.vocabulary), dtype=np.float32)
+        else:
+            stacked = torch.stack(embeddings).to(self.device)
+            perfume_index = torch.zeros(
+                len(embeddings), dtype=torch.long, device=self.device
             )
-            return torch.sigmoid(logits).cpu().numpy()[0]
+            position_tensor = torch.tensor(
+                positions, dtype=torch.long, device=self.device
+            )
+            with torch.no_grad():
+                logits = self.model.forward_from_embeddings(
+                    stacked, perfume_index, position_tensor
+                )
+                chemistry = torch.sigmoid(logits).cpu().numpy()[0]
+        return apply_hybrid_boost(
+            chemistry, self.vocabulary, pyramid.note_list()
+        )
 
-    def target_score(self, probabilities: np.ndarray, targets: list[str]) -> float:
-        """Geometric mean so one weak target (e.g. amber=0.08) is penalized."""
-        indices = [self.accord_index[name] for name in targets]
-        values = np.clip(probabilities[indices], 1e-6, 1.0)
-        return float(np.exp(np.log(values).mean()))
+    def target_score(
+        self,
+        probabilities: np.ndarray,
+        targets: list[str],
+        weights: dict[str, float] | None = None,
+    ) -> float:
+        """Weighted geometric mean so weak targets and weights both matter."""
+        weights = weights or {name: 1.0 for name in targets}
+        values = []
+        weight_list = []
+        for name in targets:
+            values.append(float(np.clip(probabilities[self.accord_index[name]], 1e-6, 1.0)))
+            weight_list.append(max(float(weights.get(name, 1.0)), 1e-6))
+        values_arr = np.asarray(values, dtype=np.float64)
+        weight_arr = np.asarray(weight_list, dtype=np.float64)
+        weight_arr = weight_arr / weight_arr.sum()
+        return float(np.exp(np.sum(weight_arr * np.log(values_arr))))
 
     def rank_accords(
         self, probabilities: np.ndarray, top_k: int = 8
@@ -235,7 +278,7 @@ class RecipeSearcher:
         return ranked[:top_k]
 
     def proposal_scores(self, targets: list[str]) -> dict[str, dict[str, float]]:
-        """Inverse model probs × position prior, per note per position."""
+        """Inverse model probs × position prior, with hard position constraints."""
         inverse_probs = predict_note_scores(
             self.inverse, targets, model=self.inverse_model, device=self.device
         )
@@ -246,18 +289,33 @@ class RecipeSearcher:
         }
         for position in ("top", "middle", "base"):
             for index, note in enumerate(self.note_vocabulary):
+                if position not in allowed_positions_for_note(note):
+                    continue
                 prior = self.priors.prior(note, position)
-                # Blend inverse signal with position prior; prior^0.5 softens.
                 score = float(inverse_probs[position][index]) * (prior**0.5)
-                # Mild anti-cliché: downweight ultra-common notes a bit.
                 freq = self.note_frequency.get(note, 0.0)
                 score *= 1.0 / (1.0 + 8.0 * freq)
                 proposals[position][note] = score
+
+        # Inject oud-adjacent materials into middle/base when oud is targeted.
+        if "oud" in targets:
+            for note in oud_family_notes():
+                for position in allowed_positions_for_note(note):
+                    prior = (
+                        self.priors.prior(note, position)
+                        if note in self.priors.notes
+                        else {"top": 0.05, "middle": 0.25, "base": 0.70}[position]
+                    )
+                    proposals[position][note] = max(
+                        proposals[position].get(note, 0.0),
+                        0.45 * (prior**0.5),
+                    )
         return proposals
 
     def beam_search(
         self,
         targets: list[str],
+        weights: dict[str, float] | None = None,
         max_top: int = 3,
         max_middle: int = 3,
         max_base: int = 3,
@@ -267,21 +325,32 @@ class RecipeSearcher:
         diversity_penalty: float = 0.55,
         max_overlap: float = 0.65,
     ) -> list[dict[str, Any]]:
+        weights = weights or {name: 1.0 for name in targets}
         proposals = self.proposal_scores(targets)
-        # Boost notes that literally name a target accord (vanilla→vanilla).
+        # Boost notes that literally name / functionally trigger a target accord.
         for target in targets:
+            boost = 0.35 * float(weights.get(target, 1.0))
             for position in ("top", "middle", "base"):
                 if target in proposals[position]:
-                    proposals[position][target] += 0.35
+                    proposals[position][target] += boost
                 for note in list(proposals[position]):
                     if target in note or note in target:
-                        proposals[position][note] += 0.15
+                        proposals[position][note] += 0.15 * float(
+                            weights.get(target, 1.0)
+                        )
+                    evidence = trigger_evidence([note])
+                    if target in evidence:
+                        proposals[position][note] += (
+                            0.25 * evidence[target] * float(weights.get(target, 1.0))
+                        )
+
         pools = {
             position: [
                 note
                 for note, _score in sorted(
                     proposals[position].items(), key=lambda item: -item[1]
                 )[:proposal_pool]
+                if position in allowed_positions_for_note(note)
             ]
             for position in ("top", "middle", "base")
         }
@@ -301,13 +370,22 @@ class RecipeSearcher:
                     for note in pools[position]:
                         if note in used:
                             continue
+                        if position not in allowed_positions_for_note(note):
+                            continue
+                        # Avoid stacking many synonyms from the same family (e.g. 5 ouds).
+                        family_penalty = _family_stack_penalty(beam.pyramid, note)
+                        if family_penalty >= 0.99:
+                            continue
                         trial = beam.pyramid.copy()
                         trial.add(position, note)
                         signature = trial.signature()
                         if signature in seen_signatures:
                             continue
                         seen_signatures.add(signature)
-                        proposal = beam.proposal_score + proposals[position][note]
+                        proposal = (
+                            beam.proposal_score
+                            + proposals[position][note] * (1.0 - family_penalty)
+                        )
                         expanded.append(_Beam(trial, proposal))
                     if beam.pyramid.notes_for(position):
                         signature = beam.pyramid.signature()
@@ -320,7 +398,7 @@ class RecipeSearcher:
                 beams = expanded[: max(beam_width * 4, n_results * 6)]
                 for beam in beams:
                     probs = self.score_pyramid(beam.pyramid)
-                    beam.forward_score = self.target_score(probs, targets)
+                    beam.forward_score = self.target_score(probs, targets, weights)
                 proposal_scores = [beam.proposal_score for beam in beams]
                 low = min(proposal_scores) if proposal_scores else 0.0
                 high = max(proposal_scores) if proposal_scores else 1.0
@@ -343,15 +421,23 @@ class RecipeSearcher:
                     _jaccard(beam.pyramid.note_list(), other.pyramid.note_list())
                     for other in selected
                 ]
+                base_overlaps = [
+                    _jaccard(beam.pyramid.base, other.pyramid.base)
+                    for other in selected
+                ]
                 if overlaps and max(overlaps) >= max_overlap:
                     continue
                 diversity = float(np.mean(overlaps)) if overlaps else 0.0
-                value = beam.forward_score - diversity_penalty * diversity
+                base_diversity = float(np.mean(base_overlaps)) if base_overlaps else 0.0
+                value = (
+                    beam.forward_score
+                    - diversity_penalty * diversity
+                    - 0.25 * base_diversity
+                )
                 if value > best_value:
                     best_value = value
                     best_index = index
             if best_index is None:
-                # Relax overlap constraint if we cannot fill n_results.
                 best_index = 0
             selected.append(remaining.pop(best_index))
 
@@ -361,10 +447,12 @@ class RecipeSearcher:
             results.append(
                 {
                     "rank": rank,
-                    "method": "inverse_beam_forward_rerank",
+                    "method": "inverse_beam_forward_rerank_hybrid",
                     "targets": targets,
-                    "target_score": self.target_score(probabilities, targets),
+                    "weights": weights,
+                    "target_score": self.target_score(probabilities, targets, weights),
                     "proposal_score": beam.proposal_score,
+                    "trigger_evidence": trigger_evidence(beam.pyramid.note_list()),
                     "recipe": {
                         "top": beam.pyramid.top,
                         "middle": beam.pyramid.middle,
@@ -441,6 +529,27 @@ def _jaccard(left: list[str], right: list[str]) -> float:
     return len(a & b) / len(a | b)
 
 
+def _family_stack_penalty(pyramid: NotePyramid, note: str) -> float:
+    """Penalize / block adding another note from an already-represented family."""
+    existing = pyramid.note_list()
+    for _accord, patterns in ACCORD_TRIGGER_PATTERNS.items():
+        note_in_family = any(note_matches_pattern(note, pattern) for pattern in patterns)
+        if not note_in_family:
+            continue
+        count = sum(
+            1
+            for existing_note in existing
+            if any(
+                note_matches_pattern(existing_note, pattern) for pattern in patterns
+            )
+        )
+        if count >= 2:
+            return 0.99
+        if count == 1:
+            return 0.55
+    return 0.0
+
+
 def search_recipes(
     accords: list[str] | str,
     forward_artifact: str | Path = "artifacts/mixture-accords/model.joblib",
@@ -463,9 +572,10 @@ def search_recipes(
         molecule_path=molecule_path,
         fragrance_path=fragrance_path,
     )
-    targets = searcher.resolve_targets(accords)
+    targets, weights = searcher.resolve_targets(accords)
     suggestions = searcher.beam_search(
         targets,
+        weights=weights,
         max_top=max_top,
         max_middle=max_middle,
         max_base=max_base,
@@ -485,6 +595,7 @@ def search_recipes(
         )
     return {
         "targets": targets,
+        "weights": weights,
         "suggestions": suggestions,
         "suggestion": suggestions[0] if suggestions else {},
         "references": searcher.retrieve_references(targets, limit=references),

@@ -51,8 +51,10 @@ the only non-target columns recognized by the molecular loader.
 
 `fragrance_dataset.parquet` contains 24,063 perfume records, including
 free-text `Top`, `Middle`, and `Base` notes and `mainaccord1` through
-`mainaccord5`. It is a separate semantic domain: it does not provide molecule
-identifiers, measured ingredient quantities, or actual formulations.
+`mainaccord5`. Its `Gender` marketing label contains 11,376 `women`, 7,698
+`unisex`, and 4,989 `men` records. It is a separate semantic domain: it does
+not provide molecule identifiers, measured ingredient quantities, or actual
+formulations.
 
 `expore.ipynb` created this parquet from `fra_cleaned.csv`, but that CSV is not
 present in the repository. Consequently the conversion is not reproducible
@@ -230,8 +232,8 @@ environment compatible with the versions that created them.
 
 ## 4. Experimental fragrance-mixture path
 
-This path consists of reusable components, not an operational training
-workflow:
+This path provides experimental training, prediction, inverse-model training,
+and recipe-search commands:
 
 ```mermaid
 flowchart LR
@@ -261,17 +263,68 @@ embedding, and pools a variable-sized set with attention or a Deep Sets
 baseline. Its head emits accord logits. `collate_perfume_bags()` deduplicates a
 SMILES within each perfume and flattens a perfume minibatch into a PyG batch.
 
+`mixture-recipe` uses an inverse accord-to-note model to propose top, middle,
+and base notes, then re-ranks candidates with the forward mixture model.
+`--accords` accepts weighted targets such as `woody:2,floral`.
+`--exclude-accords` accepts weighted avoidance constraints such as
+`smoky:2,leather`. The constrained score multiplies target satisfaction by the
+weighted geometric mean of each excluded accord's predicted absence. Reference
+perfumes listing an excluded accord are omitted. This is model-guided ranking,
+not a guarantee that an accord is physically or perceptually absent.
+
+Both `mixture-recipe` and `material-palette` accept
+`--gender {men,women,unisex}`. `gender.py` fits a presence-only Naive Bayes
+evidence model from Fragrantica note-and-position counts, with note-only
+backoff for sparse position evidence. Every generated recipe or palette reports
+all three estimated probabilities. When a gender is requested, ranking uses a
+geometric blend of 75% existing accord objective and 25% requested-gender fit;
+recipe references are also filtered to the requested source label. With no
+flag, gender does not alter ranking.
+
+These values estimate Fragrantica market classification, not an inherent
+physical, olfactory, or personal property. They are derived from the same
+fragrance corpus used by the experimental mixture path and therefore provide
+an interpretable association channel, not independent external validation.
+
+`material-palette` is a separate, catalog-only workflow for perfumer-facing
+experiments:
+
+```bash
+uv run odor-predict material-palette \
+  --accords "woody:2, fresh" \
+  --exclude-accords "sweet, smoky" \
+  --palette-size 6 \
+  --n-palettes 3
+```
+
+The packaged `perfumery_materials.v1.json` catalog records concrete naturals
+and aroma chemicals, allowed positions, curated roles, expected effects,
+trade-offs, substitutions, and provenance. Validation rejects generic
+descriptors, fuzzy or unmapped model proxies, unsupported accord tags, broken
+references, and dosage fields. Palette search uses only the forward model's
+raw chemistry probabilities for its target/exclusion objective, so literal
+accord names and post-hoc name boosts cannot improve that component. Optional
+gender conditioning is reported and blended as a separate ranking component.
+
+Each result includes leave-one-out removal comparisons, candidate additions,
+and curated substitutions. Deltas mean “comparison minus baseline” unless the
+field explicitly says contribution. They measure model sensitivity to proxy
+presence, not causal sensory effect. The workflow intentionally has no
+amounts, usage ranges, safety data, or regulatory claims.
+
 Known gaps and caveats:
 
-- no CLI, dataset class, split policy, training loop, metrics, persistence, or
-  inference command exists for mixture models;
-- no tests cover note alignment or mixture components;
+- mixture and inverse-model evaluation remains experimental;
+- tests cover exclusion scoring and CLI parsing, but not artifact-backed recipe
+  search end to end;
 - note-alignment artifact generation has no checked-in command;
 - the notebook does not train or invoke the mixture model;
-- candidate subsampling uses Python's process-randomized `hash()`, so it is not
-  reproducible across processes unless hash seeding is fixed;
-- the subsampling docstring says “stratified,” but the current implementation
-  uniformly samples the union of candidates;
+- candidate subsampling is deterministic across processes, but remains uniform
+  over the union despite the “stratified” wording in its docstring;
+- catalog material proxies still resolve through broad odor-label candidate
+  bags rather than verified ingredient structures;
+- presence/absence comparisons cannot model concentration, evaporation,
+  physical interactions, or natural-material variability;
 - attention pooling provides weighted ingredient pooling but no preceding
   ingredient self-attention block.
 
@@ -292,11 +345,16 @@ Current tests check:
 - standardized identity grouping;
 - grouped split isolation;
 - PyG shapes for a molecule with no bonds;
-- prevalence-model and metrics smoke behavior.
+- prevalence-model and metrics smoke behavior;
+- excluded-accord scoring and parsing;
+- material-catalog schema and model-proxy support;
+- deterministic palette scoring and add/remove/substitution arithmetic;
+- Fragrantica market-gender evidence, sparse-note fallback, conditioned
+  ranking, parser behavior, and gender-filtered references.
 
-There are no integration tests for CLI execution, artifact round-trips, the
-full training workflow, formulation alignment, or the mixture model. Add
-focused tests when changing those areas.
+There are no automated integration tests for full CLI execution, artifact
+round-trips, the full training workflow, formulation alignment, or
+artifact-backed palette search. Add focused tests when changing those areas.
 
 For code changes, use this minimum handoff:
 

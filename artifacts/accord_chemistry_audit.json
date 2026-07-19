@@ -1,0 +1,25 @@
+{
+  "accords": {
+    "aquatic": {
+      "mean_chemistry": 0.6983438918461615,
+      "median_chemistry": 0.8856464922428131,
+      "n_samples": 40,
+      "tobacco_regime": false
+    },
+    "leather": {
+      "mean_chemistry": 0.2064504877096624,
+      "median_chemistry": 0.06879634782671928,
+      "n_samples": 40,
+      "tobacco_regime": false
+    },
+    "tobacco": {
+      "mean_chemistry": 0.004546635693634471,
+      "median_chemistry": 0.0006463004974648356,
+      "n_samples": 40,
+      "tobacco_regime": true
+    }
+  },
+  "tobacco_regime": [
+    "tobacco"
+  ]
+}

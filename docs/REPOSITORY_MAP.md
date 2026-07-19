@@ -11,6 +11,7 @@ renamed, or changes responsibility.
 aromastatistics/
 ├── AGENTS.md
 ├── README.md
+├── TODO.md
 ├── docs/
 │   ├── DEVELOPMENT.md
 │   └── REPOSITORY_MAP.md
@@ -42,6 +43,12 @@ limitations.
 
 Update it when supported capabilities, default commands, headline results,
 artifact names, data sources, or major limitations change.
+
+### `TODO.md`
+
+The authored project backlog. It records future work separately from supported
+behavior, currently focusing on material-catalog provenance and coverage,
+data-driven accord evidence, transparent scoring channels, and validation.
 
 ### `AGENTS.md`
 
@@ -129,9 +136,10 @@ README.
 
 ### `fragrance_dataset.parquet`
 
-Currently untracked, imported/derived fragrance data with 24,063 records and 18
-columns. Relevant fields include perfume metadata, `Top`, `Middle`, `Base`,
-perfumers, and `mainaccord1` through `mainaccord5`.
+Tracked imported/derived fragrance data with 24,063 records and 18 columns.
+Relevant fields include perfume metadata, `Top`, `Middle`, `Base`,
+perfumers, the `Gender` market label, and `mainaccord1` through
+`mainaccord5`.
 
 It is attributed to the Fragrantica Kaggle dataset in the README and was
 written by `expore.ipynb` from an absent source CSV. It is input to the
@@ -151,7 +159,16 @@ Defines the `odor-predict` argparse interface and command dispatch:
 - `audit`: validate and summarize molecular data;
 - `split`: create fixed leakage-resistant assignments;
 - `train`: fit and evaluate prevalence, k-NN, logistic, MLP, or GNN models;
-- `predict`: load a trusted joblib artifact and score new SMILES.
+- `predict`: load a trusted joblib artifact and score new SMILES;
+- `mixture-train` and `mixture-predict`: train and query experimental accord
+  models;
+- `inverse-train`: train the experimental accord-to-note proposal model;
+- `mixture-recipe`: search note pyramids for weighted target accords, with
+  optional weighted `--exclude-accords` constraints and market-gender
+  conditioning;
+- `material-palette`: search a concrete, versioned material catalog and report
+  chemistry-score add/remove/substitution comparisons, optionally conditioned
+  on Fragrantica market gender.
 
 This is the source of truth for supported command names, options, defaults, and
 paths.
@@ -228,8 +245,7 @@ Orchestrates supported training and inference:
 
 ### `formulation.py`
 
-Currently untracked experimental authored source. It bridges the two datasets
-indirectly:
+Experimental authored source that bridges the two datasets indirectly:
 
 ```text
 free-text fragrance note -> odor label(s) -> candidate molecular rows
@@ -241,12 +257,20 @@ note-alignment diagnostics, accord vocabulary/target construction, and parquet
 loading.
 
 A mapped molecule is a weakly supervised candidate, not a verified ingredient.
-This module currently has reproducibility and documentation/implementation
-mismatches in its candidate subsampling, described in `DEVELOPMENT.md`.
+Candidate subsampling is deterministic but uniformly samples the candidate
+union; the remaining docstring mismatch is described in `DEVELOPMENT.md`.
+
+### `gender.py`
+
+Experimental Fragrantica market-gender evidence shared by recipe and material
+palette search. It fits smoothed presence-only Naive Bayes associations from
+note/position features, reports `men`/`women`/`unisex` probabilities, and
+provides the documented conditioned-ranking blend. These labels describe
+corpus marketing categories, not intrinsic smell properties.
 
 ### `mixture.py`
 
-Currently untracked experimental authored source. It defines:
+Experimental authored source that defines:
 
 - a Deep Sets mean/max baseline;
 - learned-query multihead attention pooling;
@@ -256,13 +280,44 @@ Currently untracked experimental authored source. It defines:
 - `collate_perfume_bags()`, which deduplicates and flattens perfume bags into a
   PyG batch.
 
-It has no training pipeline, CLI, evaluation, persistence, or tests.
+Training, persistence, and CLI orchestration live in the adjacent experimental
+mixture modules rather than in this architecture module.
+
+### `recipe_search.py`
+
+Experimental inverse recipe search. It proposes top/middle/base note pyramids,
+scores them with the forward mixture model and note-trigger evidence, promotes
+diverse alternatives, retrieves matching fragrance references, and supports
+weighted target and excluded accords. Exclusions are ranking penalties based
+on predicted accord probability, not physical formulation guarantees.
+
+### `material_catalog.py`
+
+Defines and validates the concrete-material catalog contract. It rejects
+generic descriptors, unsupported kinds/roles/positions, dosage fields, broken
+substitution references, fuzzy or unmapped model proxies, and accord metadata
+outside the loaded forward model's vocabulary.
+
+### `material_palette.py`
+
+Experimental concrete-material palette search. It caches forward-model
+embeddings for catalog proxies, ranks weighted target and excluded accords
+using raw chemistry probabilities, and reports curated metadata alongside
+presence/absence removal, addition, and substitution comparisons. It does not
+generate amounts or make safety, regulatory, or verified-formula claims.
+
+### `catalogs/perfumery_materials.v1.json`
+
+Versioned authored catalog of concrete naturals and aroma chemicals. Entries
+contain stable IDs, model-note proxies, allowed positions, curated roles,
+expected accord effects, trade-offs, substitutions, and provenance. It is
+source data for `material-palette`, not a generated artifact.
 
 ## Tests: `tests/`
 
 ### `test_pipeline.py`
 
-The only test module. Its focused tests cover:
+Its focused tests cover:
 
 - leakage-column exclusion and audit consistency;
 - standardized-form identity grouping;
@@ -270,8 +325,31 @@ The only test module. Its focused tests cover:
 - graph tensor shapes for a molecule with no bonds;
 - prevalence and metric smoke behavior.
 
+### `test_recipe_search.py`
+
+Checks parsing of `--exclude-accords` and verifies that higher excluded-accord
+probability lowers the constrained recipe objective. It also checks gender
+parsing and gender-filtered reference retrieval.
+
+### `test_gender.py`
+
+Checks note-position evidence, sparse-note fallback, strict label
+normalization, and the separation between the accord objective and optional
+gender-conditioned ranking.
+
+### `test_material_catalog.py`
+
+Checks catalog schema, concrete-only and no-dosage invariants, substitution
+references, and support from the current note mapper and mixture vocabulary.
+
+### `test_material_palette.py`
+
+Checks CLI parsing, chemistry-only target/exclusion scoring, deterministic
+catalog-only search, gender classification/conditioning, and exact add/remove
+comparison arithmetic with a fake scorer.
+
 Tests do not yet cover full CLI execution, persisted artifacts, formulation
-alignment, or mixture modeling.
+alignment, or automated artifact-backed palette and mixture recipe search.
 
 ## Generated outputs: `artifacts/`
 
@@ -318,10 +396,10 @@ weighting, or code revision.
 
 ### `note_alignment.csv` and `note_alignment.parquet`
 
-Currently untracked generated forms of the same 1,671-row experimental
-diagnostic table. Columns describe note frequency, normalization, matched
-labels, label count, match method, fuzzy score, and candidate molecule count.
-There is no checked-in command that reproduces these files yet.
+Tracked generated forms of the same 1,671-row experimental diagnostic table.
+Columns describe note frequency, normalization, matched labels, label count,
+match method, fuzzy score, and candidate molecule count. There is no checked-in
+command that reproduces these files yet.
 
 ## Local and generated internals
 

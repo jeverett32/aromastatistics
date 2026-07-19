@@ -124,6 +124,15 @@ def build_parser() -> argparse.ArgumentParser:
         ),
     )
     recipe.add_argument(
+        "--exclude-accords",
+        type=str,
+        default="",
+        help=(
+            "Comma-separated accords to avoid, with optional penalty weights, "
+            'e.g. "smoky:2, leather"'
+        ),
+    )
+    recipe.add_argument(
         "--artifact",
         type=Path,
         default=Path("artifacts/mixture-accords/model.joblib"),
@@ -137,6 +146,12 @@ def build_parser() -> argparse.ArgumentParser:
     )
     recipe.add_argument("--molecules", type=Path, default=DEFAULT_DATA)
     recipe.add_argument("--fragrances", type=Path, default=DEFAULT_FRAGRANCE)
+    recipe.add_argument(
+        "--gender",
+        choices=("men", "women", "unisex"),
+        default=None,
+        help="Re-rank recipes and filter references by Fragrantica market gender",
+    )
     recipe.add_argument("--max-top", type=int, default=3)
     recipe.add_argument("--max-middle", type=int, default=3)
     recipe.add_argument("--max-base", type=int, default=3)
@@ -148,6 +163,12 @@ def build_parser() -> argparse.ArgumentParser:
     )
     recipe.add_argument("--beam-width", type=int, default=12)
     recipe.add_argument(
+        "--novelty-penalty",
+        type=float,
+        default=0.45,
+        help="Penalty for reusing notes/bases across alternate recipes",
+    )
+    recipe.add_argument(
         "--references",
         type=int,
         default=5,
@@ -155,6 +176,58 @@ def build_parser() -> argparse.ArgumentParser:
     )
     recipe.add_argument("--top-k", type=int, default=8)
     recipe.add_argument(
+        "--audit-chemistry",
+        action="store_true",
+        help="Audit mean chemistry for target accords on real Fragrantica rows",
+    )
+    recipe.add_argument(
+        "--json",
+        action="store_true",
+        help="Print full JSON instead of a table",
+    )
+
+    palette = subparsers.add_parser(
+        "material-palette",
+        help="Suggest concrete material palettes for target accords",
+    )
+    palette.add_argument(
+        "--accords",
+        type=str,
+        required=True,
+        help='Weighted target accords, e.g. "woody:2, fresh"',
+    )
+    palette.add_argument(
+        "--exclude-accords",
+        type=str,
+        default="",
+        help='Weighted accords to avoid, e.g. "sweet:2, smoky"',
+    )
+    palette.add_argument(
+        "--artifact",
+        type=Path,
+        default=Path("artifacts/mixture-accords/model.joblib"),
+    )
+    palette.add_argument("--molecules", type=Path, default=DEFAULT_DATA)
+    palette.add_argument("--fragrances", type=Path, default=DEFAULT_FRAGRANCE)
+    palette.add_argument(
+        "--gender",
+        choices=("men", "women", "unisex"),
+        default=None,
+        help="Re-rank palettes by Fragrantica market-gender note associations",
+    )
+    palette.add_argument(
+        "--catalog",
+        type=Path,
+        default=None,
+        help="Optional path to a compatible material catalog",
+    )
+    palette.add_argument("--palette-size", type=int, default=6)
+    palette.add_argument("--n-palettes", type=int, default=3)
+    palette.add_argument("--beam-width", type=int, default=16)
+    palette.add_argument("--candidate-limit", type=int, default=18)
+    palette.add_argument("--top-k", type=int, default=8)
+    palette.add_argument("--add-comparisons", type=int, default=3)
+    palette.add_argument(
         "--json",
         action="store_true",
         help="Print full JSON instead of a table",
@@ -311,10 +384,21 @@ def main() -> None:
         return
 
     if arguments.command == "mixture-recipe":
-        from odor_prediction.recipe_search import search_recipes
+        from odor_prediction.recipe_search import audit_accord_chemistry, search_recipes
+
+        if arguments.audit_chemistry:
+            audit = audit_accord_chemistry(
+                accords=arguments.accords,
+                fragrance_path=arguments.fragrances,
+                molecule_path=arguments.molecules,
+                forward_artifact=arguments.artifact,
+            )
+            print(json.dumps(audit, indent=2))
+            return
 
         result = search_recipes(
             accords=arguments.accords,
+            exclude_accords=arguments.exclude_accords,
             forward_artifact=arguments.artifact,
             inverse_artifact=arguments.inverse_artifact,
             molecule_path=arguments.molecules,
@@ -326,6 +410,8 @@ def main() -> None:
             n_recipes=arguments.n_recipes,
             beam_width=arguments.beam_width,
             top_k_accords=arguments.top_k,
+            novelty_penalty=arguments.novelty_penalty,
+            gender=arguments.gender,
         )
         if arguments.json:
             printable = {
@@ -336,6 +422,30 @@ def main() -> None:
             print(json.dumps(printable, indent=2))
         else:
             print(_format_mixture_recipe_table(result))
+        return
+
+    if arguments.command == "material-palette":
+        from odor_prediction.material_palette import recommend_material_palettes
+
+        result = recommend_material_palettes(
+            accords=arguments.accords,
+            exclude_accords=arguments.exclude_accords,
+            forward_artifact=arguments.artifact,
+            molecule_path=arguments.molecules,
+            fragrance_path=arguments.fragrances,
+            catalog_path=arguments.catalog,
+            palette_size=arguments.palette_size,
+            n_palettes=arguments.n_palettes,
+            beam_width=arguments.beam_width,
+            candidate_limit=arguments.candidate_limit,
+            top_k=arguments.top_k,
+            add_comparisons=arguments.add_comparisons,
+            gender=arguments.gender,
+        )
+        if arguments.json:
+            print(json.dumps(result, indent=2))
+        else:
+            print(_format_material_palette_table(result))
         return
 
     artifact = ModelArtifact.load(arguments.artifact)
@@ -377,14 +487,17 @@ def _format_mixture_predict_table(result: dict) -> str:
 
     lines.append("")
     lines.append("Predicted accords")
-    lines.append(f"{'Accord':<16} {'Probability':>11}  Present")
-    lines.append("-" * 40)
+    lines.append(
+        f"{'Accord':<14} {'Final':>7} {'Chem':>7} {'Name':>7}  Source"
+    )
+    lines.append("-" * 52)
     for item in result.get("top_accords", []):
-        present = "yes" if item.get("above_threshold") else ""
         lines.append(
-            f"{item.get('accord', ''):<16} "
-            f"{item.get('probability', 0.0):>11.3f}  "
-            f"{present}"
+            f"{item.get('accord', ''):<14} "
+            f"{item.get('probability', 0.0):>7.3f} "
+            f"{item.get('chemistry_probability', 0.0):>7.3f} "
+            f"{item.get('name_boost', 0.0):>7.3f}  "
+            f"{item.get('source', '')}"
         )
     return "\n".join(lines)
 
@@ -400,6 +513,22 @@ def _format_mixture_recipe_table(result: dict) -> str:
         lines.append(f"Target accords: {', '.join(target_bits)}")
     else:
         lines.append(f"Target accords: {', '.join(result.get('targets', []))}")
+    exclusion_weights = result.get("exclusion_weights") or {}
+    if result.get("exclusions"):
+        exclusion_bits = [
+            (
+                f"{name}:{exclusion_weights[name]:g}"
+                if exclusion_weights.get(name, 1.0) != 1.0
+                else name
+            )
+            for name in result["exclusions"]
+        ]
+        lines.append(f"Excluded accords: {', '.join(exclusion_bits)}")
+    if result.get("requested_gender"):
+        lines.append(
+            "Requested Fragrantica market gender: "
+            + str(result["requested_gender"])
+        )
     lines.append("")
 
     suggestions = result.get("suggestions") or (
@@ -409,18 +538,63 @@ def _format_mixture_recipe_table(result: dict) -> str:
         recipe = suggestion.get("recipe", {})
         rank = suggestion.get("rank", 1)
         lines.append(
-            f"Recipe #{rank}  (forward score {suggestion.get('target_score', 0.0):.3f})"
+            f"Recipe #{rank}  "
+            f"(constraint score {suggestion.get('objective_score', suggestion.get('target_score', 0.0)):.3f})"
         )
+        gender = suggestion.get("gender") or {}
+        if gender:
+            probabilities = gender.get("probabilities") or {}
+            probability_text = ", ".join(
+                f"{name}={probabilities.get(name, 0.0):.2f}"
+                for name in ("men", "women", "unisex")
+            )
+            lines.append(
+                f"  Market classification: {gender.get('predicted', 'unknown')} "
+                f"({probability_text}; evidence "
+                f"{gender.get('evidence_features', 0)}/{gender.get('total_features', 0)})"
+            )
+            if gender.get("requested"):
+                lines.append(
+                    f"  Gender-conditioned ranking score: "
+                    f"{suggestion.get('ranking_score', 0.0):.3f}"
+                )
         lines.append(f"  Top:    {', '.join(recipe.get('top', [])) or '(none)'}")
         lines.append(f"  Middle: {', '.join(recipe.get('middle', [])) or '(none)'}")
         lines.append(f"  Base:   {', '.join(recipe.get('base', [])) or '(none)'}")
-        target_bits = [
-            f"{name}={probability:.2f}"
-            for name, probability in suggestion.get(
-                "target_probabilities", {}
-            ).items()
+
+        lines.append(
+            f"  {'Accord':<12} {'Final':>7} {'Chem':>7} {'Name':>7}  Source"
+        )
+        target_probs = suggestion.get("target_probabilities", {})
+        for name, details in target_probs.items():
+            if isinstance(details, dict):
+                lines.append(
+                    f"  {name:<12} "
+                    f"{details.get('final', 0.0):>7.3f} "
+                    f"{details.get('chemistry', 0.0):>7.3f} "
+                    f"{details.get('name_boost', 0.0):>7.3f}  "
+                    f"{details.get('source', '')}"
+                )
+            else:
+                lines.append(f"  {name:<12} {float(details):>7.3f}")
+
+        warnings = [
+            name
+            for name, details in target_probs.items()
+            if isinstance(details, dict)
+            and details.get("source") in {"name-only", "unanchored"}
         ]
-        lines.append(f"  Targets: {', '.join(target_bits)}")
+        if warnings:
+            lines.append(f"  Flags: {', '.join(warnings)} (weak/unanchored signal)")
+
+        excluded_probs = suggestion.get("excluded_probabilities", {})
+        if excluded_probs:
+            excluded_bits = [
+                f"{name}={details.get('final', 0.0):.3f}"
+                for name, details in excluded_probs.items()
+            ]
+            lines.append(f"  Excluded predictions: {', '.join(excluded_bits)}")
+
         profile = ", ".join(
             f"{item['accord']} {item['probability']:.2f}"
             for item in suggestion.get("predicted_accords", [])[:5]
@@ -436,6 +610,7 @@ def _format_mixture_recipe_table(result: dict) -> str:
             total = len(result.get("targets", []))
             lines.append(
                 f"{index}. {item.get('perfume')} ({item.get('brand')})  "
+                f"[{item.get('gender', 'unknown')}]  "
                 f"match {matched}/{total}  rating {item.get('rating', 0.0):.2f}"
             )
             lines.append(f"   Accords: {', '.join(item.get('accords', []))}")
@@ -443,4 +618,87 @@ def _format_mixture_recipe_table(result: dict) -> str:
             lines.append(f"   Middle: {item.get('middle', '')}")
             lines.append(f"   Base:   {item.get('base', '')}")
             lines.append("")
+    return "\n".join(lines).rstrip() + "\n"
+
+
+def _format_material_palette_table(result: dict) -> str:
+    lines: list[str] = [
+        f"Concrete material palettes — catalog {result.get('catalog_version', '?')}",
+        f"Targets: {', '.join(result.get('targets', []))}",
+    ]
+    if result.get("exclusions"):
+        lines.append(f"Avoid: {', '.join(result['exclusions'])}")
+    if result.get("requested_gender"):
+        lines.append(
+            "Requested Fragrantica market gender: "
+            + str(result["requested_gender"])
+        )
+    lines.append("")
+
+    for palette in result.get("palettes", []):
+        lines.append(
+            f"Palette #{palette.get('rank', 1)}  "
+            f"(chemistry constraint score {palette.get('objective_score', 0.0):.3f})"
+        )
+        gender = palette.get("gender") or {}
+        if gender:
+            probabilities = gender.get("probabilities") or {}
+            probability_text = ", ".join(
+                f"{name}={probabilities.get(name, 0.0):.2f}"
+                for name in ("men", "women", "unisex")
+            )
+            lines.append(
+                f"Market classification: {gender.get('predicted', 'unknown')} "
+                f"({probability_text}; evidence "
+                f"{gender.get('evidence_features', 0)}/{gender.get('total_features', 0)})"
+            )
+            if gender.get("requested"):
+                lines.append(
+                    f"Gender-conditioned ranking score: "
+                    f"{palette.get('ranking_score', 0.0):.3f}"
+                )
+        lines.append(f"{'Position':<9} {'Material':<25} Roles")
+        lines.append("-" * 68)
+        for material in palette.get("materials", []):
+            lines.append(
+                f"{material.get('position', ''):<9} "
+                f"{material.get('name', ''):<25} "
+                f"{', '.join(material.get('roles', []))}"
+            )
+            effects = ", ".join(material.get("curated_expected_effects", []))
+            risks = ", ".join(material.get("curated_tradeoffs", []))
+            lines.append(f"          expected: {effects}; trade-offs to test: {risks}")
+            contributions = material.get("predicted_target_contributions", {})
+            if contributions:
+                lines.append(
+                    "          predicted target contribution: "
+                    + ", ".join(
+                        f"{name}={delta:+.3f}"
+                        for name, delta in contributions.items()
+                    )
+                )
+            substitutions = material.get("curated_substitution_ids", [])
+            if substitutions:
+                lines.append(
+                    f"          alternatives to test: {', '.join(substitutions)}"
+                )
+
+        profile = ", ".join(
+            f"{item['accord']}={item['chemistry_probability']:.2f}"
+            for item in palette.get("predicted_accords", [])[:5]
+        )
+        lines.append(f"Predicted chemistry profile: {profile}")
+        additions = palette.get("comparisons", {}).get("add", [])
+        if additions:
+            lines.append(
+                "Best additions to test: "
+                + ", ".join(
+                    f"{item['material_name']} ({item['objective_delta']:+.3f})"
+                    for item in additions
+                )
+            )
+        lines.append("")
+
+    lines.append("Limitations")
+    lines.extend(f"- {limitation}" for limitation in result.get("limitations", []))
     return "\n".join(lines).rstrip() + "\n"

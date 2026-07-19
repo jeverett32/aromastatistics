@@ -275,20 +275,22 @@ def predict_perfume_accords(
     from odor_prediction.accord_triggers import apply_hybrid_boost, trigger_evidence
 
     note_names = [item["note"] for item in matched_notes]
-    chemistry = probabilities.copy()
-    probabilities = apply_hybrid_boost(probabilities, vocabulary, note_names)
+    breakdown = apply_hybrid_boost(probabilities, vocabulary, note_names)
     evidence = trigger_evidence(note_names)
+    probabilities = breakdown.final
 
     thresholds = checkpoint.get("thresholds")
     ranked = sorted(
         (
             {
                 "accord": name,
-                "probability": float(probabilities[index]),
-                "chemistry_probability": float(chemistry[index]),
+                "probability": float(breakdown.final[index]),
+                "chemistry_probability": float(breakdown.chemistry[index]),
+                "name_boost": float(breakdown.name_boost[index]),
+                "source": breakdown.source[index],
                 "above_threshold": bool(
                     thresholds is not None
-                    and probabilities[index] >= float(thresholds[index])
+                    and breakdown.final[index] >= float(thresholds[index])
                 ),
             }
             for index, name in enumerate(vocabulary)

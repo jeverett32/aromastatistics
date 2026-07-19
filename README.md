@@ -11,9 +11,10 @@ These are different levels of maturity:
 - **Supported:** audit molecular data, create leakage-resistant splits, train
   five single-molecule model families, evaluate them, save artifacts, and
   predict labels for new SMILES.
-- **Experimental:** note-to-label alignment and perfume-mixture model
-  components. There is no mixture training loop, evaluation pipeline, saved
-  model format, or CLI command yet.
+- **Experimental:** train and query perfume-mixture accord models, and search
+  for note pyramids or concrete-material palettes that favor requested accords
+  while avoiding specified accords. These outputs use weak note-to-molecule
+  supervision and are not verified perfume formulations.
 
 The main molecular dataset has 4,983 molecules and 138 sparse, imbalanced
 labels. Its `descriptors` column is a text serialization of those labels, so it
@@ -90,6 +91,54 @@ The command emits JSON with ranked labels, model probabilities, validation-set
 threshold decisions, maximum Tanimoto similarity to training chemistry, and an
 applicability category. Probabilities are model scores within the training
 domain, not physical measurements of perceived odor.
+
+## Experimental accord-constrained recipe search
+
+With trained forward and inverse mixture artifacts, request desired accords
+and optionally penalize accords that should be absent:
+
+```bash
+uv run odor-predict mixture-recipe \
+  --accords "woody:2, floral" \
+  --exclude-accords "smoky:2, leather" \
+  --gender unisex
+```
+
+Weights control the relative reward or penalty. Exclusions affect candidate
+ranking and filter the displayed reference perfumes; they do not guarantee
+physical absence. The output reports each excluded accord's predicted score so
+the constraint can be inspected. `--gender` optionally re-ranks candidates and
+filters references using note-position associations with Fragrantica's
+`men`/`women`/`unisex` marketing labels. Without the flag, every recipe still
+reports its estimated market classification and probabilities.
+
+## Experimental concrete-material palette assistant
+
+Unlike the note-pyramid search, `material-palette` only recommends entries from
+a strict, versioned catalog of concrete naturals and aroma chemicals:
+
+```bash
+uv run odor-predict material-palette \
+  --accords "woody:2, fresh" \
+  --exclude-accords "sweet, smoky" \
+  --gender unisex \
+  --palette-size 6
+```
+
+The command reports curated roles, expected effects, alternatives to test, raw
+chemistry-model scores, and presence/absence comparisons for removing, adding,
+or substituting materials. Generic entries such as “woody notes” cannot enter
+the palette, and the target/exclusion objective does not use lexical
+accord-name boosts. When requested, market-gender fit is a separate,
+Fragrantica-derived re-ranking component; every palette reports its estimated
+classification even when no gender is requested.
+
+This is a comparative palette assistant, not a formula generator. It provides
+no percentages, dosage ranges, safety advice, regulatory checks, or verified
+ingredient chemistry. Predicted contributions describe model-score changes
+when a proxy material is present or absent; they are not causal sensory
+measurements. Gender output describes corpus marketing associations, not an
+intrinsic physical or sensory property of a fragrance.
 
 ## Current benchmark
 
